@@ -29,7 +29,7 @@ export interface MatchScoutingField {
     organization_uuid: string | null
     parent_uuid: string | null
     name: string
-    description: string
+    description: string | null
     scouting_type: "match"
     field_type: "section" | "string" | "large_number" | "small_number" | "coarse_small_number" | "boolean" | "choice" | "multiple_choice"
     stat_type: "section" | "auton_score" | "auton_miss" | "teleop_score" | "teleop_miss" | "capability" | "other" | "ignore"
@@ -44,7 +44,7 @@ export interface PitScoutingField {
     season_uuid: string | null
     organization_uuid: string | null
     name: string
-    description: string
+    description: string | null
     scouting_type: "pit"
     field_type: "string" | "boolean" | "choice" | "number" | "image"
     required: boolean
