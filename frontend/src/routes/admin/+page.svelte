@@ -22,8 +22,6 @@ Presents a warning dialog to the user when in production.
 	import PageContainer from "$lib/components/layout/PageContainer.svelte";
 	import SeasonsManager from "$lib/components/admin/SeasonsManager.svelte";
 	import AdminHeader from "$lib/components/admin/AdminHeader.svelte";
-	import MatchScoutingFieldsManager from "$lib/components/admin/MatchScoutingFieldsManager.svelte";
-	import PitScoutingQuestionsManager from "$lib/components/admin/PitScoutingQuestionsManager.svelte";
 	import UsersManager from "$lib/components/admin/UsersManager.svelte";
 	import EventManager from "$lib/components/admin/EventsManager.svelte";
 	import MatchScoutingSubmissionsManager from "$lib/components/admin/MatchScoutingSubmissionsManager.svelte";
@@ -34,9 +32,10 @@ Presents a warning dialog to the user when in production.
 	import RepairsManager from "$lib/components/admin/RepairsManager.svelte";
 	import { user } from "$lib/utils/auth";
 	import OfflineWarning from "$lib/components/generic/OfflineWarning.svelte";
+	import ScoutingFieldsManager from "$lib/components/admin/ScoutingFieldsManager.svelte";
 
 
-    type Page = "start" | "seasons" | "match_fields" | "pit_scouting_questions" | "users" | "events" | "match_scouting" | "pit_scouting" | "reports" | "repairs";
+    type Page = "start" | "seasons" | "scouting_fields" | "users" | "events" | "match_scouting" | "pit_scouting" | "reports" | "repairs";
     let page: Page = $state("start");
     let show_warning_dialog: boolean = $state(!(env.PUBLIC_MODE == "dev"));
     let reportCount: number | null = $state(null);
@@ -140,8 +139,7 @@ Presents a warning dialog to the user when in production.
 
                         <Separator orientation="horizontal" />
 
-                        <Button onclick={() => page = "match_fields"}>Manage Match Scouting Fields</Button>
-                        <Button onclick={() => page = "pit_scouting_questions"}>Manage Pit Scouting Questions</Button>
+                        <Button onclick={() => page = "scouting_fields"}>Manage Scouting Fields</Button>
 
                         <Separator orientation="horizontal" />
 
@@ -176,13 +174,9 @@ Presents a warning dialog to the user when in production.
             <AdminHeader handleNavigate={handleNavigate}/>
             <SeasonsManager />
 
-        {:else if page === "match_fields"}
+        {:else if page === "scouting_fields"}
             <AdminHeader handleNavigate={handleNavigate}/>
-            <MatchScoutingFieldsManager />
-
-        {:else if page === "pit_scouting_questions"}
-            <AdminHeader handleNavigate={handleNavigate}/>
-            <PitScoutingQuestionsManager/>
+            <ScoutingFieldsManager />
 
         {:else if page === "users"}
             <AdminHeader handleNavigate={handleNavigate}/>
