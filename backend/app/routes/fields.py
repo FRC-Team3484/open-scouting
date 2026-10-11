@@ -115,7 +115,7 @@ async def get_season_fields(season_uuid: UUID, scouting_type: ScoutingType) -> l
     """
     season: Season = await get_season(season_uuid)
     
-    fields: list[ScoutingField] = await ScoutingField.filter(season=season, archived=False, scouting_type=scouting_type)
+    fields: list[ScoutingField] = await ScoutingField.filter(season=season, archived=False, scouting_type=scouting_type).prefetch_related("season", "organization", "parent", "game_piece", "options", "options__choices")
 
     returned_fields: list[MatchScoutingFieldResponse | PitScoutingFieldResponse] = []
     
