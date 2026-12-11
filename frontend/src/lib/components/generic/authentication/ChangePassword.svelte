@@ -13,11 +13,11 @@ Props:
 <script lang="ts">
 	import { ArrowRightIcon, CheckCircleIcon, CircleNotchIcon, KeyReturnIcon, PasswordIcon } from "phosphor-svelte";
 
-	import Button from "$lib/components/ui/button/button.svelte";
-    import * as Kbd from "$lib/components/ui/kbd/index";
+	import Button from "#lib/components/ui/button/button.svelte";
+    import * as Kbd from "#lib/components/ui/kbd/index.ts";
 
 	import VerifyUser, { type VerifyUserStatus } from "./VerifyUser.svelte";
-	import { changePasswordAuthChangePasswordPost } from "$lib/api/auth/auth";
+	import { changePasswordAuthChangePasswordPost } from "#lib/api/auth/auth.ts";
 	import AuthenticationMessage from "./AuthenticationMessage.svelte";
 	import AuthenticationPage from "./AuthenticationPage.svelte";
 	import PasswordInput from "./PasswordInput.svelte";

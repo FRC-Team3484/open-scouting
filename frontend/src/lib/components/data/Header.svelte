@@ -8,8 +8,8 @@ Props:
     - `mode` (`all | compare`) - The current page mode
 -->
 <script lang="ts">
-    import * as Card from "$lib/components/ui/card/index.js";
-    import * as Select from "$lib/components/ui/select/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
+    import * as Select from "#lib/components/ui/select/index.js";
 	import Label from "../ui/label/label.svelte";
 
 	import Logo from "../generic/Logo.svelte";

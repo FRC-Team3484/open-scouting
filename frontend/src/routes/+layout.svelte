@@ -4,17 +4,17 @@
 	import { pwaInfo } from 'virtual:pwa-info'; // gives you the manifest link tag
 	import { PUBLIC_MODE } from '$app/env/public';
 
-	import { main } from "$lib/utils/main";
-	import favicon from '$lib/assets/favicon.svg';
+	import { main } from "#lib/utils/main.ts";
+	import favicon from '#lib/assets/favicon.svg';
 	import { ModeWatcher } from "mode-watcher";
-	import { Toaster } from "$lib/components/ui/sonner";
-	import Menu from "$lib/components/menu/Menu.svelte";
-	import NavBar from "$lib/components/generic/NavBar.svelte";
+	import { Toaster } from "#lib/components/ui/sonner/index.ts";
+	import Menu from "#lib/components/menu/Menu.svelte";
+	import NavBar from "#lib/components/generic/NavBar.svelte";
 
-	import "$lib/utils/sync";
-	import Changelog from "$lib/components/generic/changelog/Changelog.svelte";
+	import "#lib/utils/sync.ts";
+	import Changelog from "#lib/components/generic/changelog/Changelog.svelte";
 	import type { LayoutProps } from "./$types";
-	import { authenticate } from "$lib/utils/auth";
+	import { authenticate } from "#lib/utils/auth.ts";
 
 	let { data, children }: LayoutProps = $props();
 

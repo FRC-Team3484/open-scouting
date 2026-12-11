@@ -14,8 +14,8 @@ Props:
     import { browser } from '$app/env';
     import { onMount, type Snippet } from "svelte";
 
-    import * as Dialog from "$lib/components/ui/dialog/index.js";
-    import * as Sheet from "$lib/components/ui/sheet/index.js";
+    import * as Dialog from "#lib/components/ui/dialog/index.js";
+    import * as Sheet from "#lib/components/ui/sheet/index.js";
 
 
     interface Props {

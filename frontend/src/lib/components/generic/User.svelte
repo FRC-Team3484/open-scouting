@@ -12,12 +12,12 @@ Props:
 
     import Skeleton from "../ui/skeleton/skeleton.svelte";
     import Button from "../ui/button/button.svelte";
-    import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
-    import * as Avatar from "$lib/components/ui/avatar/index.js";
+    import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.js";
+    import * as Avatar from "#lib/components/ui/avatar/index.js";
 
-    import { signOut } from "$lib/utils/user";
+    import { signOut } from "#lib/utils/user.ts";
 	import { goto } from "$app/navigation";
-	import { user, type UserData } from "$lib/utils/auth";
+	import { user, type UserData } from "#lib/utils/auth.ts";
 
 
     interface Props {

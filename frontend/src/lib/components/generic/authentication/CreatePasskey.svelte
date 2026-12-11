@@ -16,9 +16,9 @@ Props:
 <script lang="ts">
     import { startRegistration } from "@simplewebauthn/browser";
 
-	import Button from "$lib/components/ui/button/button.svelte";
-    import * as Alert from "$lib/components/ui/alert/index";
-    import * as Kbd from "$lib/components/ui/kbd/index";
+	import Button from "#lib/components/ui/button/button.svelte";
+    import * as Alert from "#lib/components/ui/alert/index.ts";
+    import * as Kbd from "#lib/components/ui/kbd/index.ts";
 
     import {
         ArrowRightIcon,
@@ -32,12 +32,12 @@ Props:
     } from "phosphor-svelte";
 
     import { PUBLIC_PASSKEY_NO_VERIFICATION_MINUTES, PUBLIC_EMAIL_ENABLED } from '$app/env/public';
-    import Input from "$lib/components/ui/input/input.svelte";
+    import Input from "#lib/components/ui/input/input.svelte";
     import AuthenticationMessage from "./AuthenticationMessage.svelte";
     import AuthenticationPage from "./AuthenticationPage.svelte";
     import type { VerifyUserStatus } from "./VerifyUser.svelte";
     import VerifyUser from "./VerifyUser.svelte";
-	import { createPasskeyPasskeysRegisterCreatePost, verifyPasskeyPasskeysRegisterVerifyPost } from "$lib/api/passkeys/passkeys";
+	import { createPasskeyPasskeysRegisterCreatePost, verifyPasskeyPasskeysRegisterVerifyPost } from "#lib/api/passkeys/passkeys.ts";
 
 
     interface Props {

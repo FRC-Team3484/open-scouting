@@ -10,16 +10,16 @@ Allows for creating new pits, and includes a section for viewing the progress of
     import { page } from "$app/state";
     import { goto } from "$app/navigation";
 
-	import { db, type Event, type PitScoutingData, type SeasonPitScoutingQuestion } from "$lib/utils/db";
-    import PageContainer from "$lib/components/layout/PageContainer.svelte";
-    import AddPit from "$lib/components/pit_scouting/AddPit.svelte";
-    import Header from "$lib/components/pit_scouting/Header.svelte";
-    import Pit from "$lib/components/pit_scouting/Pit.svelte";
-    import SyncManager from "$lib/components/pit_scouting/SyncManager.svelte";
-    import PitStatus from "$lib/components/pit_scouting/PitStatus.svelte";
-    import { user } from "$lib/utils/auth";
+	import { db, type Event, type PitScoutingData, type SeasonPitScoutingQuestion } from "#lib/utils/db.ts";
+    import PageContainer from "#lib/components/layout/PageContainer.svelte";
+    import AddPit from "#lib/components/pit_scouting/AddPit.svelte";
+    import Header from "#lib/components/pit_scouting/Header.svelte";
+    import Pit from "#lib/components/pit_scouting/Pit.svelte";
+    import SyncManager from "#lib/components/pit_scouting/SyncManager.svelte";
+    import PitStatus from "#lib/components/pit_scouting/PitStatus.svelte";
+    import { user } from "#lib/utils/auth.ts";
     import { online } from "svelte/reactivity/window";
-    import OfflineWarning from "$lib/components/generic/OfflineWarning.svelte";
+    import OfflineWarning from "#lib/components/generic/OfflineWarning.svelte";
 
 
     let season_uuid: string = $state("");

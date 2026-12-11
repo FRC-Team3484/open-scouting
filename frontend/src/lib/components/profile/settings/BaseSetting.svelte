@@ -11,12 +11,12 @@ Props:
 <script lang="ts">
 	import type { Snippet } from "svelte";
 
-    import * as Card from "$lib/components/ui/card/index.js";
-	import type { UserSetting } from "$lib/api/model";
-	import Button from "$lib/components/ui/button/button.svelte";
+    import * as Card from "#lib/components/ui/card/index.js";
+	import type { UserSetting } from "#lib/api/model/index.ts";
+	import Button from "#lib/components/ui/button/button.svelte";
 	import { CheckIcon } from "phosphor-svelte";
 	import { toast } from "svelte-sonner";
-	import { updateUserSettingsUsersMeUpdateSettingsPost } from "$lib/api/auth/auth";
+	import { updateUserSettingsUsersMeUpdateSettingsPost } from "#lib/api/auth/auth.ts";
 
 
     interface Props {

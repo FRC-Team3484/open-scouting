@@ -20,13 +20,13 @@ Props:
 	import { toast } from "svelte-sonner";
 
 	import BaseDialog from "../dialogs/BaseDialog.svelte";
-    import * as Select from "$lib/components/ui/select/index.js";
-	import Textarea from "$lib/components/ui/textarea/textarea.svelte";
-	import { Button } from "$lib/components/ui/button";
+    import * as Select from "#lib/components/ui/select/index.js";
+	import Textarea from "#lib/components/ui/textarea/textarea.svelte";
+	import { Button } from "#lib/components/ui/button/index.ts";
     
-	import { createReportReportCreatePost } from "$lib/api/reports/reports";
-	import type { CreateReportRequest, CreateReportRequestReportReason } from "$lib/api/model";
-	import Separator from "$lib/components/ui/separator/separator.svelte";
+	import { createReportReportCreatePost } from "#lib/api/reports/reports.ts";
+	import type { CreateReportRequest, CreateReportRequestReportReason } from "#lib/api/model/index.ts";
+	import Separator from "#lib/components/ui/separator/separator.svelte";
 
 
     interface Props {

@@ -9,13 +9,13 @@ On smaller screens, the event list is moved into a dialog.
     import { ListIcon } from "phosphor-svelte";
     import { goto } from "$app/navigation";
 
-    import Button from "$lib/components/ui/button/button.svelte";
+    import Button from "#lib/components/ui/button/button.svelte";
 
-    import { db, type Event } from "$lib/utils/db";
-    import EventDisplay from "$lib/components/events/EventDisplay.svelte";
-    import Header from "$lib/components/events/Header.svelte";
-    import BaseDialog from "$lib/components/generic/dialogs/BaseDialog.svelte";
-    import EventList from "$lib/components/generic/event_list/EventList.svelte";
+    import { db, type Event } from "#lib/utils/db.ts";
+    import EventDisplay from "#lib/components/events/EventDisplay.svelte";
+    import Header from "#lib/components/events/Header.svelte";
+    import BaseDialog from "#lib/components/generic/dialogs/BaseDialog.svelte";
+    import EventList from "#lib/components/generic/event_list/EventList.svelte";
 
 
     let selectedEvent: Event[] = $state([]);

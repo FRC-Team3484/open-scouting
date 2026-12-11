@@ -8,7 +8,7 @@ Props:
     - `getFields` (`() => void`) - Function for fetching field data
 -->
 <script lang="ts">
-	import Input from "$lib/components/ui/input/input.svelte";
+	import Input from "#lib/components/ui/input/input.svelte";
     
 	import BaseField from "./BaseField.svelte";
 	import type { NestableScoutingField } from "./FieldsManager.svelte";

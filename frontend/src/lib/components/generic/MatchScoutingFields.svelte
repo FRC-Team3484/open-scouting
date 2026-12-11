@@ -21,22 +21,22 @@ Props:
 	import { CircleNotchIcon, DownloadSimpleIcon, ExportIcon, FolderPlusIcon, InfoIcon, PlusCircleIcon, TrashIcon, WarningIcon, XCircleIcon } from "phosphor-svelte";
 
 	import Skeleton from "../ui/skeleton/skeleton.svelte";
-    import * as Card from "$lib/components/ui/card/index.js";
-    import * as Dialog from "$lib/components/ui/dialog/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
+    import * as Dialog from "#lib/components/ui/dialog/index.js";
 	import Button from "../ui/button/button.svelte";
-    import * as Select from "$lib/components/ui/select/index.js";
+    import * as Select from "#lib/components/ui/select/index.js";
 	import Separator from "../ui/separator/separator.svelte";
 	import Input from "../ui/input/input.svelte";
 	import * as Alert from "../ui/alert/index.js";
 
-	import { db, type Event as EventType, type SeasonGamePiece, type SeasonMatchScoutingField } from "$lib/utils/db";
-	import { pushMatchScoutingData } from "$lib/utils/sync";
-    import { addFieldDialogOpen, addSectionDialogOpen } from "$lib/stores/dialog";
-	import { user } from "$lib/utils/auth";
+	import { db, type Event as EventType, type SeasonGamePiece, type SeasonMatchScoutingField } from "#lib/utils/db.ts";
+	import { pushMatchScoutingData } from "#lib/utils/sync.ts";
+    import { addFieldDialogOpen, addSectionDialogOpen } from "#lib/stores/dialog.ts";
+	import { user } from "#lib/utils/auth.ts";
     
-	import { clearSeasonFieldsFieldsSeasonSeasonUuidClearDelete, createSeasonFieldFieldsSeasonSeasonUuidCreatePost, getMatchScoutingFieldPresetsFieldsGetPresetsGet, getSeasonFieldsFieldsSeasonSeasonUuidGet, moveMatchScoutingFieldsFieldsSeasonUuidReorderPatch } from "$lib/api/match-scouting-fields/match-scouting-fields";
-	import { getSeasonGamepiecesGamepiecesSeasonSeasonUuidGet } from "$lib/api/gamepieces/gamepieces";
-	import type { GamepieceResponse, MatchScoutingPresetResponse, MatchScoutingSeasonFieldsResponse } from "$lib/api/model";
+	import { clearSeasonFieldsFieldsSeasonSeasonUuidClearDelete, createSeasonFieldFieldsSeasonSeasonUuidCreatePost, getMatchScoutingFieldPresetsFieldsGetPresetsGet, getSeasonFieldsFieldsSeasonSeasonUuidGet, moveMatchScoutingFieldsFieldsSeasonUuidReorderPatch } from "#lib/api/match-scouting-fields/match-scouting-fields";
+	import { getSeasonGamepiecesGamepiecesSeasonSeasonUuidGet } from "#lib/api/gamepieces/gamepieces.ts";
+	import type { GamepieceResponse, MatchScoutingPresetResponse, MatchScoutingSeasonFieldsResponse } from "#lib/api/model/index.ts";
     
 	import StringField from "./fields/StringField.svelte";
 	import LargeNumberField from "./fields/LargeNumberField.svelte";

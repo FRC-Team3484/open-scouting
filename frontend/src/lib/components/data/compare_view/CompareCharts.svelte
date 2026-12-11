@@ -24,9 +24,9 @@ Props:
 </script>
 
 <script lang="ts">
-	import type { DataCapabilityStatEntry, DataNumericStatEntry, DataTeamResponse } from "$lib/api/model";
+	import type { DataCapabilityStatEntry, DataNumericStatEntry, DataTeamResponse } from "#lib/api/model/index.ts";
 
-	import * as Card from "$lib/components/ui/card";
+	import * as Card from "#lib/components/ui/card/index.ts";
 	import type { CompareFilters, Field } from "../../../../routes/data/+page.svelte";
 	import CompareCapability from "./charts/CompareCapability.svelte";
 	import CompareScore from "./charts/CompareScore.svelte";

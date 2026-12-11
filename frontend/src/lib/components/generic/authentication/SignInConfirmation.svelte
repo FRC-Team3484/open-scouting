@@ -15,11 +15,11 @@ Props:
 	import { goto } from "$app/navigation";
 	import { ArrowRightIcon, CheckCircleIcon } from "phosphor-svelte";
 
-    import * as Card from "$lib/components/ui/card/index.js";
-    import Button from "$lib/components/ui/button/button.svelte";
-    import * as Avatar from "$lib/components/ui/avatar/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
+    import Button from "#lib/components/ui/button/button.svelte";
+    import * as Avatar from "#lib/components/ui/avatar/index.js";
     
-	import type { UserResponse } from "$lib/api/model";
+	import type { UserResponse } from "#lib/api/model/index.ts";
 	import { slide } from "svelte/transition";
 
 

@@ -4,15 +4,15 @@ Container component to display both the GamePieceManager (admin only) and MatchS
 -->
 <script lang="ts">
     import { onMount } from "svelte";
-    import * as Card from "$lib/components/ui/card/index.js";
-    import * as Select from "$lib/components/ui/select/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
+    import * as Select from "#lib/components/ui/select/index.js";
 	import Separator from "../ui/separator/separator.svelte";
 
 	import MatchScoutingFields from "../generic/MatchScoutingFields.svelte";
 	import GamePieceManager from "./GamePieceManager.svelte";
 
-    import { getSeasonsSeasonsGet } from "$lib/api/seasons/seasons";
-	import type { SeasonResponse } from "$lib/api/model";
+    import { getSeasonsSeasonsGet } from "#lib/api/seasons/seasons.ts";
+	import type { SeasonResponse } from "#lib/api/model/index.ts";
 
 
     let seasons: SeasonResponse[] = $state([]);

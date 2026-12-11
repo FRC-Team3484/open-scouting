@@ -9,19 +9,19 @@ Props:
 	import { goto } from "$app/navigation";
 	import { ArrowRightIcon, CircleNotchIcon, EnvelopeIcon, KeyIcon, KeyReturnIcon } from "phosphor-svelte";
 
-	import Button from "$lib/components/ui/button/button.svelte";
-	import Input from "$lib/components/ui/input/input.svelte";
-    import * as Kbd from "$lib/components/ui/kbd/index";
+	import Button from "#lib/components/ui/button/button.svelte";
+	import Input from "#lib/components/ui/input/input.svelte";
+    import * as Kbd from "#lib/components/ui/kbd/index.ts";
 
-	import { loginAuthLoginPost, meAuthMeGet } from "$lib/api/auth/auth";
-	import type { UserResponse } from "$lib/api/model";
+	import { loginAuthLoginPost, meAuthMeGet } from "#lib/api/auth/auth.ts";
+	import type { UserResponse } from "#lib/api/model/index.ts";
 	import SignInConfirmation from "./SignInConfirmation.svelte";
-	import Switch from "$lib/components/ui/switch/switch.svelte";
-	import Label from "$lib/components/ui/label/label.svelte";
+	import Switch from "#lib/components/ui/switch/switch.svelte";
+	import Label from "#lib/components/ui/label/label.svelte";
 	import { startAuthentication } from "@simplewebauthn/browser";
 	import AuthenticationMessage from "./AuthenticationMessage.svelte";
 	import AuthenticationPage from "./AuthenticationPage.svelte";
-	import { createLoginPasskeyPasskeysLoginCreatePost, verifyLoginPasskeyPasskeysLoginVerifyPost } from "$lib/api/passkeys/passkeys";
+	import { createLoginPasskeyPasskeysLoginCreatePost, verifyLoginPasskeyPasskeysLoginVerifyPost } from "#lib/api/passkeys/passkeys.ts";
 
 
     interface Props {

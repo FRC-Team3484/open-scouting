@@ -10,7 +10,7 @@ Props:
     - `getFields` (`() => void`) - Function for fetching field data
 -->
 <script lang="ts">
-	import * as Select from "$lib/components/ui/select/index.js";
+	import * as Select from "#lib/components/ui/select/index.js";
 
 	import BaseField from "./BaseField.svelte";
 	import type { NestableScoutingField } from "./FieldsManager.svelte";

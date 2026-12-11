@@ -10,12 +10,12 @@ Users are also able to see the list of all changelogs.
 	import { onMount, type Component } from "svelte";
 	import { GithubLogoIcon, ListIcon, XCircleIcon } from "phosphor-svelte";
 
-	import Button from "$lib/components/ui/button/button.svelte";
-	import Checkbox from "$lib/components/ui/checkbox/checkbox.svelte";
-	import Label from "$lib/components/ui/label/label.svelte";
-	import Separator from "$lib/components/ui/separator/separator.svelte";
+	import Button from "#lib/components/ui/button/button.svelte";
+	import Checkbox from "#lib/components/ui/checkbox/checkbox.svelte";
+	import Label from "#lib/components/ui/label/label.svelte";
+	import Separator from "#lib/components/ui/separator/separator.svelte";
 
-	import { changelogDialogOpen, changelogDialogVersion } from "$lib/stores/dialog";
+	import { changelogDialogOpen, changelogDialogVersion } from "#lib/stores/dialog.ts";
 	import BaseDialog from "../dialogs/BaseDialog.svelte";
 
     
@@ -25,7 +25,7 @@ Users are also able to see the list of all changelogs.
     let neverShow: boolean = $state(false);
 
     let changelogModules = import.meta.glob(
-        "$lib/components/generic/changelog/logs/*.svelte",
+        "#lib/components/generic/changelog/logs/*.svelte",
         { eager: true }
     );
     let allChangelogs = $derived(

@@ -10,25 +10,25 @@ Allows for editing profile details, changing password, and updating settings
 	import { CircleNotchIcon, DatabaseIcon, GearIcon, ListIcon, SignOutIcon, UserIcon } from "phosphor-svelte";
 	import { navigating } from "$app/state";
     
-    import * as Card from "$lib/components/ui/card/index.js";
-    import Button from "$lib/components/ui/button/button.svelte";
-	import Separator from "$lib/components/ui/separator/separator.svelte";
-    import * as Sheet from "$lib/components/ui/sheet/index.js";
-    import * as Avatar from "$lib/components/ui/avatar/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
+    import Button from "#lib/components/ui/button/button.svelte";
+	import Separator from "#lib/components/ui/separator/separator.svelte";
+    import * as Sheet from "#lib/components/ui/sheet/index.js";
+    import * as Avatar from "#lib/components/ui/avatar/index.js";
     
-    import PageContainer from "$lib/components/layout/PageContainer.svelte";
-	import Logo from "$lib/components/generic/Logo.svelte";
+    import PageContainer from "#lib/components/layout/PageContainer.svelte";
+	import Logo from "#lib/components/generic/Logo.svelte";
 
-	import { signOut } from "$lib/utils/user";
-	import { type UserSetting } from "$lib/api/model";
-	import { getUserSettingsUsersMeGetSettingsGet, meAuthMeGet } from "$lib/api/auth/auth";
-	import ProfileSection from "$lib/components/profile/pages/ProfileSection.svelte";
-	import SettingsSection from "$lib/components/profile/pages/SettingsSection.svelte";
-	import Authentication from "$lib/components/generic/authentication/Authentication.svelte";
-	import DataSection from "$lib/components/profile/pages/DataSection.svelte";
-	import { user as userData } from "$lib/utils/auth";
+	import { signOut } from "#lib/utils/user.ts";
+	import { type UserSetting } from "#lib/api/model/index.ts";
+	import { getUserSettingsUsersMeGetSettingsGet, meAuthMeGet } from "#lib/api/auth/auth.ts";
+	import ProfileSection from "#lib/components/profile/pages/ProfileSection.svelte";
+	import SettingsSection from "#lib/components/profile/pages/SettingsSection.svelte";
+	import Authentication from "#lib/components/generic/authentication/Authentication.svelte";
+	import DataSection from "#lib/components/profile/pages/DataSection.svelte";
+	import { user as userData } from "#lib/utils/auth.ts";
 	import { online } from "svelte/reactivity/window";
-	import OfflineWarning from "$lib/components/generic/OfflineWarning.svelte";
+	import OfflineWarning from "#lib/components/generic/OfflineWarning.svelte";
 
 
     let section: "profile" | "settings" | "data" = $state("profile");

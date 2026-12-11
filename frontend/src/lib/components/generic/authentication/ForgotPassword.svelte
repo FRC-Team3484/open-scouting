@@ -20,12 +20,12 @@ Props:
     import { toast } from "svelte-sonner";
 	import { ArrowLeftIcon, ArrowRightIcon, CheckCircleIcon, CircleNotchIcon, EnvelopeIcon, KeyReturnIcon, PasswordIcon } from "phosphor-svelte";
 
-    import Button from "$lib/components/ui/button/button.svelte";
-    import Input from "$lib/components/ui/input/input.svelte";
-    import * as Kbd from "$lib/components/ui/kbd/index";
+    import Button from "#lib/components/ui/button/button.svelte";
+    import Input from "#lib/components/ui/input/input.svelte";
+    import * as Kbd from "#lib/components/ui/kbd/index.ts";
 
     import WhyAreEmailsDisabledDialog from "./WhyAreEmailsDisabledDialog.svelte";
-    import { forgotPasswordAuthForgotPasswordPost } from "$lib/api/auth/auth";
+    import { forgotPasswordAuthForgotPasswordPost } from "#lib/api/auth/auth.ts";
     import EmailVerification, { type EmailVerificationStatus } from "./EmailVerification.svelte";
     import AuthenticationMessage from "./AuthenticationMessage.svelte";
     import AuthenticationPage from "./AuthenticationPage.svelte";

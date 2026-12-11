@@ -14,16 +14,16 @@ TODO: Add field data rebuild button
 	import { toast } from "svelte-sonner";
     import type Dexie from "dexie";
 
-    import * as Sheet from "$lib/components/ui/sheet";
+    import * as Sheet from "#lib/components/ui/sheet/index.ts";
 	import Button from "../ui/button/button.svelte";
 	import { Separator } from "../ui/separator";
 	import Progress from "../ui/progress/progress.svelte";
     import * as Dialog from "../ui/dialog";
 	import Badge from "../ui/badge/badge.svelte";
 
-	import { db } from "$lib/utils/db";
-    import DrawerHeader from "$lib/components/generic/drawers/DrawerHeader.svelte";
-	import { fetchEventData, fetchGamePieceData, fetchSeasonData, pushFiles, pushMatchScoutingData, pushUnsyncedPitScoutingData } from "$lib/utils/sync";
+	import { db } from "#lib/utils/db.ts";
+    import DrawerHeader from "#lib/components/generic/drawers/DrawerHeader.svelte";
+	import { fetchEventData, fetchGamePieceData, fetchSeasonData, pushFiles, pushMatchScoutingData, pushUnsyncedPitScoutingData } from "#lib/utils/sync.ts";
 
 
     let totalSpace = $state(0);

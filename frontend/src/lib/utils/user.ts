@@ -1,6 +1,6 @@
 import { toast } from "svelte-sonner";
 
-import { getUserSettingsUsersMeGetSettingsGet, logoutAuthLogoutPost, updateUserSettingsUsersMeUpdateSettingsPost } from "$lib/api/auth/auth";
+import { getUserSettingsUsersMeGetSettingsGet, logoutAuthLogoutPost, updateUserSettingsUsersMeUpdateSettingsPost } from "#lib/api/auth/auth.ts";
 
 
 /**

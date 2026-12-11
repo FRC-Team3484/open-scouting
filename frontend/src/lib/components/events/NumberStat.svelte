@@ -10,7 +10,7 @@ Props:
     - `color` (`none | green | orange | red`) - The color of the number stat
 -->
 <script lang="ts">
-    import * as Card from "$lib/components/ui/card/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
 
     
     interface Props {

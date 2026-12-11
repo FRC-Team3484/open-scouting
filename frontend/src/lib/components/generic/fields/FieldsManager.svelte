@@ -21,9 +21,9 @@ Props:
     export type NestableScoutingField = ScoutingField & { fields: NestableScoutingField[] }
 </script>
 <script lang="ts">
-	import type { MatchScoutingFieldResponse, PitScoutingFieldResponse } from "$lib/api/model";
-	import { getSeasonFieldsFieldsSeasonSeasonUuidScoutingTypeGet } from "$lib/api/scouting-fields/scouting-fields";
-	import { db, type MatchScoutingField, type PitScoutingField, type ScoutingField, type ScoutingFieldOptions } from "$lib/utils/db";
+	import type { MatchScoutingFieldResponse, PitScoutingFieldResponse } from "#lib/api/model/index.ts";
+	import { getSeasonFieldsFieldsSeasonSeasonUuidScoutingTypeGet } from "#lib/api/scouting-fields/scouting-fields.ts";
+	import { db, type MatchScoutingField, type PitScoutingField, type ScoutingField, type ScoutingFieldOptions } from "#lib/utils/db.ts";
 	import { onMount } from "svelte";
 	import StringField from "./StringField.svelte";
 	import LargeNumberField from "./LargeNumberField.svelte";

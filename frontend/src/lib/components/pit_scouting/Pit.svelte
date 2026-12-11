@@ -15,10 +15,10 @@ Props:
 	import { slide } from "svelte/transition";
 	import { CaretDownIcon, CaretUpIcon, CheckCircleIcon, DotsThreeCircleIcon, FlagIcon, XCircleIcon } from "phosphor-svelte";
 
-    import * as Card from "$lib/components/ui/card/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
 	import Button from "../ui/button/button.svelte";
 
-	import type { PitScoutingData, SeasonPitScoutingQuestion } from "$lib/utils/db";
+	import type { PitScoutingData, SeasonPitScoutingQuestion } from "#lib/utils/db.ts";
 	import TextQuestion from "../generic/pit_questions/main/TextQuestion.svelte";
 	import NumberQuestion from "../generic/pit_questions/main/NumberQuestion.svelte";
 	import BooleanQuestion from "../generic/pit_questions/main/BooleanQuestion.svelte";
@@ -26,7 +26,7 @@ Props:
 	import ImageQuestion from "../generic/pit_questions/main/ImageQuestion.svelte";
 	import CreateReportDialog from "../generic/reports/CreateReportDialog.svelte";
 	import { pitVisibility } from "./pitVisibility";
-	import { type UserResponse } from "$lib/api/model";
+	import { type UserResponse } from "#lib/api/model/index.ts";
 
 
     interface Props {

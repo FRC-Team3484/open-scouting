@@ -5,12 +5,12 @@ Shows the features of Open Scouting on the index page
 <script lang="ts">
 	import { ArrowRightIcon, BinocularsIcon, CloudSlashIcon, DotsThreeOutlineIcon, GithubLogoIcon, HardDrivesIcon, ScrewdriverIcon, UsersThreeIcon } from "phosphor-svelte";
 
-    import * as Card from "$lib/components/ui/card/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
 
-    import match_scouting_1 from "$lib/assets/features/match_scouting_1.png";
-    import pit_scouting_1 from "$lib/assets/features/pit_scouting_1.png";
-    import data_view_1 from "$lib/assets/features/data_view_1.png";
-    import more_1 from "$lib/assets/features/more_1.png";
+    import match_scouting_1 from "#lib/assets/features/match_scouting_1.png";
+    import pit_scouting_1 from "#lib/assets/features/pit_scouting_1.png";
+    import data_view_1 from "#lib/assets/features/data_view_1.png";
+    import more_1 from "#lib/assets/features/more_1.png";
 	import FeatureCard from "./FeatureCard.svelte";
 	import Button from "../ui/button/button.svelte";
 </script>

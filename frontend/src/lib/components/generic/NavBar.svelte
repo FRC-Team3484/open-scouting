@@ -12,12 +12,12 @@ Displays information provided in MatchScoutingMatchInfo on the match scouting pa
 	import { ArrowRightIcon, ListIcon } from "phosphor-svelte";
 
 	import Button from "../ui/button/button.svelte";
-    import * as Sheet from "$lib/components/ui/sheet/index.js";
+    import * as Sheet from "#lib/components/ui/sheet/index.js";
 	import Badge from "../ui/badge/badge.svelte";
-    import * as Card from "$lib/components/ui/card/index.js"
+    import * as Card from "#lib/components/ui/card/index.js"
 	import Separator from "../ui/separator/separator.svelte";
 
-	import { matchScoutingMatchNumber, matchScoutingTeamNumber, matchScoutingTeamPosition } from "$lib/stores/match_scouting";
+	import { matchScoutingMatchNumber, matchScoutingTeamNumber, matchScoutingTeamPosition } from "#lib/stores/match_scouting.ts";
 	import Logo from "./Logo.svelte";
 	import User from "./User.svelte";
 	import ExperimentalWarning from "./ExperimentalWarning.svelte";

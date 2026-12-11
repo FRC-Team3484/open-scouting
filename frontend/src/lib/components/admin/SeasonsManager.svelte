@@ -16,15 +16,15 @@ Allows a superuser to create a new season, make a season the active one, and del
     import * as Dialog from "../ui/dialog/index.js";
     import Input from "../ui/input/input.svelte";
     import * as Form from "../ui/form/index.js";
-    import * as Card from "$lib/components/ui/card/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
 	import Checkbox from "../ui/checkbox/checkbox.svelte";
 	import Label from "../ui/label/label.svelte";
 	import Badge from "../ui/badge/badge.svelte";
     import * as AlertDialog from "../ui/alert-dialog/index.js";
 
-	import { CreateSeasonSeasonsCreatePostBody } from "$lib/zod/seasons/seasons";
-	import { activateSeasonSeasonsActivateSeasonUuidPost, createSeasonSeasonsCreatePost, deleteSeasonSeasonsDeleteSeasonUuidDelete, getSeasonsSeasonsGet } from "$lib/api/seasons/seasons";
-	import type { SeasonResponse } from "$lib/api/model";
+	import { CreateSeasonSeasonsCreatePostBody } from "#lib/zod/seasons/seasons.ts";
+	import { activateSeasonSeasonsActivateSeasonUuidPost, createSeasonSeasonsCreatePost, deleteSeasonSeasonsDeleteSeasonUuidDelete, getSeasonsSeasonsGet } from "#lib/api/seasons/seasons.ts";
+	import type { SeasonResponse } from "#lib/api/model/index.ts";
 
 
     let seasons: SeasonResponse[] = [];

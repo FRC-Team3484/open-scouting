@@ -6,9 +6,9 @@ Props:
     - `fields` (`DataSummaryEntry[]`) - All fields for the team
 -->
 <script lang="ts">
-	import Separator from "$lib/components/ui/separator/separator.svelte";
+	import Separator from "#lib/components/ui/separator/separator.svelte";
     
-	import type { DataSummaryEntry } from "$lib/api/model";
+	import type { DataSummaryEntry } from "#lib/api/model/index.ts";
 	import BaseTeamFolder from "./BaseTeamFolder.svelte";
 
     

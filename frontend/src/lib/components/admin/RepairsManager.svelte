@@ -19,15 +19,15 @@ Management page for repairs on the admin page
 	import { toast } from "svelte-sonner";
 	import { ChartBarIcon } from "phosphor-svelte";
 
-    import * as Card from "$lib/components/ui/card/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
 	import Button from "../ui/button/button.svelte";
 	import Badge from "../ui/badge/badge.svelte";
-    import * as Select from "$lib/components/ui/select";
-    import * as AlertDialog from "$lib/components/ui/alert-dialog/index.js";
+    import * as Select from "#lib/components/ui/select/index.ts";
+    import * as AlertDialog from "#lib/components/ui/alert-dialog/index.js";
 	import Separator from "../ui/separator/separator.svelte";
 
-	import type { RepairResponse } from "$lib/api/model";
-	import { deleteRepairDataRepairsDeleteDataTypeDataUuidDelete, getRepairsRepairsGetGet } from "$lib/api/repairs/repairs";
+	import type { RepairResponse } from "#lib/api/model/index.ts";
+	import { deleteRepairDataRepairsDeleteDataTypeDataUuidDelete, getRepairsRepairsGetGet } from "#lib/api/repairs/repairs.ts";
 	import Repair from "./repairs/Repair.svelte";
 	import DataSelector from "./repairs/DataSelector.svelte";
 

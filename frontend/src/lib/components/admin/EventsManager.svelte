@@ -10,14 +10,14 @@ Superusers can select more than one event at once to do actions on.
 	import { toast } from "svelte-sonner";
 	import { CalendarIcon, ListIcon, MapPinIcon, PlusCircleIcon } from "phosphor-svelte";
 
-    import * as Card from "$lib/components/ui/card";
+    import * as Card from "#lib/components/ui/card/index.ts";
 	import Badge from "../ui/badge/badge.svelte";
 	import Button from "../ui/button/button.svelte";
 	import Separator from "../ui/separator/separator.svelte";
-    import * as AlertDialog from "$lib/components/ui/alert-dialog";
+    import * as AlertDialog from "#lib/components/ui/alert-dialog/index.ts";
 
-	import type { AdminEventResponse } from "$lib/api/model";
-	import { deleteEventEventsDeleteEventUuidDelete, deleteMatchScoutingSubmissionsEventsDeleteEventUuidMatchScoutingSubmissionsDelete, deleteTeamPitsEventsDeleteEventUuidTeamPitsDelete, getAllEventsEventsGetGet } from "$lib/api/events/events";
+	import type { AdminEventResponse } from "#lib/api/model/index.ts";
+	import { deleteEventEventsDeleteEventUuidDelete, deleteMatchScoutingSubmissionsEventsDeleteEventUuidMatchScoutingSubmissionsDelete, deleteTeamPitsEventsDeleteEventUuidTeamPitsDelete, getAllEventsEventsGetGet } from "#lib/api/events/events.ts";
 
 
     let events: AdminEventResponse[] = $state([]);

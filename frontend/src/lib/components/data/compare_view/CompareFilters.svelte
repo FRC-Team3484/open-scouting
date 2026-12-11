@@ -10,16 +10,16 @@ Props:
 	import { onMount } from "svelte";
 	import { BuildingsIcon, CalendarIcon, FadersIcon, InfoIcon, PlusCircleIcon, SelectionIcon, UsersIcon, XIcon } from "phosphor-svelte";
 	import { toast } from "svelte-sonner";
-    import { db, type Event, type Season } from "$lib/utils/db";
+    import { db, type Event, type Season } from "#lib/utils/db.ts";
 
-    import * as Card from "$lib/components/ui/card/index.js";
-    import * as Select from "$lib/components/ui/select/index.js";
-    import * as AlertDialog from "$lib/components/ui/alert-dialog/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
+    import * as Select from "#lib/components/ui/select/index.js";
+    import * as AlertDialog from "#lib/components/ui/alert-dialog/index.js";
 	import Button from "../../ui/button/button.svelte";
 	import Separator from "../../ui/separator/separator.svelte";
 
-	import type { DataFiltersEvent, DataFiltersTeam, GetDataFiltersDataFiltersGetParams } from "$lib/api/model";
-	import { getDataFiltersDataFiltersGet } from "$lib/api/data/data";
+	import type { DataFiltersEvent, DataFiltersTeam, GetDataFiltersDataFiltersGetParams } from "#lib/api/model/index.ts";
+	import { getDataFiltersDataFiltersGet } from "#lib/api/data/data.ts";
 	import FilterList from "../FilterList.svelte";
 	import SelectMatchDialog from "./select_match_dialog/SelectMatchDialog.svelte";
 	import BaseDialog from "../../generic/dialogs/BaseDialog.svelte";

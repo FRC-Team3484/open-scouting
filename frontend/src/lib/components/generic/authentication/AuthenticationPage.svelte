@@ -10,7 +10,7 @@ Props:
     - `onCancelButtonClick` (`() => void`) - The function to call when the cancel button is clicked
 -->
 <script lang="ts">
-	import Button from "$lib/components/ui/button/button.svelte";
+	import Button from "#lib/components/ui/button/button.svelte";
 	import { ArrowLeftIcon, XCircleIcon } from "phosphor-svelte";
 	import type { Snippet } from "svelte";
 	import { slide } from "svelte/transition";

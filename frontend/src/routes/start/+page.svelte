@@ -26,13 +26,13 @@ Example URL:
 	import { goto } from "$app/navigation";
 	import { toast } from "svelte-sonner";
 
-	import Authentication from "$lib/components/start/Authentication.svelte";
-	import Header from "$lib/components/start/Header.svelte";
-	import Year from "$lib/components/start/Year.svelte";
-	import Events from "$lib/components/start/Events.svelte";
-	import Action from "$lib/components/start/Action.svelte";
-	import PageContainer from "$lib/components/layout/PageContainer.svelte";
-	import Link from "$lib/components/start/Link.svelte";
+	import Authentication from "#lib/components/start/Authentication.svelte";
+	import Header from "#lib/components/start/Header.svelte";
+	import Year from "#lib/components/start/Year.svelte";
+	import Events from "#lib/components/start/Events.svelte";
+	import Action from "#lib/components/start/Action.svelte";
+	import PageContainer from "#lib/components/layout/PageContainer.svelte";
+	import Link from "#lib/components/start/Link.svelte";
 
 
 	let page: "auth" | "year" | "events" | "action" | "link" = $state("auth"); // auth, year, events, action, link

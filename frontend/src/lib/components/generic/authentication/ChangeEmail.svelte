@@ -13,13 +13,13 @@ Props:
 <script lang="ts">
 	import { ArrowRightIcon, CheckCircleIcon, CircleNotchIcon, EnvelopeIcon, KeyReturnIcon } from "phosphor-svelte";
 
-	import Input from "$lib/components/ui/input/input.svelte";
-	import Button from "$lib/components/ui/button/button.svelte";
-    import * as Kbd from "$lib/components/ui/kbd/index";
+	import Input from "#lib/components/ui/input/input.svelte";
+	import Button from "#lib/components/ui/button/button.svelte";
+    import * as Kbd from "#lib/components/ui/kbd/index.ts";
 
     import type { VerifyUserStatus } from "./VerifyUser.svelte";
     import VerifyUser from "./VerifyUser.svelte";
-	import { changeEmailAuthChangeEmailPost, checkUniqueUsernameAuthCheckUniqueUsernameGet } from "$lib/api/auth/auth";
+	import { changeEmailAuthChangeEmailPost, checkUniqueUsernameAuthCheckUniqueUsernameGet } from "#lib/api/auth/auth.ts";
     import EmailVerification, { type EmailVerificationStatus } from "./EmailVerification.svelte";
     import { PUBLIC_EMAIL_ENABLED } from '$app/env/public';
     import AuthenticationPage from "./AuthenticationPage.svelte";

@@ -10,16 +10,16 @@ Props:
 	import { toast } from "svelte-sonner";
 	import { ArrowClockwiseIcon, CircleNotchIcon, ExportIcon, FileCsvIcon, FileTextIcon } from "phosphor-svelte";
 	import CompareTable from "../compare_view/CompareTable.svelte";
-    import * as Tabs from "$lib/components/ui/tabs";
+    import * as Tabs from "#lib/components/ui/tabs/index.ts";
     
-    import * as Card from "$lib/components/ui/card/index.js";
-	import Button from "$lib/components/ui/button/button.svelte";
-	import Separator from "$lib/components/ui/separator/separator.svelte";
-    import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
+	import Button from "#lib/components/ui/button/button.svelte";
+	import Separator from "#lib/components/ui/separator/separator.svelte";
+    import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.js";
 
 	import CompareCharts from "./CompareCharts.svelte";
-	import { getDataDataGetGet } from "$lib/api/data/data";
-	import type { DataTeamResponse, GetDataDataGetGetParams } from "$lib/api/model";
+	import { getDataDataGetGet } from "#lib/api/data/data.ts";
+	import type { DataTeamResponse, GetDataDataGetGetParams } from "#lib/api/model/index.ts";
 	import type { CompareFilters, Field } from "../../../../routes/data/+page.svelte";
 
 

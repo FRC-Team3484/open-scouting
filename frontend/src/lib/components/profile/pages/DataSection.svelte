@@ -10,17 +10,17 @@ TODO: Data here should probably be paginated
 	import { ArrowClockwiseIcon, ClockIcon, InfoIcon, TrashIcon } from "phosphor-svelte";
 	import { toast } from "svelte-sonner";
 
-    import * as Alert from "$lib/components/ui/alert";
-	import Button from "$lib/components/ui/button/button.svelte";
-	import Separator from "$lib/components/ui/separator/separator.svelte";
-    import * as Card from "$lib/components/ui/card";
-    import * as Select from "$lib/components/ui/select";
-	import Badge from "$lib/components/ui/badge/badge.svelte";
-    import * as AlertDialog from "$lib/components/ui/alert-dialog";
+    import * as Alert from "#lib/components/ui/alert/index.ts";
+	import Button from "#lib/components/ui/button/button.svelte";
+	import Separator from "#lib/components/ui/separator/separator.svelte";
+    import * as Card from "#lib/components/ui/card/index.ts";
+    import * as Select from "#lib/components/ui/select/index.ts";
+	import Badge from "#lib/components/ui/badge/badge.svelte";
+    import * as AlertDialog from "#lib/components/ui/alert-dialog/index.ts";
 
 	import Section from "./BaseSection.svelte";
-	import type { MyDataResponse } from "$lib/api/model";
-	import { deleteMyDataProfileDeleteTypeUuidDelete, getMyDataProfileMyDataGet } from "$lib/api/profile/profile";
+	import type { MyDataResponse } from "#lib/api/model/index.ts";
+	import { deleteMyDataProfileDeleteTypeUuidDelete, getMyDataProfileMyDataGet } from "#lib/api/profile/profile.ts";
     
 
     let data: MyDataResponse[] = $state([]);

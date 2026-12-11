@@ -12,21 +12,21 @@ Props:
 <script lang="ts">
 	import { toast } from "svelte-sonner";
 
-    import * as Card from "$lib/components/ui/card/index.js";
-    import * as AlertDialog from "$lib/components/ui/alert-dialog/index.js";
-	import Button from "$lib/components/ui/button/button.svelte";
-	import Badge from "$lib/components/ui/badge/badge.svelte";
+    import * as Card from "#lib/components/ui/card/index.js";
+    import * as AlertDialog from "#lib/components/ui/alert-dialog/index.js";
+	import Button from "#lib/components/ui/button/button.svelte";
+	import Badge from "#lib/components/ui/badge/badge.svelte";
 
-	import type { AdminPitResponse, GamepieceResponse, ScoutingFieldRepairResponse, SeasonResponse, SubmissionResponse } from "$lib/api/model";
-	import { getSeasonsSeasonsGet } from "$lib/api/seasons/seasons";
-	import BaseDialog from "$lib/components/generic/dialogs/BaseDialog.svelte";
-	import { getGamepiecesGamepiecesGet } from "$lib/api/gamepieces/gamepieces";
-	import { getMatchScoutingSubmissionsScoutingSubmissionsGet } from "$lib/api/match-scouting/match-scouting";
-	import { getAllPitsPitsGetGet } from "$lib/api/pit-scouting/pit-scouting";
+	import type { AdminPitResponse, GamepieceResponse, ScoutingFieldRepairResponse, SeasonResponse, SubmissionResponse } from "#lib/api/model/index.ts";
+	import { getSeasonsSeasonsGet } from "#lib/api/seasons/seasons.ts";
+	import BaseDialog from "#lib/components/generic/dialogs/BaseDialog.svelte";
+	import { getGamepiecesGamepiecesGet } from "#lib/api/gamepieces/gamepieces.ts";
+	import { getMatchScoutingSubmissionsScoutingSubmissionsGet } from "#lib/api/match-scouting/match-scouting.ts";
+	import { getAllPitsPitsGetGet } from "#lib/api/pit-scouting/pit-scouting.ts";
 	import type { ChooseDataDialogType } from "../RepairsManager.svelte";
-	import EventList from "$lib/components/generic/event_list/EventList.svelte";
-    import type { Event as EventType } from "$lib/utils/db";
-	import { getAllScoutingFieldsRepairsGetScoutingFieldsGet } from "$lib/api/repairs/repairs";
+	import EventList from "#lib/components/generic/event_list/EventList.svelte";
+    import type { Event as EventType } from "#lib/utils/db.ts";
+	import { getAllScoutingFieldsRepairsGetScoutingFieldsGet } from "#lib/api/repairs/repairs.ts";
 
 
     interface Props {

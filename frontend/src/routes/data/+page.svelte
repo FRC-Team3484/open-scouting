@@ -31,13 +31,13 @@ Page should be loaded like
     import { navigating } from "$app/state";
     import { CircleNotchIcon } from "phosphor-svelte";
 
-    import CompareViewFilters from "$lib/components/data/compare_view/CompareFilters.svelte";
-    import CompareManager from "$lib/components/data/compare_view/CompareManager.svelte";
-    import DataManager from "$lib/components/data/data_view/DataManager.svelte";
-    import DataViewFilters from "$lib/components/data/data_view/Filters.svelte";
-    import Header from "$lib/components/data/Header.svelte";
-    import PageContainer from "$lib/components/layout/PageContainer.svelte";
-    import OfflineWarning from "$lib/components/generic/OfflineWarning.svelte";
+    import CompareViewFilters from "#lib/components/data/compare_view/CompareFilters.svelte";
+    import CompareManager from "#lib/components/data/compare_view/CompareManager.svelte";
+    import DataManager from "#lib/components/data/data_view/DataManager.svelte";
+    import DataViewFilters from "#lib/components/data/data_view/Filters.svelte";
+    import Header from "#lib/components/data/Header.svelte";
+    import PageContainer from "#lib/components/layout/PageContainer.svelte";
+    import OfflineWarning from "#lib/components/generic/OfflineWarning.svelte";
 
 
     let filters: Filters = $state({year: 0, event_codes: [], team_numbers: []});

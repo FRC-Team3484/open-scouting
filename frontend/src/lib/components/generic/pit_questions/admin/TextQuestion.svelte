@@ -8,9 +8,9 @@ Props:
     - `getQuestions` (`() => void`) - The function for fetching the questions
 -->
 <script lang="ts">
-    import Input from "$lib/components/ui/input/input.svelte";
+    import Input from "#lib/components/ui/input/input.svelte";
 
-	import type { PitFieldResponse } from "$lib/api/model";
+	import type { PitFieldResponse } from "#lib/api/model/index.ts";
 	import BaseQuestion from "./BaseQuestion.svelte";
 
     

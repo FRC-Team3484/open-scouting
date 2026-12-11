@@ -8,10 +8,10 @@ Props:
     - `setEvent` (function) - The function for setting the event
 -->
 <script lang="ts">
-    import * as Card from "$lib/components/ui/card/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
 
 	import EventList from "../generic/event_list/EventList.svelte";
-    import { type Event } from "$lib/utils/db";
+    import { type Event } from "#lib/utils/db.ts";
 
 
     interface Props {

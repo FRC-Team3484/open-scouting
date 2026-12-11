@@ -17,13 +17,13 @@ Props:
 	import { toast } from "svelte-sonner";
 	import { DotsSixVerticalIcon, DotsThreeIcon, PencilIcon, TrashIcon } from "phosphor-svelte";
 
-	import Button from "$lib/components/ui/button/button.svelte";
-    import * as Card from "$lib/components/ui/card/index.js";
-    import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
+	import Button from "#lib/components/ui/button/button.svelte";
+    import * as Card from "#lib/components/ui/card/index.js";
+    import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.js";
 
-	import { deletePitFieldPitsFieldsFieldUuidDeleteDelete } from "$lib/api/pit-scouting/pit-scouting";
-	import { addPitScoutingQuestionData, addPitScoutingQuestionDialogOpen } from "$lib/stores/dialog";
-	import type { PitFieldResponse } from "$lib/api/model";
+	import { deletePitFieldPitsFieldsFieldUuidDeleteDelete } from "#lib/api/pit-scouting/pit-scouting.ts";
+	import { addPitScoutingQuestionData, addPitScoutingQuestionDialogOpen } from "#lib/stores/dialog.ts";
+	import type { PitFieldResponse } from "#lib/api/model/index.ts";
 
 
     interface Props {

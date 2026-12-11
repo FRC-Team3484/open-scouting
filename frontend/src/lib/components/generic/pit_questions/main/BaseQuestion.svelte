@@ -13,11 +13,11 @@ Props:
 	import { slide } from "svelte/transition";
 	import { CalendarIcon, EyeIcon, FlagIcon, PlusCircleIcon, UserIcon, XIcon } from "phosphor-svelte";
 
-	import Badge from "$lib/components/ui/badge/badge.svelte";
-    import Button from "$lib/components/ui/button/button.svelte";
-    import * as Card from "$lib/components/ui/card/index.js";
+	import Badge from "#lib/components/ui/badge/badge.svelte";
+    import Button from "#lib/components/ui/button/button.svelte";
+    import * as Card from "#lib/components/ui/card/index.js";
 	import type { Snippet } from "svelte";
-	import type { PitScoutingAnswer, SeasonPitScoutingQuestion } from "$lib/utils/db";
+	import type { PitScoutingAnswer, SeasonPitScoutingQuestion } from "#lib/utils/db.ts";
 	import CreateReportDialog from "../../reports/CreateReportDialog.svelte";
 
 

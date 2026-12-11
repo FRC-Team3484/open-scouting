@@ -17,11 +17,11 @@ Props:
 	import { dragHandle } from "svelte-dnd-action";
 	import { CaretDownIcon, CaretUpIcon, DotsSixVerticalIcon, DotsThreeIcon, FolderPlusIcon, PencilIcon, PlusCircleIcon, TrashIcon } from "phosphor-svelte";
 
-	import Button from "$lib/components/ui/button/button.svelte";
-    import * as Card from "$lib/components/ui/card/index.js";
-    import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
+	import Button from "#lib/components/ui/button/button.svelte";
+    import * as Card from "#lib/components/ui/card/index.js";
+    import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.js";
 
-	import { addFieldDialogOpen, addFieldParentUuid, addSectionDialogOpen, addSectionEditData, addSectionParentUuid } from "$lib/stores/dialog";
+	import { addFieldDialogOpen, addFieldParentUuid, addSectionDialogOpen, addSectionEditData, addSectionParentUuid } from "#lib/stores/dialog.ts";
 	import type { Snippet } from "svelte";
 	import Collapsable from "../Collapsable.svelte";
 	import type { NestableScoutingField } from "./FieldsManager.svelte";

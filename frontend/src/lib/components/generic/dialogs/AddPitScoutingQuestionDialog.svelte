@@ -14,17 +14,17 @@ Props:
 	import { zod4Client } from "sveltekit-superforms/adapters";
 
 	import BaseDialog from "./BaseDialog.svelte";
-	import Input from "$lib/components/ui/input/input.svelte";
-	import * as Select from "$lib/components/ui/select";
-	import * as Dialog from "$lib/components/ui/dialog";
-	import Button from "$lib/components/ui/button/button.svelte";
-	import * as Form from "$lib/components/ui/form";
-	import Label from "$lib/components/ui/label/label.svelte";
-	import Switch from "$lib/components/ui/switch/switch.svelte";
+	import Input from "#lib/components/ui/input/input.svelte";
+	import * as Select from "#lib/components/ui/select/index.ts";
+	import * as Dialog from "#lib/components/ui/dialog/index.ts";
+	import Button from "#lib/components/ui/button/button.svelte";
+	import * as Form from "#lib/components/ui/form/index.ts";
+	import Label from "#lib/components/ui/label/label.svelte";
+	import Switch from "#lib/components/ui/switch/switch.svelte";
 
-	import { addPitScoutingQuestionData, addPitScoutingQuestionDialogOpen } from "$lib/stores/dialog";
-	import { CreatePitFieldPitsFieldsSeasonUuidCreatePostBody } from "$lib/zod/pit-scouting/pit-scouting";
-	import { createPitFieldPitsFieldsSeasonUuidCreatePost, editPitFieldPitsFieldsSeasonUuidEditFieldUuidPatch } from "$lib/api/pit-scouting/pit-scouting";
+	import { addPitScoutingQuestionData, addPitScoutingQuestionDialogOpen } from "#lib/stores/dialog.ts";
+	import { CreatePitFieldPitsFieldsSeasonUuidCreatePostBody } from "#lib/zod/pit-scouting/pit-scouting.ts";
+	import { createPitFieldPitsFieldsSeasonUuidCreatePost, editPitFieldPitsFieldsSeasonUuidEditFieldUuidPatch } from "#lib/api/pit-scouting/pit-scouting.ts";
 
 	
 	interface Props {

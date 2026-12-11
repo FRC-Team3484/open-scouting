@@ -13,10 +13,10 @@ Props:
 <script lang="ts">
 	import { ArrowDownIcon, CheckCircleIcon, DotsThreeCircleIcon, RewindCircleIcon, XCircleIcon } from "phosphor-svelte";
 
-    import * as Card from "$lib/components/ui/card/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
 	import Button from "../ui/button/button.svelte";
 
-	import type { PitScoutingData, SeasonPitScoutingQuestion } from "$lib/utils/db";
+	import type { PitScoutingData, SeasonPitScoutingQuestion } from "#lib/utils/db.ts";
 
 
     interface Props {

@@ -19,16 +19,16 @@ Props:
     import { startAuthentication } from "@simplewebauthn/browser";
 	import { CheckCircleIcon, CircleNotchIcon, EnvelopeIcon, KeyIcon, KeyReturnIcon, UserCircleCheckIcon, UserCircleIcon, WarningIcon } from "phosphor-svelte";
 
-    import Button from "$lib/components/ui/button/button.svelte";
-    import * as Alert from "$lib/components/ui/alert/index";
-    import * as Kbd from "$lib/components/ui/kbd/index";
+    import Button from "#lib/components/ui/button/button.svelte";
+    import * as Alert from "#lib/components/ui/alert/index.ts";
+    import * as Kbd from "#lib/components/ui/kbd/index.ts";
 
     import EmailVerification, { type EmailVerificationStatus } from "./EmailVerification.svelte";
     import { PUBLIC_EMAIL_ENABLED } from '$app/env/public';
     import AuthenticationMessage from "./AuthenticationMessage.svelte";
     import AuthenticationPage from "./AuthenticationPage.svelte";
-    import { createVerificationCodeAuthCreateVerificationCodePost } from "$lib/api/auth/auth";
-    import { verifyVerificationPasskeyPasskeysVerificationVerifyPost } from "$lib/api/passkeys/passkeys";
+    import { createVerificationCodeAuthCreateVerificationCodePost } from "#lib/api/auth/auth.ts";
+    import { verifyVerificationPasskeyPasskeysVerificationVerifyPost } from "#lib/api/passkeys/passkeys.ts";
 
 
     interface Props {

@@ -6,13 +6,13 @@ Drawer for enabling and disabling data sync
 	import { toast } from "svelte-sonner";
 	import { CircleNotchIcon, CloudCheckIcon, CloudSlashIcon, XCircleIcon } from "phosphor-svelte";
 
-    import * as Sheet from "$lib/components/ui/sheet";
+    import * as Sheet from "#lib/components/ui/sheet/index.ts";
 	import Button from "../ui/button/button.svelte";
 	import { Separator } from "../ui/separator";
 
 	import DrawerHeader from "../generic/drawers/DrawerHeader.svelte";
-    import { syncStatus } from "$lib/stores/sync";
-	import { fetchEventData, fetchSeasonData, pushMatchScoutingData, pushUnsyncedPitScoutingData } from "$lib/utils/sync";
+    import { syncStatus } from "#lib/stores/sync.ts";
+	import { fetchEventData, fetchSeasonData, pushMatchScoutingData, pushUnsyncedPitScoutingData } from "#lib/utils/sync.ts";
 
 
     let open: boolean = $state(false);

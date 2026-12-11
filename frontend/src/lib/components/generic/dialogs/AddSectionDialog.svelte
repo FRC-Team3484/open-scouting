@@ -7,18 +7,18 @@ Props:
     - `getStructure` (`() => void`) - The function to get new field data from the server
 -->
 <script lang="ts">
-    import { addSectionDialogOpen, addSectionEditData, addSectionParentUuid } from "$lib/stores/dialog";
+    import { addSectionDialogOpen, addSectionEditData, addSectionParentUuid } from "#lib/stores/dialog.ts";
     
-    import * as Dialog from "$lib/components/ui/dialog";
-	import { Input } from "$lib/components/ui/input";
-    import * as Form from "$lib/components/ui/form";
+    import * as Dialog from "#lib/components/ui/dialog/index.ts";
+	import { Input } from "#lib/components/ui/input/index.ts";
+    import * as Form from "#lib/components/ui/form/index.ts";
 
     import BaseDialog from "./BaseDialog.svelte";
 	import { zod4Client } from "sveltekit-superforms/adapters";
-	import { createSeasonFieldFieldsSeasonSeasonUuidCreatePost, editSeasonFieldFieldsSeasonSeasonUuidEditFieldUuidPost } from "$lib/api/match-scouting-fields/match-scouting-fields";
-	import { CreateSeasonFieldFieldsSeasonSeasonUuidCreatePostBody } from "$lib/zod/match-scouting-fields/match-scouting-fields";
+	import { createSeasonFieldFieldsSeasonSeasonUuidCreatePost, editSeasonFieldFieldsSeasonSeasonUuidEditFieldUuidPost } from "#lib/api/match-scouting-fields/match-scouting-fields";
+	import { CreateSeasonFieldFieldsSeasonSeasonUuidCreatePostBody } from "#lib/zod/match-scouting-fields/match-scouting-fields";
 	import { superForm } from "sveltekit-superforms";
-	import Label from "$lib/components/ui/label/label.svelte";
+	import Label from "#lib/components/ui/label/label.svelte";
 	import { toast } from "svelte-sonner";
 	import { untrack } from "svelte";
 

@@ -19,17 +19,17 @@ Props:
 	import { CircleNotchIcon, ExportIcon, PlusCircleIcon, TrashIcon, XCircleIcon } from "phosphor-svelte";
     
     import Separator from "../ui/separator/separator.svelte";
-    import * as Card from "$lib/components/ui/card/index.js";
-	import { Button } from "$lib/components/ui/button/index.js";
-    import * as Dialog from "$lib/components/ui/dialog/index.js";
-    import * as Select from "$lib/components/ui/select/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
+	import { Button } from "#lib/components/ui/button/index.js";
+    import * as Dialog from "#lib/components/ui/dialog/index.js";
+    import * as Select from "#lib/components/ui/select/index.js";
 	import Input from "../ui/input/input.svelte";
 
-	import { db, type Event, type SeasonPitScoutingQuestion } from "$lib/utils/db";
+	import { db, type Event, type SeasonPitScoutingQuestion } from "#lib/utils/db.ts";
 	import AddPitScoutingQuestionDialog from "./dialogs/AddPitScoutingQuestionDialog.svelte";
-	import { addPitScoutingQuestionDialogOpen } from "$lib/stores/dialog";
-	import { clearPitFieldsPitsFieldsSeasonUuidClearDelete, createPitFieldPitsFieldsSeasonUuidCreatePost, getPitFieldsPitsFieldsSeasonUuidGet, getPitScoutingFieldPresetsPitsGetPresetsGet, movePitFieldsPitsFieldsSeasonUuidReorderPatch } from "$lib/api/pit-scouting/pit-scouting";
-	import type { PitScoutingPresetResponse, ReorderPitFieldsRequest } from "$lib/api/model";
+	import { addPitScoutingQuestionDialogOpen } from "#lib/stores/dialog.ts";
+	import { clearPitFieldsPitsFieldsSeasonUuidClearDelete, createPitFieldPitsFieldsSeasonUuidCreatePost, getPitFieldsPitsFieldsSeasonUuidGet, getPitScoutingFieldPresetsPitsGetPresetsGet, movePitFieldsPitsFieldsSeasonUuidReorderPatch } from "#lib/api/pit-scouting/pit-scouting.ts";
+	import type { PitScoutingPresetResponse, ReorderPitFieldsRequest } from "#lib/api/model/index.ts";
 
 	import TextQuestion from "./pit_questions/admin/TextQuestion.svelte";
 	import NumberQuestion from "./pit_questions/admin/NumberQuestion.svelte";

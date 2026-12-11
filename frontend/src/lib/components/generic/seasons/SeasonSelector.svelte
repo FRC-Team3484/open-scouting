@@ -12,14 +12,14 @@ Props:
 	import { onMount } from "svelte";
 	import { CalendarDotsIcon, CircleNotchIcon, InfoIcon } from "phosphor-svelte";
 
-    import * as Card from "$lib/components/ui/card/index.js";
-    import * as AlertDialog from "$lib/components/ui/alert-dialog/index.js";
-	import Badge from "$lib/components/ui/badge/badge.svelte";
-	import Button from "$lib/components/ui/button/button.svelte";
+    import * as Card from "#lib/components/ui/card/index.js";
+    import * as AlertDialog from "#lib/components/ui/alert-dialog/index.js";
+	import Badge from "#lib/components/ui/badge/badge.svelte";
+	import Button from "#lib/components/ui/button/button.svelte";
 
-	import { db, type Season } from "$lib/utils/db";
-	import { fetchSeasonData } from "$lib/utils/sync";
-	import { getSeasonsSeasonsGet } from "$lib/api/seasons/seasons";
+	import { db, type Season } from "#lib/utils/db.ts";
+	import { fetchSeasonData } from "#lib/utils/sync.ts";
+	import { getSeasonsSeasonsGet } from "#lib/api/seasons/seasons.ts";
 
 
     interface Props {

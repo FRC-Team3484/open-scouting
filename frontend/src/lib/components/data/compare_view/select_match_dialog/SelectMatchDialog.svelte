@@ -35,16 +35,16 @@ Props:
 	import { slide } from "svelte/transition";
 	import { BuildingsIcon, CaretUpDownIcon, CircleNotchIcon, ListIcon, PlusCircleIcon } from "phosphor-svelte";
 
-    import * as Alert from "$lib/components/ui/alert/index.js";
-    import * as Collapsible from "$lib/components/ui/collapsible/index.js";
-	import Button from "$lib/components/ui/button/button.svelte";
+    import * as Alert from "#lib/components/ui/alert/index.js";
+    import * as Collapsible from "#lib/components/ui/collapsible/index.js";
+	import Button from "#lib/components/ui/button/button.svelte";
 	import { buttonVariants } from "../../../ui/button";
 
-	import { db, type Event } from "$lib/utils/db";
-	import { theBlueAllianceApiFetch } from "$lib/utils/api";
+	import { db, type Event } from "#lib/utils/db.ts";
+	import { theBlueAllianceApiFetch } from "#lib/utils/api.ts";
 	import BaseDialog from "../../../generic/dialogs/BaseDialog.svelte";
 	import MatchItem from "./MatchItem.svelte";
-	import EventList from "$lib/components/generic/event_list/EventList.svelte";
+	import EventList from "#lib/components/generic/event_list/EventList.svelte";
 
 
     interface Props {

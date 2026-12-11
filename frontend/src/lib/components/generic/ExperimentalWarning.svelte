@@ -9,7 +9,7 @@ Props:
 <script lang="ts">
 	import { FlaskIcon } from "phosphor-svelte";
 
-    import * as AlertDialog from "$lib/components/ui/alert-dialog/index.js";
+    import * as AlertDialog from "#lib/components/ui/alert-dialog/index.js";
 
 
     interface Props {

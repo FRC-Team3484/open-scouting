@@ -12,17 +12,17 @@ Props:
 	import { zod4Client } from "sveltekit-superforms/adapters";
 	import { PlusCircleIcon, XIcon } from "phosphor-svelte";
 
-    import * as Card from "$lib/components/ui/card/index.js";
-    import * as Dialog from "$lib/components/ui/dialog/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
+    import * as Dialog from "#lib/components/ui/dialog/index.js";
 	import Button from "../ui/button/button.svelte";
 	import Input from "../ui/input/input.svelte";
-    import * as AlertDialog from "$lib/components/ui/alert-dialog/index.js";
-    import * as Form from "$lib/components/ui/form/index.js";
+    import * as AlertDialog from "#lib/components/ui/alert-dialog/index.js";
+    import * as Form from "#lib/components/ui/form/index.js";
 	import Label from "../ui/label/label.svelte";
 
-    import { getSeasonGamepiecesGamepiecesSeasonSeasonUuidGet, createGamepieceGamepiecesCreatePost, deleteGamepieceGamepiecesDeleteGamepieceUuidDelete } from "$lib/api/gamepieces/gamepieces"
-    import { type GamepieceResponse } from "$lib/api/model";
-    import { CreateGamepieceGamepiecesCreatePostBody } from "$lib/zod/gamepieces/gamepieces";
+    import { getSeasonGamepiecesGamepiecesSeasonSeasonUuidGet, createGamepieceGamepiecesCreatePost, deleteGamepieceGamepiecesDeleteGamepieceUuidDelete } from "#lib/api/gamepieces/gamepieces.ts"
+    import { type GamepieceResponse } from "#lib/api/model/index.ts";
+    import { CreateGamepieceGamepiecesCreatePostBody } from "#lib/zod/gamepieces/gamepieces.ts";
 
 
     interface Props {

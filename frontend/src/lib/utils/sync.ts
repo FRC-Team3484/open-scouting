@@ -5,19 +5,19 @@ import { browser } from "$app/env";
 import { db, type Event, type Season } from "./db";
 import { theBlueAllianceApiFetch } from "./api";
 import { VERSION } from "./constants";
-import { menuState } from "$lib/stores/menu";
-import { syncStatus } from "$lib/stores/sync";
-import { changelogDialogOpen, changelogDialogVersion } from "$lib/stores/dialog"
+import { menuState } from "#lib/stores/menu.ts";
+import { syncStatus } from "#lib/stores/sync.ts";
+import { changelogDialogOpen, changelogDialogVersion } from "#lib/stores/dialog.ts"
 
-import type { SeasonResponse, EventResponse, MatchScoutingRequest, SubmitPitFieldAnswerRequest, BodyUploadImageUploadImagePost, UploadImageUploadImagePostParams } from "$lib/api/model";
-import { getSeasonsSeasonsGet } from "$lib/api/seasons/seasons";
-import { submitPitPitsSubmitSeasonUuidTeamNumberPost, getPitsPitsGetSeasonUuidEventCodePost } from "$lib/api/pit-scouting/pit-scouting"
-import { getCustomEventsEventCustomSeasonUuidGet } from "$lib/api/events/events"
-import { submitMatchScoutingScoutingSubmitPost } from "$lib/api/match-scouting/match-scouting";
-import { getServerStatusStatusGet } from "$lib/api/generic/generic";
-import { uploadImageUploadImagePost } from "$lib/api/uploads/uploads";
+import type { SeasonResponse, EventResponse, MatchScoutingRequest, SubmitPitFieldAnswerRequest, BodyUploadImageUploadImagePost, UploadImageUploadImagePostParams } from "#lib/api/model/index.ts";
+import { getSeasonsSeasonsGet } from "#lib/api/seasons/seasons.ts";
+import { submitPitPitsSubmitSeasonUuidTeamNumberPost, getPitsPitsGetSeasonUuidEventCodePost } from "#lib/api/pit-scouting/pit-scouting.ts"
+import { getCustomEventsEventCustomSeasonUuidGet } from "#lib/api/events/events.ts"
+import { submitMatchScoutingScoutingSubmitPost } from "#lib/api/match-scouting/match-scouting.ts";
+import { getServerStatusStatusGet } from "#lib/api/generic/generic.ts";
+import { uploadImageUploadImagePost } from "#lib/api/uploads/uploads.ts";
 import { online } from "svelte/reactivity/window";
-import { getGamepiecesGamepiecesGet } from "$lib/api/gamepieces/gamepieces";
+import { getGamepiecesGamepiecesGet } from "#lib/api/gamepieces/gamepieces.ts";
 
 /**
  * Checks if syncing is enabled by the user

@@ -13,15 +13,15 @@ Props:
 	import { toast } from "svelte-sonner";
 	import { TrashIcon } from "phosphor-svelte";
     
-    import * as Card from "$lib/components/ui/card/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
 	import Badge from "../../ui/badge/badge.svelte";
-	import { Button } from "$lib/components/ui/button";
-    import * as AlertDialog from "$lib/components/ui/alert-dialog/index.js";
+	import { Button } from "#lib/components/ui/button/index.ts";
+    import * as AlertDialog from "#lib/components/ui/alert-dialog/index.js";
 
-	import type { RepairResponse } from "$lib/api/model";
+	import type { RepairResponse } from "#lib/api/model/index.ts";
 	import type { ChooseDataDialog, ChooseDataDialogType } from "../RepairsManager.svelte";
 	import { untrack } from "svelte";
-	import { fixRepairRepairsFixPost } from "$lib/api/repairs/repairs";
+	import { fixRepairRepairsFixPost } from "#lib/api/repairs/repairs.ts";
 
 
     interface Props {

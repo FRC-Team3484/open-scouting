@@ -6,8 +6,8 @@ Handles the submit button for match scouting
 	import { toast } from "svelte-sonner";
 	import { CheckCircleIcon, TrashIcon, XCircleIcon } from "phosphor-svelte";
 
-    import * as Card from "$lib/components/ui/card/index.js";
-    import * as Dialog from "$lib/components/ui/dialog/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
+    import * as Dialog from "#lib/components/ui/dialog/index.js";
     import Button from "../ui/button/button.svelte";
 
 

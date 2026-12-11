@@ -5,8 +5,8 @@ Alert dialog for more details on why emails are disabled
 <script lang="ts">
 	import { QuestionIcon } from "phosphor-svelte";
 
-    import * as AlertDialog from "$lib/components/ui/alert-dialog";
-    import Button from "$lib/components/ui/button/button.svelte";
+    import * as AlertDialog from "#lib/components/ui/alert-dialog/index.ts";
+    import Button from "#lib/components/ui/button/button.svelte";
 </script>
 
 <AlertDialog.Root>

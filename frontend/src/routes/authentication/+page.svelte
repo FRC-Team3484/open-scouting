@@ -10,14 +10,14 @@ Allows for the user to sign into their account, or create a new account.
 	import { online } from "svelte/reactivity/window";
 	import { ArrowRightIcon, CircleNotchIcon, QuestionMarkIcon } from "phosphor-svelte";
 
-	import Button from "$lib/components/ui/button/button.svelte";
+	import Button from "#lib/components/ui/button/button.svelte";
     
-    import Logo from "$lib/components/generic/Logo.svelte";
-	import PageContainer from "$lib/components/layout/PageContainer.svelte";
-	import Authentication from "$lib/components/generic/authentication/Authentication.svelte";
-	import type { ForgotPasswordStatus } from "$lib/components/generic/authentication/ForgotPassword.svelte";
-	import { user } from "$lib/utils/auth";
-	import OfflineWarning from "$lib/components/generic/OfflineWarning.svelte";
+    import Logo from "#lib/components/generic/Logo.svelte";
+	import PageContainer from "#lib/components/layout/PageContainer.svelte";
+	import Authentication from "#lib/components/generic/authentication/Authentication.svelte";
+	import type { ForgotPasswordStatus } from "#lib/components/generic/authentication/ForgotPassword.svelte";
+	import { user } from "#lib/utils/auth.ts";
+	import OfflineWarning from "#lib/components/generic/OfflineWarning.svelte";
 
 
     let page: "signin" | "signup" | "forgot_password" = $state("signin");

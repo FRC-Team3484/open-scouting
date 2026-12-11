@@ -8,13 +8,13 @@ Allows pits to be deleted, for one or many that are selected.
 	import { onMount } from "svelte";
 	import { toast } from "svelte-sonner";
 
-    import * as Card from "$lib/components/ui/card";
+    import * as Card from "#lib/components/ui/card/index.ts";
 	import Button from "../ui/button/button.svelte";
 	import Separator from "../ui/separator/separator.svelte";
-    import * as AlertDialog from "$lib/components/ui/alert-dialog";
+    import * as AlertDialog from "#lib/components/ui/alert-dialog/index.ts";
 
-	import type { AdminPitResponse } from "$lib/api/model";
-	import { deletePitPitsDeletePitUuidDelete, getAllPitsPitsGetGet } from "$lib/api/pit-scouting/pit-scouting";
+	import type { AdminPitResponse } from "#lib/api/model/index.ts";
+	import { deletePitPitsDeletePitUuidDelete, getAllPitsPitsGetGet } from "#lib/api/pit-scouting/pit-scouting.ts";
 
 
     let pits: AdminPitResponse[] = $state([]);

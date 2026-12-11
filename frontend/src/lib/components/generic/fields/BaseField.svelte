@@ -18,11 +18,11 @@ Props:
 	import { dragHandle } from "svelte-dnd-action";
 	import type { Snippet } from "svelte";
     
-	import Button from "$lib/components/ui/button/button.svelte";
-    import * as Card from "$lib/components/ui/card/index.js";
-    import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
+	import Button from "#lib/components/ui/button/button.svelte";
+    import * as Card from "#lib/components/ui/card/index.js";
+    import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.js";
 
-	import { addFieldDialogOpen, addFieldEditData } from "$lib/stores/dialog";
+	import { addFieldDialogOpen, addFieldEditData } from "#lib/stores/dialog.ts";
 	import type { NestableScoutingField } from "./FieldsManager.svelte";
 
 

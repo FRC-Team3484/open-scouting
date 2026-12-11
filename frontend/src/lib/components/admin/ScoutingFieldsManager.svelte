@@ -1,7 +1,7 @@
 <script lang="ts">
-    import * as Card from "$lib/components/ui/card";
+    import * as Card from "#lib/components/ui/card/index.ts";
 
-	import type { Season } from "$lib/utils/db";
+	import type { Season } from "#lib/utils/db.ts";
 	import { RobotIcon } from "phosphor-svelte";
 	import FieldsManager from "../generic/fields/FieldsManager.svelte";
 	import SeasonSelector from "../generic/seasons/SeasonSelector.svelte";

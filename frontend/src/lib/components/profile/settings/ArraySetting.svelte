@@ -7,9 +7,9 @@ Props:
     - `getNewSettings` (`() => void`) - A function to get the new settings
 -->
 <script lang="ts">
-	import type { UserSetting } from "$lib/api/model";
-	import Button from "$lib/components/ui/button/button.svelte";
-	import Input from "$lib/components/ui/input/input.svelte";
+	import type { UserSetting } from "#lib/api/model/index.ts";
+	import Button from "#lib/components/ui/button/button.svelte";
+	import Input from "#lib/components/ui/input/input.svelte";
 	import { PlusCircleIcon, TrashIcon } from "phosphor-svelte";
 	import BaseSetting from "./BaseSetting.svelte";
 

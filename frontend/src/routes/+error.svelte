@@ -6,8 +6,8 @@ Page returned from the server on a 404 or other internal error
 	import { BugIcon, HouseIcon, SmileySadIcon } from "phosphor-svelte";
 	import { page } from "$app/state";
 
-	import PageContainer from "$lib/components/layout/PageContainer.svelte";
-	import Button from "$lib/components/ui/button/button.svelte";
+	import PageContainer from "#lib/components/layout/PageContainer.svelte";
+	import Button from "#lib/components/ui/button/button.svelte";
 </script>
 
 <PageContainer>

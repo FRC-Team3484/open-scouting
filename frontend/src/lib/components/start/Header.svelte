@@ -13,7 +13,7 @@ Props:
     import { slide } from "svelte/transition";
 	import { ArrowDownIcon, ArrowLeftIcon } from "phosphor-svelte";
 
-    import * as Card from "$lib/components/ui/card";
+    import * as Card from "#lib/components/ui/card/index.ts";
 	import Logo from "../generic/Logo.svelte";
 	import Button from "../ui/button/button.svelte";
 	import Separator from "../ui/separator/separator.svelte";

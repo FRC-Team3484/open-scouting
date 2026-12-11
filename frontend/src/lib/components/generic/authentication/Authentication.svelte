@@ -26,7 +26,7 @@ Props:
 <script lang="ts">
 	import { EnvelopeIcon, FingerprintIcon, KeyIcon, TrashIcon, UserCircleIcon, UserCirclePlusIcon } from "phosphor-svelte";
 
-    import * as Card from "$lib/components/ui/card/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
 
 	import AuthenticationModeHeader from "./AuthenticationModeHeader.svelte";
 	import SignIn from "./SignIn.svelte";

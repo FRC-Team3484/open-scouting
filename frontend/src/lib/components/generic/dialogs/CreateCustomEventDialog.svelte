@@ -11,16 +11,16 @@ Props:
 	import { zod4Client } from "sveltekit-superforms/adapters";
 	import { toast } from "svelte-sonner";
 
-	import Input from "$lib/components/ui/input/input.svelte";
-	import * as Select from "$lib/components/ui/select";
-	import * as Dialog from "$lib/components/ui/dialog";
-	import * as Form from "$lib/components/ui/form";
-	import Label from "$lib/components/ui/label/label.svelte";
-	import Separator from "$lib/components/ui/separator/separator.svelte";
+	import Input from "#lib/components/ui/input/input.svelte";
+	import * as Select from "#lib/components/ui/select/index.ts";
+	import * as Dialog from "#lib/components/ui/dialog/index.ts";
+	import * as Form from "#lib/components/ui/form/index.ts";
+	import Label from "#lib/components/ui/label/label.svelte";
+	import Separator from "#lib/components/ui/separator/separator.svelte";
 	
-	import { db, type Season } from "$lib/utils/db";
-	import { CreateCustomEventEventCustomSeasonUuidCreatePostBody } from "$lib/zod/events/events";
-	import { createCustomEventEventCustomSeasonUuidCreatePost } from "$lib/api/events/events";
+	import { db, type Season } from "#lib/utils/db.ts";
+	import { CreateCustomEventEventCustomSeasonUuidCreatePostBody } from "#lib/zod/events/events.ts";
+	import { createCustomEventEventCustomSeasonUuidCreatePost } from "#lib/api/events/events.ts";
 	import BaseDialog from "./BaseDialog.svelte";
 
 

@@ -34,13 +34,13 @@ Props:
     } from "phosphor-svelte";
 
     import { toast } from "svelte-sonner";
-    import Button from "$lib/components/ui/button/button.svelte";
-    import * as AlertDialog from "$lib/components/ui/alert-dialog/index.js";
-    import * as InputOTP from "$lib/components/ui/input-otp/index.js";
-    import * as Kbd from "$lib/components/ui/kbd/index.js";
+    import Button from "#lib/components/ui/button/button.svelte";
+    import * as AlertDialog from "#lib/components/ui/alert-dialog/index.js";
+    import * as InputOTP from "#lib/components/ui/input-otp/index.js";
+    import * as Kbd from "#lib/components/ui/kbd/index.js";
 	import { REGEXP_ONLY_DIGITS } from "bits-ui";
 
-	import { createVerificationCodeAuthCreateVerificationCodePost, verifyVerificationCodeAuthVerifyVerificationCodePost } from "$lib/api/auth/auth";
+	import { createVerificationCodeAuthCreateVerificationCodePost, verifyVerificationCodeAuthVerifyVerificationCodePost } from "#lib/api/auth/auth.ts";
     import WhyAreEmailsDisabledDialog from "./WhyAreEmailsDisabledDialog.svelte";
     import AuthenticationMessage from "./AuthenticationMessage.svelte";
     import AuthenticationPage from "./AuthenticationPage.svelte";

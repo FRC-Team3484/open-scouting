@@ -6,9 +6,9 @@ Props:
     - `others` (`DataOtherStatEntry[]`) - All other fields for the team
 -->
 <script lang="ts">
-    import * as Card from "$lib/components/ui/card/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
 
-	import type { DataOtherStatEntry } from "$lib/api/model";
+	import type { DataOtherStatEntry } from "#lib/api/model/index.ts";
 	import BaseTeamFolder from "./BaseTeamFolder.svelte";
     
 

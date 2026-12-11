@@ -13,26 +13,26 @@ Presents a warning dialog to the user when in production.
     import { online } from "svelte/reactivity/window";
     import { navigating } from "$app/state";
 
-    import * as Card from "$lib/components/ui/card/index.js";
-	import Button from "$lib/components/ui/button/button.svelte";
-	import Separator from "$lib/components/ui/separator/separator.svelte";
-    import * as AlertDialog from "$lib/components/ui/alert-dialog/index.js";
-	import Badge from "$lib/components/ui/badge/badge.svelte";
+    import * as Card from "#lib/components/ui/card/index.js";
+	import Button from "#lib/components/ui/button/button.svelte";
+	import Separator from "#lib/components/ui/separator/separator.svelte";
+    import * as AlertDialog from "#lib/components/ui/alert-dialog/index.js";
+	import Badge from "#lib/components/ui/badge/badge.svelte";
     
-	import PageContainer from "$lib/components/layout/PageContainer.svelte";
-	import SeasonsManager from "$lib/components/admin/SeasonsManager.svelte";
-	import AdminHeader from "$lib/components/admin/AdminHeader.svelte";
-	import UsersManager from "$lib/components/admin/UsersManager.svelte";
-	import EventManager from "$lib/components/admin/EventsManager.svelte";
-	import MatchScoutingSubmissionsManager from "$lib/components/admin/MatchScoutingSubmissionsManager.svelte";
-	import PitScoutingDataManager from "$lib/components/admin/PitScoutingDataManager.svelte";
-	import { getReportsCountReportsGetCountGet } from "$lib/api/reports/reports";
-	import ReportsManager from "$lib/components/admin/ReportsManager.svelte";
-	import { getRepairCountRepairsGetCountGet } from "$lib/api/repairs/repairs";
-	import RepairsManager from "$lib/components/admin/RepairsManager.svelte";
-	import { user } from "$lib/utils/auth";
-	import OfflineWarning from "$lib/components/generic/OfflineWarning.svelte";
-	import ScoutingFieldsManager from "$lib/components/admin/ScoutingFieldsManager.svelte";
+	import PageContainer from "#lib/components/layout/PageContainer.svelte";
+	import SeasonsManager from "#lib/components/admin/SeasonsManager.svelte";
+	import AdminHeader from "#lib/components/admin/AdminHeader.svelte";
+	import UsersManager from "#lib/components/admin/UsersManager.svelte";
+	import EventManager from "#lib/components/admin/EventsManager.svelte";
+	import MatchScoutingSubmissionsManager from "#lib/components/admin/MatchScoutingSubmissionsManager.svelte";
+	import PitScoutingDataManager from "#lib/components/admin/PitScoutingDataManager.svelte";
+	import { getReportsCountReportsGetCountGet } from "#lib/api/reports/reports.ts";
+	import ReportsManager from "#lib/components/admin/ReportsManager.svelte";
+	import { getRepairCountRepairsGetCountGet } from "#lib/api/repairs/repairs.ts";
+	import RepairsManager from "#lib/components/admin/RepairsManager.svelte";
+	import { user } from "#lib/utils/auth.ts";
+	import OfflineWarning from "#lib/components/generic/OfflineWarning.svelte";
+	import ScoutingFieldsManager from "#lib/components/admin/ScoutingFieldsManager.svelte";
 
 
     type Page = "start" | "seasons" | "scouting_fields" | "users" | "events" | "match_scouting" | "pit_scouting" | "reports" | "repairs";

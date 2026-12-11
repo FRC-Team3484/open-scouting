@@ -8,11 +8,11 @@ TODO: Fetch season uuid from the local database instead
 	import { online } from "svelte/reactivity/window";
 	import { CircleNotchIcon } from "phosphor-svelte";
 
-	import { db, type Event } from "$lib/utils/db";
-	import MatchScoutingFields from "$lib/components/generic/MatchScoutingFields.svelte";
-	import PageContainer from "$lib/components/layout/PageContainer.svelte";
-	import Header from "$lib/components/match_scouting/Header.svelte";
-	import OfflineWarning from "$lib/components/generic/OfflineWarning.svelte";
+	import { db, type Event } from "#lib/utils/db.ts";
+	import MatchScoutingFields from "#lib/components/generic/MatchScoutingFields.svelte";
+	import PageContainer from "#lib/components/layout/PageContainer.svelte";
+	import Header from "#lib/components/match_scouting/Header.svelte";
+	import OfflineWarning from "#lib/components/generic/OfflineWarning.svelte";
 
 
     let season_uuid: string = $state("");

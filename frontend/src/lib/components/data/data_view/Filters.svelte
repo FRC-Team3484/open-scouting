@@ -10,18 +10,18 @@ Props:
 	import { BuildingsIcon, CalendarIcon, FadersIcon, InfoIcon, PlusCircleIcon, UserIcon, XIcon } from "phosphor-svelte";
 	import { toast } from "svelte-sonner";
 
-    import * as Card from "$lib/components/ui/card/index.js";
-    import * as Select from "$lib/components/ui/select/index.js";
-    import * as AlertDialog from "$lib/components/ui/alert-dialog/index.js";
-	import Button from "$lib/components/ui/button/button.svelte";
+    import * as Card from "#lib/components/ui/card/index.js";
+    import * as Select from "#lib/components/ui/select/index.js";
+    import * as AlertDialog from "#lib/components/ui/alert-dialog/index.js";
+	import Button from "#lib/components/ui/button/button.svelte";
 
-	import { db, type Event, type Season } from "$lib/utils/db";
-	import type { Filters as EventListFilters } from "$lib/components/generic/event_list/EventList.svelte";
-	import type { DataFiltersEvent, DataFiltersTeam, GetDataFiltersDataFiltersGetParams } from "$lib/api/model";
-	import { getDataFiltersDataFiltersGet } from "$lib/api/data/data";
-	import BaseDialog from "$lib/components/generic/dialogs/BaseDialog.svelte";
+	import { db, type Event, type Season } from "#lib/utils/db.ts";
+	import type { Filters as EventListFilters } from "#lib/components/generic/event_list/EventList.svelte";
+	import type { DataFiltersEvent, DataFiltersTeam, GetDataFiltersDataFiltersGetParams } from "#lib/api/model/index.ts";
+	import { getDataFiltersDataFiltersGet } from "#lib/api/data/data.ts";
+	import BaseDialog from "#lib/components/generic/dialogs/BaseDialog.svelte";
 	import FilterList from "../FilterList.svelte";
-	import EventList from "$lib/components/generic/event_list/EventList.svelte";
+	import EventList from "#lib/components/generic/event_list/EventList.svelte";
 	import type { Filters } from "../../../../routes/data/+page.svelte";
     
 

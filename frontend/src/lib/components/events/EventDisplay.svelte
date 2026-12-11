@@ -11,14 +11,14 @@ Props:
 	import { slide } from "svelte/transition";
 	import { ArrowSquareOutIcon, CalendarBlankIcon, ChartBarIcon, DatabaseIcon, PlusCircleIcon, WrenchIcon } from "phosphor-svelte";
 
-    import * as Card from "$lib/components/ui/card/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
 	import Badge from "../ui/badge/badge.svelte";
 	import Separator from "../ui/separator/separator.svelte";
 	import Button from "../ui/button/button.svelte";
 
-	import { getEventInfoEventInfoYearEventCodeGet } from "$lib/api/events/events";
-	import type { EventInfoResponse } from "$lib/api/model";
-	import type { Event } from "$lib/utils/db";
+	import { getEventInfoEventInfoYearEventCodeGet } from "#lib/api/events/events.ts";
+	import type { EventInfoResponse } from "#lib/api/model/index.ts";
+	import type { Event } from "#lib/utils/db.ts";
 	import NumberStat from "./NumberStat.svelte";
     
 
