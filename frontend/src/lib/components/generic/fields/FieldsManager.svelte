@@ -17,12 +17,23 @@ Props:
         organizationUuid: string
     }
     export type FieldManagerContext = FieldManagerContextSeason | FieldManagerContextOrganization
+
+    export type NestableScoutingField = ScoutingField & { fields: NestableScoutingField[] }
 </script>
 <script lang="ts">
 	import type { MatchScoutingFieldResponse, PitScoutingFieldResponse } from "$lib/api/model";
 	import { getSeasonFieldsFieldsSeasonSeasonUuidScoutingTypeGet } from "$lib/api/scouting-fields/scouting-fields";
 	import { db, type MatchScoutingField, type PitScoutingField, type ScoutingField, type ScoutingFieldOptions } from "$lib/utils/db";
 	import { onMount } from "svelte";
+	import StringField from "./StringField.svelte";
+	import LargeNumberField from "./LargeNumberField.svelte";
+	import SmallNumberField from "./SmallNumberField.svelte";
+	import CoarseSmallNumberField from "./CoarseSmallNumberField.svelte";
+	import BooleanField from "./BooleanField.svelte";
+	import ChoiceField from "./ChoiceField.svelte";
+	import MultipleChoiceField from "./MultipleChoiceField.svelte";
+	import Section from "./Section.svelte";
+	import { dragHandleZone } from "svelte-dnd-action";
 
     interface MatchScoutingProps {
         scoutingType: 'match'
@@ -36,7 +47,9 @@ Props:
     }
     let { scoutingType, mode, context }: MatchScoutingProps | PitScoutingProps = $props();
 
-    let fields: ScoutingField[] = $state([]);
+    let fields: NestableScoutingField[] = $state([]);
+
+    $inspect(fields);
 
     /**
      * Converts server fields to client fields
@@ -82,6 +95,61 @@ Props:
     }
 
     /**
+     * Converts flat list of fields to a nested list, where each field has a list of its children. They are ordered in this list by order.
+     * @param fields
+     */
+    function convertFieldsToNested(fields: ScoutingField[]): NestableScoutingField[] {
+        return fields.reduce((acc, field) => {
+            if (field.scouting_type == "match") {
+                const parent = acc.find((f) => f.uuid === field.parent_uuid);
+                if (parent) {
+                    parent.fields.push(field);
+                } else {
+                    acc.push({ ...field, fields: [] });
+                }
+                return acc;
+            } else {
+                acc.push({ ...field, fields: [] });
+                return acc;
+            }
+        }, [] as NestableScoutingField[]);
+    }
+
+    /**
+     * Handler for when a drag item is being hovered over a drop area
+     * 
+     * @param e Drag and drop event
+     */
+    function handleDndConsider(e: Event) {
+        fields = e.detail.items;
+    }
+
+    /**
+     * Handler for when a drag item has been released into a drop area
+     * 
+     * @param e Drag and drop event
+     */
+    async function handleDndFinalize(e: Event) {
+        fields = normalizeOrders(e.detail.items);
+        // await updateOrders();
+    }
+
+    /**
+	 * Given a list of fields, adjust their internal orders to match their position in the list
+	 * 
+	 * @param fields The fields to normalize
+	 */
+	function normalizeOrders(fields: NestableScoutingField[]): NestableScoutingField[] {
+        return fields.map((item, index) => ({
+            ...item,
+            order: index,
+            fields: Array.isArray(item.fields)
+                ? normalizeOrders(item.fields)
+                : item.fields
+        }));
+    }
+
+    /**
      * Get the fields from the local cache if previewing or scouting, or from the server if editing.
      * Fetches organization fields if the context is an organization, otherwise season fields.
      */
@@ -115,7 +183,54 @@ Props:
         }
     }
 
+    async function getStructure() {
+        fields = convertFieldsToNested(await getFields());
+    }
+
+    function updateOrders() {
+
+    }
+
     onMount(async () => {
-        fields = await getFields();
+        await getStructure();
     });
 </script>
+
+{#snippet fieldsBlock()}
+    {#each fields as field (field.uuid)}
+        <div>
+            {#if field.field_type === "string"}
+                <StringField field={field} editable={true} getFields={getStructure}/>
+            {:else if field.field_type === "large_number"}
+                <LargeNumberField field={field} editable={true} getFields={getStructure}/>
+            {:else if field.field_type === "small_number"}
+                <SmallNumberField field={field} editable={true} getFields={getStructure}/>
+            {:else if field.field_type === "coarse_small_number"}
+                <CoarseSmallNumberField field={field} editable={true} getFields={getStructure}/>
+            {:else if field.field_type === "boolean"}
+                <BooleanField field={field} editable={true} getFields={getStructure}/>
+            {:else if field.field_type === "choice"}
+                <ChoiceField field={field} editable={true} getFields={getStructure}/>
+            {:else if field.field_type === "multiple_choice"}
+                <MultipleChoiceField field={field} editable={true} getFields={getStructure}/>
+            {:else if field.field_type === "section"}
+                <Section
+                    bind:field={fields[fields.indexOf(field)]}
+                    editable={true}
+                    getFields={getStructure}
+                    updateOrders={updateOrders}
+                />
+            {/if}
+        </div>
+    {/each}
+{/snippet}
+
+{#if mode == "edit"}
+    <div class="flex flex-col gap-2" use:dragHandleZone={{items: fields, flipDurationMs: 100, dropTargetStyle: {outline: 'var(--primary) dashed 2px', borderRadius: 'var(--radius)'}}} onconsider={handleDndConsider} onfinalize={handleDndFinalize}>
+        {@render fieldsBlock()}
+    </div>
+{:else}
+    <div class="flex flex-col gap-2">
+        {@render fieldsBlock()}
+    </div>
+{/if}
