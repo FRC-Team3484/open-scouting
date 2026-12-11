@@ -1,3 +1,5 @@
+import adapter from '@sveltejs/adapter-node';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { SvelteKitPWA } from '@vite-pwa/sveltekit';
@@ -12,14 +14,14 @@ function restartOnChangelogChange() {
 			const logsPath =
 				"src/lib/components/generic/changelog/logs/";
 
-			server.watcher.on("add", async file => {
+			server.watcher.on("add", async (file) => {
 				if (file.includes(logsPath)) {
 					console.log("A new changelog file was created. Restarting server.");
 					await server.restart();
 				}
 			});
 
-			server.watcher.on("unlink", async file => {
+			server.watcher.on("unlink", async (file) => {
 				if (file.includes(logsPath)) {
 					console.log("A new changelog file was deleted. Restarting server.");
 					await server.restart();
@@ -32,7 +34,14 @@ function restartOnChangelogChange() {
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
-		sveltekit(),
+		sveltekit({
+			// Consult https://svelte.dev/docs/kit/integrations
+			// for more information about preprocessors
+			preprocess: vitePreprocess(),
+			adapter: adapter(),
+			serviceWorker: { register: false },
+			env: { dir: ".." }
+		}),
 		sveltePhosphorOptimize(),
 		restartOnChangelogChange(),
 		SvelteKitPWA({
