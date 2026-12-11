@@ -14,22 +14,36 @@ Props:
 </script>
 
 <script lang="ts">
-	import { onMount } from "svelte";
-	import { slide } from "svelte/transition";
-	import { env } from "$env/dynamic/public";
-	import { ArrowRightIcon, CheckCircleIcon, CircleNotchIcon, ClockIcon, EnvelopeIcon, FastForwardCircleIcon, FastForwardIcon, KeyReturnIcon, QuestionIcon, TrashIcon, WarningIcon, XCircleIcon } from "phosphor-svelte";
-	import { toast } from "svelte-sonner";
+    import { onMount } from "svelte";
+    import { slide } from "svelte/transition";
+    import { PUBLIC_EMAIL_ENABLED } from '$app/env/public';
 
-	import Button from "$lib/components/ui/button/button.svelte";
+    import {
+        ArrowRightIcon,
+        CheckCircleIcon,
+        CircleNotchIcon,
+        ClockIcon,
+        EnvelopeIcon,
+        FastForwardCircleIcon,
+        FastForwardIcon,
+        KeyReturnIcon,
+        QuestionIcon,
+        TrashIcon,
+        WarningIcon,
+        XCircleIcon
+    } from "phosphor-svelte";
+
+    import { toast } from "svelte-sonner";
+    import Button from "$lib/components/ui/button/button.svelte";
     import * as AlertDialog from "$lib/components/ui/alert-dialog/index.js";
     import * as InputOTP from "$lib/components/ui/input-otp/index.js";
     import * as Kbd from "$lib/components/ui/kbd/index.js";
 	import { REGEXP_ONLY_DIGITS } from "bits-ui";
 
 	import { createVerificationCodeAuthCreateVerificationCodePost, verifyVerificationCodeAuthVerifyVerificationCodePost } from "$lib/api/auth/auth";
-	import WhyAreEmailsDisabledDialog from "./WhyAreEmailsDisabledDialog.svelte";
-	import AuthenticationMessage from "./AuthenticationMessage.svelte";
-	import AuthenticationPage from "./AuthenticationPage.svelte";
+    import WhyAreEmailsDisabledDialog from "./WhyAreEmailsDisabledDialog.svelte";
+    import AuthenticationMessage from "./AuthenticationMessage.svelte";
+    import AuthenticationPage from "./AuthenticationPage.svelte";
 
 
     interface Props {
@@ -136,12 +150,15 @@ Props:
     });
 </script>
 
-<svelte:window on:keydown={handleKeydown} />
+<svelte:window on:keydown={handleKeydown}></svelte:window>
 
-<div class="flex flex-col gap-2 text-left lg:max-w-[50vw]" transition:slide>
-    <AuthenticationMessage {message} />
+<div
+    class="flex flex-col gap-2 text-left lg:max-w-[50vw]"
+    transition:slide
+>
+    <AuthenticationMessage message={message} />
 
-    {#if env.PUBLIC_EMAIL_ENABLED}
+    {#if PUBLIC_EMAIL_ENABLED}
         {#if page == "confirm_email"}
             <AuthenticationPage title="Verify your email" onCancelButtonClick={() => {status = "cancel"}}>
                 {#snippet icon()}
@@ -196,9 +213,9 @@ Props:
                         <InputOTP.Root maxlength={6} pattern={REGEXP_ONLY_DIGITS} class="my-4" bind:value={code}>
                             {#snippet children({ cells })}
                                 <InputOTP.Group>
-                                {#each cells as cell (cell)}
-                                    <InputOTP.Slot {cell} />
-                                {/each}
+                                    {#each cells as cell (cell)}
+                                        <InputOTP.Slot cell={cell} />
+                                    {/each}
                                 </InputOTP.Group>
                             {/snippet}
                         </InputOTP.Root>

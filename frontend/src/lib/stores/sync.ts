@@ -1,9 +1,9 @@
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import { writable } from "svelte/store";
 
 function localStorageStore(key: string, defaultValue: boolean) {
-    if (!browser) return null;
-    
+	if (!browser) return null;
+
 	const stored =
 		typeof localStorage !== "undefined"
 			? localStorage.getItem(key)

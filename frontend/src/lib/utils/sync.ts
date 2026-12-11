@@ -1,6 +1,6 @@
 import { compare } from "semver-ts";
 import { get } from "svelte/store";
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 
 import { db, type Event, type Season } from "./db";
 import { theBlueAllianceApiFetch } from "./api";
@@ -169,7 +169,7 @@ async function isOldData() {
  * @returns boolean
  */
 async function isUnsyncedFiles() {
-    return (await db.files.filter(m => m.synced === false).toArray()).length > 0;
+    return (await db.files.filter((m) => m.synced === false).toArray()).length > 0;
 }
 
 /**
@@ -180,7 +180,7 @@ async function isUnsyncedFiles() {
 async function pushMatchScoutingData() {
     if (!isSyncingEnabled()) return;
 
-    const unsynced = await db.match_scouting.filter(m => m.synced === false).toArray();
+    const unsynced = await db.match_scouting.filter((m) => m.synced === false).toArray();
 
     if (unsynced.length > 0) {
         menuState.set({
@@ -226,11 +226,7 @@ async function pushMatchScoutingData() {
 async function pushPitScoutingData(event_data, season_uuid) {
     if (!isSyncingEnabled()) return;
 
-    const unsyncedPits = await db.pit_scouting.filter(
-        p => p.synced === false && 
-        p.event_code === event_data.event_code && 
-        p.year === parseInt(event_data.year)
-    ).toArray();
+    const unsyncedPits = await db.pit_scouting.filter((p) => p.synced === false && p.event_code === event_data.event_code && p.year === parseInt(event_data.year)).toArray();
 
     if (unsyncedPits.length > 0) {
         menuState.set({
@@ -242,7 +238,7 @@ async function pushPitScoutingData(event_data, season_uuid) {
         for (const pit of unsyncedPits) {
             const body: SubmitPitFieldAnswerRequest = {
                 uuid: pit.uuid,
-                season_uuid: season_uuid,
+                season_uuid,
                 team_number: pit.team_number,
                 event_code: event_data.event_code,
                 answers: pit.answers || [],
@@ -275,10 +271,7 @@ async function pushPitScoutingData(event_data, season_uuid) {
 async function pushUnsyncedPitScoutingData() {
     if (!isSyncingEnabled) return;
 
-    const unsyncedPits = await db.pit_scouting.filter(
-        p => p.synced === false
-    ).toArray();
-
+    const unsyncedPits = await db.pit_scouting.filter((p) => p.synced === false).toArray();
     const seasons: Season[] = await db.season.toArray();
 
     if (unsyncedPits.length > 0) {
@@ -289,7 +282,7 @@ async function pushUnsyncedPitScoutingData() {
         });
 
         for (const pit of unsyncedPits) {
-            const season: Season | undefined = seasons.filter(s => s.year === pit.year)[0];
+            const season: Season | undefined = seasons.filter((s) => s.year === pit.year)[0];
             if (season === null || season === undefined) continue;
 
             const body: SubmitPitFieldAnswerRequest = {
@@ -362,7 +355,7 @@ async function fetchPitScoutingData(event: Event, season_uuid: string)  {
 async function pushFiles() {
     if (!isSyncingEnabled()) return;
 
-    let files = await db.files.filter(f => f.synced === false).toArray();
+    let files = await db.files.filter((f) => f.synced === false).toArray();
 
     for (const file of files) {
         const params: UploadImageUploadImagePostParams = {
@@ -491,14 +484,9 @@ async function main() {
                         // Push files to the server
                         await pushFiles().then(() => {
                             console.log("Synced files");
-                            menuState.set({
-                                state: "ready",
-                                status: "Data is up to date!",
-                                close: true
-                            });
-                        })
-                        // File sync failed
-                        .catch((error) => {
+                            menuState.set({ state: "ready", status: "Data is up to date!", close: true });
+                        }).// File sync failed
+                        catch((error) => {
                             console.log("Failed to sync files", error);
                             menuState.set({
                                 state: "warning",
@@ -521,20 +509,20 @@ async function main() {
                         close: false
                     });
                 });
-            })
-            // Event data fetch failed
-            .catch((error) => {
-                console.warn("Failed to get event data", error)
+            }).// Event data fetch failed
+            catch((error) => {
+                console.warn("Failed to get event data", error);
+
                 menuState.set({
                     state: "warning",
                     status: "Failed to get event data",
                     close: false
                 });
             });
-        })
-        // Season data fetch failed
-        .catch((error) => {
-            console.warn('Failed to get season data', error)
+        }).// Season data fetch failed
+        catch((error) => {
+            console.warn('Failed to get season data', error);
+
             menuState.set({
                 state: "warning",
                 status: "Failed to get season data",

@@ -1,4 +1,4 @@
-import { browser } from "$app/environment";
+import { browser } from "$app/env";
 import { meAuthMeGet } from "$lib/api/auth/auth";
 import type { UserMeResponse } from "$lib/api/model";
 import { writable, type Writable } from "svelte/store";

@@ -5,8 +5,8 @@ This page is only accessible to superusers. Allows for managing seasons, match s
 Presents a warning dialog to the user when in production.
 -->
 <script lang="ts">
-	import { onMount, tick } from "svelte";
-    import { env } from "$env/dynamic/public";
+    import { onMount, tick } from "svelte";
+    import { PUBLIC_MODE } from '$app/env/public';
     import { overrideItemIdKeyNameBeforeInitialisingDndZones } from "svelte-dnd-action";
     import { CircleNotchIcon, HouseIcon, WifiSlashIcon } from "phosphor-svelte";
 	import { goto, pushState } from "$app/navigation";
@@ -37,7 +37,7 @@ Presents a warning dialog to the user when in production.
 
     type Page = "start" | "seasons" | "scouting_fields" | "users" | "events" | "match_scouting" | "pit_scouting" | "reports" | "repairs";
     let page: Page = $state("start");
-    let show_warning_dialog: boolean = $state(!(env.PUBLIC_MODE == "dev"));
+    let show_warning_dialog: boolean = $state(!(PUBLIC_MODE == "dev"));
     let reportCount: number | null = $state(null);
     let repairCount: number | null = $state(null);
 

@@ -20,13 +20,23 @@ Props:
     import * as Alert from "$lib/components/ui/alert/index";
     import * as Kbd from "$lib/components/ui/kbd/index";
 
-	import { ArrowRightIcon, CheckCircleIcon, CircleNotchIcon, InfoIcon, KeyIcon, KeyReturnIcon, WarningIcon, XCircleIcon } from "phosphor-svelte";
-	import { env } from "$env/dynamic/public";
-	import Input from "$lib/components/ui/input/input.svelte";
-	import AuthenticationMessage from "./AuthenticationMessage.svelte";
-	import AuthenticationPage from "./AuthenticationPage.svelte";
-	import type { VerifyUserStatus } from "./VerifyUser.svelte";
-	import VerifyUser from "./VerifyUser.svelte";
+    import {
+        ArrowRightIcon,
+        CheckCircleIcon,
+        CircleNotchIcon,
+        InfoIcon,
+        KeyIcon,
+        KeyReturnIcon,
+        WarningIcon,
+        XCircleIcon
+    } from "phosphor-svelte";
+
+    import { PUBLIC_PASSKEY_NO_VERIFICATION_MINUTES, PUBLIC_EMAIL_ENABLED } from '$app/env/public';
+    import Input from "$lib/components/ui/input/input.svelte";
+    import AuthenticationMessage from "./AuthenticationMessage.svelte";
+    import AuthenticationPage from "./AuthenticationPage.svelte";
+    import type { VerifyUserStatus } from "./VerifyUser.svelte";
+    import VerifyUser from "./VerifyUser.svelte";
 	import { createPasskeyPasskeysRegisterCreatePost, verifyPasskeyPasskeysRegisterVerifyPost } from "$lib/api/passkeys/passkeys";
 
 
@@ -35,10 +45,14 @@ Props:
         email: string
         requireUserVerification?: boolean
     }
-    let { status = $bindable("idle"), email, requireUserVerification = true }: Props = $props();
+
+    let {
+        status = $bindable("idle"),
+        email,
+        requireUserVerification = true
+    }: Props = $props();
 
     let page: "create" | "verify" | "success" = $state("create");
-
     let message: string = $state("");
     let creatingPasskey: boolean = $state(false);
     let label: string = $state("");
@@ -48,7 +62,7 @@ Props:
     let verifyPasskeyUuid: string | null = $state(null);
 
     function getRequireUserVerification() {
-        if (+env.PUBLIC_PASSKEY_NO_VERIFICATION_MINUTES == -1) {
+        if (+PUBLIC_PASSKEY_NO_VERIFICATION_MINUTES == -1) {
             return false;
         } else {
             return requireUserVerification;
@@ -130,9 +144,8 @@ Props:
     })
 </script>
 
-<svelte:window on:keydown={handleKeyDown} />
-
-<AuthenticationMessage {message} />
+<svelte:window on:keydown={handleKeyDown}></svelte:window>
+<AuthenticationMessage message={message} />
 
 {#if page == "create"}
     <AuthenticationPage title="Create a passkey?">
@@ -143,7 +156,7 @@ Props:
         {#snippet content()}
             <p class="text-sm text-muted-foreground">Creating a passkey makes it quick and easy to log into your account.</p>
 
-            {#if !env.PUBLIC_EMAIL_ENABLED}
+            {#if !PUBLIC_EMAIL_ENABLED}
                 <Alert.Root variant="destructive" class="mb-2 text-left">
                     <WarningIcon weight="bold" />
                     <Alert.Title>Emails are disabled</Alert.Title>
@@ -156,18 +169,33 @@ Props:
                     <InfoIcon weight="bold" />
                     <Alert.Title>Passkeys will need user verification</Alert.Title>
                     <Alert.Description>
-                        {env.PUBLIC_PASSKEY_NO_VERIFICATION_MINUTES} minutes after your account creation, you will need user verification to create new passkeys. 
-                        {#if !env.PUBLIC_EMAIL_ENABLED}
-                            <br><span class="font-bold">Emails are disabled, so this passkey will be the only way to change your password later. Make sure to create one in the next {env.PUBLIC_PASSKEY_NO_VERIFICATION_MINUTES} minutes.</span> 
+                        {PUBLIC_PASSKEY_NO_VERIFICATION_MINUTES} minutes after your account creation, you will need user verification to create new passkeys.
+
+                        {#if !PUBLIC_EMAIL_ENABLED}
+                            <br /><span class="font-bold">
+                                Emails are disabled, so this passkey will be the only way to change your password later. Make sure to create one in the next {PUBLIC_PASSKEY_NO_VERIFICATION_MINUTES} minutes.
+                            </span>
                         {/if}
                     </Alert.Description>
                 </Alert.Root>
             {/if}
 
             <Input bind:value={label} placeholder="Label" />
-            <p class="text-sm text-muted-foreground">The label of this passkey, to help identify it later</p>
 
-            <Button onclick={() => {if (getRequireUserVerification()) {page = "verify"} else if (!getRequireUserVerification()) {createPasskey()}} } disabled={creatingPasskey || label.trim() == ""}>
+            <p class="text-sm text-muted-foreground">
+                The label of this passkey, to help identify it later
+            </p>
+
+            <Button
+                onclick={() => {
+                    if (getRequireUserVerification()) {
+                        page = "verify";
+                    } else if (!getRequireUserVerification()) {
+                        createPasskey();
+                    }
+                }}
+                disabled={creatingPasskey || label.trim() == ""}
+            >
                 {#if creatingPasskey}
                     <CircleNotchIcon class="animate-spin" size={16} /> Creating Passkey...
                 {:else}

@@ -17,13 +17,13 @@ Props:
 	import Button from "$lib/components/ui/button/button.svelte";
     import * as Kbd from "$lib/components/ui/kbd/index";
 
-	import type { VerifyUserStatus } from "./VerifyUser.svelte";
-	import VerifyUser from "./VerifyUser.svelte";
+    import type { VerifyUserStatus } from "./VerifyUser.svelte";
+    import VerifyUser from "./VerifyUser.svelte";
 	import { changeEmailAuthChangeEmailPost, checkUniqueUsernameAuthCheckUniqueUsernameGet } from "$lib/api/auth/auth";
-	import EmailVerification, { type EmailVerificationStatus } from "./EmailVerification.svelte";
-	import { env } from "$env/dynamic/public";
-	import AuthenticationPage from "./AuthenticationPage.svelte";
-	import AuthenticationMessage from "./AuthenticationMessage.svelte";
+    import EmailVerification, { type EmailVerificationStatus } from "./EmailVerification.svelte";
+    import { PUBLIC_EMAIL_ENABLED } from '$app/env/public';
+    import AuthenticationPage from "./AuthenticationPage.svelte";
+    import AuthenticationMessage from "./AuthenticationMessage.svelte";
 
 
     interface Props {
@@ -69,7 +69,7 @@ Props:
     async function changeEmail() {
         await changeEmailAuthChangeEmailPost({email: newEmail, verification_code_uuid: verifyEmailVerficationCodeUuid, passkey_uuid: verifyPasskeyUuid}).then((response) => {
             if (response.status == 200) {
-                if (env.PUBLIC_EMAIL_ENABLED) {
+                if (PUBLIC_EMAIL_ENABLED) {
                     page = "verify_new_email";
                 } else {
                     page = "success";
@@ -79,7 +79,7 @@ Props:
             }
         })
     }
-    
+
 
     /**
      * Handle the enter key on this component
@@ -106,9 +106,8 @@ Props:
     })
 </script>
 
-<svelte:window on:keydown={handleKeyDown} />
-
-<AuthenticationMessage {message} />
+<svelte:window on:keydown={handleKeyDown}></svelte:window>
+<AuthenticationMessage message={message} />
 
 {#if page == "verify"}
     <VerifyUser email={email} bind:status={verifyUserStatus} bind:emailVerificationCodeUuid={verifyEmailVerficationCodeUuid} bind:passkeyUuid={verifyPasskeyUuid}/>
@@ -119,10 +118,23 @@ Props:
         {/snippet}
 
         {#snippet content()}
-            <Input placeholder="Email" type="email" bind:value={newEmail} />
-            <p class="text-sm text-muted-foreground">You can also use your email to sign in. <br>We will use this email to send you verification emails (if supported).</p>
+            <Input
+                placeholder="Email"
+                type="email"
+                bind:value={newEmail}
+            />
 
-            <Button onclick={() => {checkUniqueEmail()}} disabled={!EMAIL_REGEX.test(newEmail) || checkingEmail}>
+            <p class="text-sm text-muted-foreground">
+                You can also use your email to sign in.
+                <br />We will use this email to send you verification emails (if supported).
+            </p>
+
+            <Button
+                onclick={() => {
+                    checkUniqueEmail();
+                }}
+                disabled={!EMAIL_REGEX.test(newEmail) || checkingEmail}
+            >
                 {#if checkingEmail}
                     <CircleNotchIcon class="animate-spin" size={16} /> Checking...
                 {:else}

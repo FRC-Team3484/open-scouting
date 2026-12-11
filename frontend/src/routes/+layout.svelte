@@ -2,9 +2,9 @@
 	import "../app.css";
 	import { onMount } from 'svelte';
 	import { pwaInfo } from 'virtual:pwa-info'; // gives you the manifest link tag
-	import { env } from "$env/dynamic/public";
+	import { PUBLIC_MODE } from '$app/env/public';
 
-	import { main } from "$lib/utils/main"
+	import { main } from "$lib/utils/main";
 	import favicon from '$lib/assets/favicon.svg';
 	import { ModeWatcher } from "mode-watcher";
 	import { Toaster } from "$lib/components/ui/sonner";
@@ -28,8 +28,8 @@
 		authenticate();
 		main();
 
-		if (!pwaInfo || env.PUBLIC_MODE == "dev") return; // plugin not active, skip
-			try {
+		if (!pwaInfo || PUBLIC_MODE == "dev") return; // plugin not active, skip
+		try {
 			// dynamic import so this only runs in the browser (no SSR trouble)
 			const { registerSW } = await import('virtual:pwa-register');
 			registerSW({

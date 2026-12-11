@@ -7,9 +7,9 @@ Props:
     - `getNewUserData` (`() => void`) - A function to get the new user
 -->
 <script lang="ts">
-	import { env } from "$env/dynamic/public";
+    import { PUBLIC_PASSKEY_NO_VERIFICATION_MINUTES, PUBLIC_EMAIL_ENABLED } from '$app/env/public';
     import { onMount } from "svelte";
-	import { toast } from "svelte-sonner";
+    import { toast } from "svelte-sonner";
 	import { ArrowRightIcon, CheckCircleIcon, CircleNotchIcon, EnvelopeIcon, InfoIcon, KeyIcon, PasswordIcon, PencilIcon, TrashIcon, UploadSimpleIcon, WarningIcon } from "phosphor-svelte";
 
     import * as Card from "$lib/components/ui/card/index.js";
@@ -21,17 +21,17 @@ Props:
     import * as Avatar from "$lib/components/ui/avatar/index.js";
     import * as AlertDialog from "$lib/components/ui/alert-dialog";
 
-	import Section from "./BaseSection.svelte";
-	import type { PasskeyResponse, UserResponse } from "$lib/api/model";
+    import Section from "./BaseSection.svelte";
+    import type { PasskeyResponse, UserResponse } from "$lib/api/model";
 	import { setDisplayNameUsersMeSetDisplayNamePost, setTeamNumberUsersMeSetTeamNumberPost } from "$lib/api/auth/auth";
-	import BaseDialog from "$lib/components/generic/dialogs/BaseDialog.svelte";
-	import { uploadProfilePictureUploadProfilePictureMePost } from "$lib/api/uploads/uploads";
-	import Authentication from "$lib/components/generic/authentication/Authentication.svelte";
-	import type { EmailVerificationStatus } from "$lib/components/generic/authentication/EmailVerification.svelte";
-	import type { ChangePasswordStatus } from "$lib/components/generic/authentication/ChangePassword.svelte";
-	import type { ChangeEmailStatus } from "$lib/components/generic/authentication/ChangeEmail.svelte";
-	import type { CreatePasskeyStatus } from "$lib/components/generic/authentication/CreatePasskey.svelte";
-	import DeleteAccount, { type DeleteAccountStatus } from "$lib/components/generic/authentication/DeleteAccount.svelte";
+    import BaseDialog from "$lib/components/generic/dialogs/BaseDialog.svelte";
+    import { uploadProfilePictureUploadProfilePictureMePost } from "$lib/api/uploads/uploads";
+    import Authentication from "$lib/components/generic/authentication/Authentication.svelte";
+    import type { EmailVerificationStatus } from "$lib/components/generic/authentication/EmailVerification.svelte";
+    import type { ChangePasswordStatus } from "$lib/components/generic/authentication/ChangePassword.svelte";
+    import type { ChangeEmailStatus } from "$lib/components/generic/authentication/ChangeEmail.svelte";
+    import type { CreatePasskeyStatus } from "$lib/components/generic/authentication/CreatePasskey.svelte";
+    import DeleteAccount, { type DeleteAccountStatus } from "$lib/components/generic/authentication/DeleteAccount.svelte";
 	import { deletePasskeyPasskeysDeleteUuidDelete, getPasskeysPasskeysGetGet } from "$lib/api/passkeys/passkeys";
 
 
@@ -59,7 +59,7 @@ Props:
 
     let createPasskeyOpen = $state(false);
     let createPasskeyStatus: CreatePasskeyStatus = $state("idle");
-    const passkeyNoVerificationHasElapsed = (new Date() - new Date(user.created_at)) >= (+env.PUBLIC_PASSKEY_NO_VERIFICATION_MINUTES * 60 * 1000);
+    const passkeyNoVerificationHasElapsed = new Date() - new Date(user.created_at) >= +PUBLIC_PASSKEY_NO_VERIFICATION_MINUTES * 60 * 1000;
 
     let deleteAccountOpen = $state(false);
     let deleteAccountStatus: DeleteAccountStatus = $state("idle");
@@ -272,7 +272,7 @@ Props:
                     {/if}
                 </div>
 
-                {#if !user.email_verified && env.PUBLIC_EMAIL_ENABLED}
+                {#if !user.email_verified && PUBLIC_EMAIL_ENABLED}
                     <Alert.Root>
                         <InfoIcon weight="bold" />
                         <Alert.Title>Verify your email</Alert.Title>
@@ -283,7 +283,7 @@ Props:
                     </Alert.Root>
                 {/if}
 
-                {#if env.PUBLIC_EMAIL_ENABLED}
+                {#if PUBLIC_EMAIL_ENABLED}
                     <Alert.Root>
                         <InfoIcon weight="bold" />
                         <Alert.Title>Changing your email</Alert.Title>

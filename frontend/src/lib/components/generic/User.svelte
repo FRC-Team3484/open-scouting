@@ -6,9 +6,9 @@ Props:
     - `show_text` (`boolean`) - If true, shows the user's username
 -->
 <script lang="ts">
-	import { dev } from "$app/environment";
-	import { online } from "svelte/reactivity/window";
-	import { BookIcon, SignOutIcon, UserCircleIcon, WrenchIcon } from "phosphor-svelte";
+    import { dev } from '$app/env';
+    import { online } from "svelte/reactivity/window";
+    import { BookIcon, SignOutIcon, UserCircleIcon, WrenchIcon } from "phosphor-svelte";
 
     import Skeleton from "../ui/skeleton/skeleton.svelte";
     import Button from "../ui/button/button.svelte";
@@ -25,6 +25,7 @@ Props:
     }
     let { show_text = true }: Props = $props();
 </script>
+
 
 {#if $user.loading}
     <Skeleton class="h-8 w-8 rounded-full" />
