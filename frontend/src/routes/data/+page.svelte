@@ -25,19 +25,19 @@ Page should be loaded like
 </script>
 
 <script lang="ts">
-	import { onMount, tick, untrack } from "svelte";
-	import { replaceState } from "$app/navigation";
-	import { online } from "svelte/reactivity/window";
-	import { navigating } from "$app/state";
-	import { CircleNotchIcon } from "phosphor-svelte";
+    import { onMount, tick, untrack } from "svelte";
+    import { goto } from "$app/navigation";
+    import { online } from "svelte/reactivity/window";
+    import { navigating } from "$app/state";
+    import { CircleNotchIcon } from "phosphor-svelte";
 
-	import CompareViewFilters from "$lib/components/data/compare_view/CompareFilters.svelte";
-	import CompareManager from "$lib/components/data/compare_view/CompareManager.svelte";
-	import DataManager from "$lib/components/data/data_view/DataManager.svelte";
-	import DataViewFilters from "$lib/components/data/data_view/Filters.svelte";
-	import Header from "$lib/components/data/Header.svelte";
-	import PageContainer from "$lib/components/layout/PageContainer.svelte";
-	import OfflineWarning from "$lib/components/generic/OfflineWarning.svelte";
+    import CompareViewFilters from "$lib/components/data/compare_view/CompareFilters.svelte";
+    import CompareManager from "$lib/components/data/compare_view/CompareManager.svelte";
+    import DataManager from "$lib/components/data/data_view/DataManager.svelte";
+    import DataViewFilters from "$lib/components/data/data_view/Filters.svelte";
+    import Header from "$lib/components/data/Header.svelte";
+    import PageContainer from "$lib/components/layout/PageContainer.svelte";
+    import OfflineWarning from "$lib/components/generic/OfflineWarning.svelte";
 
 
     let filters: Filters = $state({year: 0, event_codes: [], team_numbers: []});
@@ -102,7 +102,7 @@ Page should be loaded like
         }
 
         tick().then(() => {
-            replaceState(url, {});
+            goto(url, { shallow: true, replace: true });
         });
     }
 
@@ -215,9 +215,10 @@ Page should be loaded like
     {:else}
         {#if mode === "all"}
             <div class="lg:flex lg:flex-col lg:overflow-y-scroll">
-                <div class="flex flex-col lg:flex-row lg:gap-4 lg:items-start">
-                    <DataViewFilters bind:filters={filters} />
-
+                <div
+                    class="flex flex-col lg:flex-row lg:gap-4 lg:items-start"
+                >
+                    <DataViewFilters bind:filters />
                     <DataManager filters={filters} />
                 </div>
             </div>
@@ -226,7 +227,7 @@ Page should be loaded like
                 <div class="flex flex-col lg:flex-row lg:gap-4 lg:items-start">
                     <CompareViewFilters bind:filters={compareFilters} fields={fields} />
 
-                    <CompareManager filters={compareFilters} bind:fields={fields} />
+                    <CompareManager filters={compareFilters} bind:fields />
                 </div>
             </div>
         {/if}

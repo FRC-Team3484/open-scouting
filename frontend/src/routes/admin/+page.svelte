@@ -9,9 +9,9 @@ Presents a warning dialog to the user when in production.
     import { PUBLIC_MODE } from '$app/env/public';
     import { overrideItemIdKeyNameBeforeInitialisingDndZones } from "svelte-dnd-action";
     import { CircleNotchIcon, HouseIcon, WifiSlashIcon } from "phosphor-svelte";
-	import { goto, pushState } from "$app/navigation";
-	import { online } from "svelte/reactivity/window";
-	import { navigating } from "$app/state";
+    import { goto } from "$app/navigation";
+    import { online } from "svelte/reactivity/window";
+    import { navigating } from "$app/state";
 
     import * as Card from "$lib/components/ui/card/index.js";
 	import Button from "$lib/components/ui/button/button.svelte";
@@ -84,8 +84,8 @@ Presents a warning dialog to the user when in production.
         url.searchParams.set("page", page);
 
         tick().then(() => {
-            pushState(url, {});
-        })
+            goto(url, { shallow: true });
+        });
     }
 
     /**

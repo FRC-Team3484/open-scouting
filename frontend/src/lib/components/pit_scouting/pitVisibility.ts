@@ -1,4 +1,4 @@
-import { replaceState } from "$app/navigation";
+import { goto } from "$app/navigation";
 import { page } from "$app/state";
 
 let observer: IntersectionObserver | undefined;
@@ -21,7 +21,7 @@ function getObserver() {
             if (params.get("pit") === team) return;
 
             params.set("pit", team);
-            replaceState(`?${params}`, {});
+            goto(`?${params}`, { shallow: true, replace: true });
         },
         {
             threshold: [0.25, 0.5, 0.75]
