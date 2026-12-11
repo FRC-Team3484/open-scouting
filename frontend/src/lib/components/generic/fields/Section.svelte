@@ -8,7 +8,7 @@ Handles dragging and dropping, and updating the orders for each field after a dr
 TODO: MatchScoutingFieldResponse has no property "fields"
 
 Props:
-    - `field` (`MatchScoutingFieldResponse[]`) - This section's data
+    - `field` (`NestableScoutingField[]`) - This section's data
     - `editable` (`boolean`) - If the field is editable or not
     - `getFields` (`() => void`) - Function for fetching fields again
     - `updateOrders` (`() => Promise<void>`) - Function for updating the orders of child components
@@ -18,7 +18,6 @@ Props:
 	import BaseSection from "./BaseSection.svelte";
 	import { dragHandleZone } from "svelte-dnd-action";
 
-	import type { MatchScoutingFieldResponse } from "$lib/api/model";
 	import StringField from "./StringField.svelte";
 	import LargeNumberField from "./LargeNumberField.svelte";
 	import SmallNumberField from "./SmallNumberField.svelte";
@@ -27,9 +26,10 @@ Props:
 	import MultipleChoiceField from "./MultipleChoiceField.svelte";
 	import Section from "./Section.svelte";
 	import CoarseSmallNumberField from "./CoarseSmallNumberField.svelte";
+	import type { NestableScoutingField } from "./FieldsManager.svelte";
 
 	interface Props {
-        field: MatchScoutingFieldResponse
+        field: NestableScoutingField
         editable: boolean
         getFields: () => void
         updateOrders: () => Promise<void>
@@ -41,7 +41,7 @@ Props:
 	 * 
 	 * @param fields The fields to normalize
 	 */
-	function normalizeOrders(fields: MatchScoutingFieldResponse[]): MatchScoutingFieldResponse[] {
+	function normalizeOrders(fields: NestableScoutingField[]): NestableScoutingField[] {
         return fields.map((item, index) => ({
             ...item,
             order: index,

@@ -7,7 +7,7 @@ Renders the name, description, and if the field is required or not.
 Any child components are assumed to be a part of the field specific data.
 
 Props:
-    - `field` (`MatchScoutingFieldResponse`) - This field's data
+    - `field` (`ScoutingField`) - This field's data
     - `editable` (`boolean`) - If the field is editable or not
     - `getFields` (`() => void`) - Function for fetching fields again
     - `children` (`Snippet`) - Child components
@@ -23,12 +23,11 @@ Props:
     import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
 
 	import { addFieldDialogOpen, addFieldEditData } from "$lib/stores/dialog";
-	import { deleteFieldFieldsDeleteFieldUuidDelete } from "$lib/api/match-scouting-fields/match-scouting-fields";
-	import type { MatchScoutingFieldResponse } from "$lib/api/model";
+	import type { NestableScoutingField } from "./FieldsManager.svelte";
 
 
     interface Props {
-        field: MatchScoutingFieldResponse
+        field: NestableScoutingField
         editable: boolean
         getFields: () => void
         children: Snippet
@@ -39,18 +38,19 @@ Props:
      * Delete this field
      */
     async function deleteField() {
-        if (!field.uuid) {
-            console.warn("Failed to delete field. No uuid.");
-            toast.error("Failed to delete field", { duration: 5000 });
-            return;
-        }
+        // TODO: Fix
+        // if (!field.uuid) {
+        //     console.warn("Failed to delete field. No uuid.");
+        //     toast.error("Failed to delete field", { duration: 5000 });
+        //     return;
+        // }
 
-        await deleteFieldFieldsDeleteFieldUuidDelete(field.uuid).catch((error) => {
-            console.warn("Failed to delete field", error);
-            toast.error("Failed to delete field", { duration: 5000 });
-        }).then(async () => {
-            await getFields(); 
-        });
+        // await deleteFieldFieldsDeleteFieldUuidDelete(field.uuid).catch((error) => {
+        //     console.warn("Failed to delete field", error);
+        //     toast.error("Failed to delete field", { duration: 5000 });
+        // }).then(async () => {
+        //     await getFields(); 
+        // });
     }
 
     /**

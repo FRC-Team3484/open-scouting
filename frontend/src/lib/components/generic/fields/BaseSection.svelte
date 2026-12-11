@@ -7,14 +7,13 @@ Renders the name, description, and lets the user collapse the section.
 Any child components are assumed to be a child fields for the section
 
 Props:
-    - `field` (`MatchScoutingFieldResponse`) - This field's data
+    - `field` (`NestableScoutingField`) - This field's data
     - `editable` (`boolean`) - If the field is editable or not
     - `getFields` (`() => void`) - Function for fetching fields again
     - `children` (`Snippet`) - Child components
 -->
 <script lang="ts">
 	import { toast } from "svelte-sonner";
-	import { slide } from "svelte/transition";
 	import { dragHandle } from "svelte-dnd-action";
 	import { CaretDownIcon, CaretUpIcon, DotsSixVerticalIcon, DotsThreeIcon, FolderPlusIcon, PencilIcon, PlusCircleIcon, TrashIcon } from "phosphor-svelte";
 
@@ -23,13 +22,12 @@ Props:
     import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
 
 	import { addFieldDialogOpen, addFieldParentUuid, addSectionDialogOpen, addSectionEditData, addSectionParentUuid } from "$lib/stores/dialog";
-	import { deleteFieldFieldsDeleteFieldUuidDelete } from "$lib/api/match-scouting-fields/match-scouting-fields";
-	import type { MatchScoutingFieldResponse } from "$lib/api/model";
 	import type { Snippet } from "svelte";
 	import Collapsable from "../Collapsable.svelte";
+	import type { NestableScoutingField } from "./FieldsManager.svelte";
 
     interface Props {
-        field: MatchScoutingFieldResponse
+        field: NestableScoutingField
         editable: boolean
         getFields: () => void
         children: Snippet
@@ -50,18 +48,19 @@ Props:
      * Delete this section
      */
     async function deleteSection() {
-        if (!section.uuid) {
-            console.warn("Failed to delete section. No uuid.");
-            toast.error("Failed to delete section", { duration: 5000 });
-            return;
-        }
+        // TODO: Fix
+        // if (!section.uuid) {
+        //     console.warn("Failed to delete section. No uuid.");
+        //     toast.error("Failed to delete section", { duration: 5000 });
+        //     return;
+        // }
 
-        await deleteFieldFieldsDeleteFieldUuidDelete(section.uuid).catch((error) => {
-            console.log("Failed to delete section", error)
-            toast.error("Failed to delete section", { duration: 5000 });
-        }).then(async () => {
-            await getFields(); 
-        });
+        // await deleteFieldFieldsDeleteFieldUuidDelete(section.uuid).catch((error) => {
+        //     console.log("Failed to delete section", error)
+        //     toast.error("Failed to delete section", { duration: 5000 });
+        // }).then(async () => {
+        //     await getFields(); 
+        // });
     }
 
     /**

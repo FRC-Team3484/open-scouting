@@ -7,18 +7,18 @@ Should be used for regular number inputs, like team or match numbers.
 SmallNumberField should be used for game piece scores or misses.
 
 Props:
-    - `field` (`MatchScoutingFieldResponse`) - Data for this field
+    - `field` (`NestableScoutingField`) - Data for this field
     - `editable` (`boolean`) - If this field is editable or not
     - `getFields` (`() => void`) - Function for fetching field data
 -->
 <script lang="ts">
 	import Input from "$lib/components/ui/input/input.svelte";
 
-	import type { MatchScoutingFieldResponse } from "$lib/api/model";
 	import BaseField from "./BaseField.svelte";
+	import type { NestableScoutingField } from "./FieldsManager.svelte";
 
     interface Props {
-        field: MatchScoutingFieldResponse
+        field: NestableScoutingField
         editable: boolean
         getFields: () => void
     }

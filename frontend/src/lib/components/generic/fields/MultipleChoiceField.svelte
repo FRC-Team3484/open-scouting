@@ -5,19 +5,19 @@ Match scouting field with a multiple choice input from a given list of choices
 TODO: Get a proper response schema for field.options.choices
 
 Props:
-    - `field` (`MatchScoutingFieldResponse`) - Data for this field
+    - `field` (`ScoutingField`) - Data for this field
     - `editable` (`boolean`) - If this field is editable or not
     - `getFields` (`() => void`) - Function for fetching field data
 -->
 <script lang="ts">
 	import * as Select from "$lib/components/ui/select/index.js";
 
-	import type { MatchScoutingFieldResponse } from "$lib/api/model";
 	import BaseField from "./BaseField.svelte";
+	import type { NestableScoutingField } from "./FieldsManager.svelte";
 
 	
 	interface Props {
-        field: MatchScoutingFieldResponse
+        field: NestableScoutingField
         editable: boolean
         getFields: () => void
     }

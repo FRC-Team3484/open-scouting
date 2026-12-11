@@ -7,7 +7,7 @@ Should be used for score or miss number inputs.
 LargeNumberField should be used for things like team and match numbers.
 
 Props:
-    - `field` (`MatchScoutingFieldResponse`) - Data for this field
+    - `field` (`NestableScoutingField`) - Data for this field
     - `editable` (`boolean`) - If this field is editable or not
     - `getFields` (`() => void`) - Function for fetching field data
 -->
@@ -17,12 +17,12 @@ Props:
 	import Button from "$lib/components/ui/button/button.svelte";
 	import Input from "$lib/components/ui/input/input.svelte";
 
-	import type { MatchScoutingFieldResponse } from "$lib/api/model";
 	import BaseField from "./BaseField.svelte";
+	import type { NestableScoutingField } from "./FieldsManager.svelte";
 
     
     interface Props {
-        field: MatchScoutingFieldResponse
+        field: NestableScoutingField
         editable: boolean
         getFields: () => void
     }
