@@ -34,6 +34,7 @@ Props:
 	import MultipleChoiceField from "./MultipleChoiceField.svelte";
 	import Section from "./Section.svelte";
 	import { dragHandleZone } from "svelte-dnd-action";
+    import * as Card from "#lib/components/ui/card/index.ts";
 
     interface MatchScoutingProps {
         scoutingType: 'match'
@@ -49,6 +50,7 @@ Props:
 
     let fields: NestableScoutingField[] = $state([]);
 
+    $inspect(context);
     $inspect(fields);
 
     /**
@@ -154,6 +156,7 @@ Props:
      * Fetches organization fields if the context is an organization, otherwise season fields.
      */
     async function getFields(): Promise<ScoutingField[]> {
+        console.log("getting fields", mode);
         switch (mode) {
             case 'preview':
             case 'scout':
@@ -194,6 +197,13 @@ Props:
     onMount(async () => {
         await getStructure();
     });
+
+    $effect(() => {
+        console.log("update")
+        if (context.seasonUuid || context.organizationUuid) {
+            getStructure();
+        }
+    })
 </script>
 
 {#snippet fieldsBlock()}
@@ -223,6 +233,14 @@ Props:
             {/if}
         </div>
     {/each}
+
+    {#if fields.length == 0}
+        <Card.Root>
+            <Card.Content>
+                <p>No fields found</p>
+            </Card.Content>
+        </Card.Root>
+    {/if}
 {/snippet}
 
 {#if mode == "edit"}
