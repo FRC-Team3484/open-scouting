@@ -76,5 +76,7 @@ cd frontend
 npm run build
 
 cd ..
-PORT=5137 node --env-file.env frontend/build
+PORT=5137 node --env-file=.env frontend/build
 ```
+
+When testing the service worker, ensure that you set `PUBLIC_MODE=prod` in your `.env` file so that the serivce worker is actually registered.
