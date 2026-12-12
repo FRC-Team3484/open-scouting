@@ -5,7 +5,8 @@
 		"strict": true,
 		"types": [
 			"$app/types",
-			"vite-plugin-pwa/info"
+			"@unplugin-pwa/core/info",
+			"@unplugin-pwa/core/svelte"
 		],
 		"noUncheckedIndexedAccess": true
 	},
@@ -14,6 +15,6 @@
 		"vite.config.ts"
 	],
 	"exclude": [
-		"src/service-worker"
+		"src/service-worker.ts"
 	]
 }

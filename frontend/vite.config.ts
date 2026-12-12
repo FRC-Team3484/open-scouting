@@ -2,7 +2,7 @@ import adapter from '@sveltejs/adapter-node';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { SvelteKitPWA } from '@vite-pwa/sveltekit';
+import { withPwa } from '@vite-pwa/sveltekit';
 import { defineConfig } from 'vite';
 import { sveltePhosphorOptimize } from 'phosphor-svelte/vite';
 
@@ -34,24 +34,29 @@ function restartOnChangelogChange() {
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
-		sveltekit({
-			// Consult https://svelte.dev/docs/kit/integrations
-			// for more information about preprocessors
+		// sveltekit({
+		// 	// Consult https://svelte.dev/docs/kit/integrations
+		// 	// for more information about preprocessors
+		// 	preprocess: vitePreprocess(),
+		// 	adapter: adapter(),
+		// 	serviceWorker: { register: false },
+		// 	env: { dir: ".." }
+		// }),
+		restartOnChangelogChange(),
+		withPwa({
 			preprocess: vitePreprocess(),
 			adapter: adapter(),
 			serviceWorker: { register: false },
 			env: { dir: ".." }
-		}),
-		sveltePhosphorOptimize(),
-		restartOnChangelogChange(),
-		SvelteKitPWA({
-			strategies: 'injectManifest',
+		}, 
+		{
+			strategies: 'generateSW',
 			registerType: 'autoUpdate',
 			devOptions: { enabled: false, type: 'module' },
 			includeAssets: [
 				'favicon.ico',
 				'apple-touch-icon.png',
-				'mask-icon.svg'
+				// 'mask-icon.svg'
 			],
 			manifest: {
 				name: 'Open Scouting',
@@ -71,16 +76,23 @@ export default defineConfig({
 				}
 				]
 			},
-			workbox: { 
+			generateSW: { 
 				globPatterns: [
 					'client/**/*.{js,css,ico,png,svg,webp,webmanifest}', 
 					'prerendered/**/*.{html,json}'
 				]
 			}
-		})
+		}),
+		sveltePhosphorOptimize(),
 	],
 	optimizeDeps: {
-		exclude: ['layerchart']
+		exclude: [
+			'@sveltejs/kit', 
+			'layerchart', 
+			'svelte-sonner', 
+			'phosphor-svelte', 
+			'mode-watcher'
+		]
 	},
 	build: {
 		sourcemap: false
