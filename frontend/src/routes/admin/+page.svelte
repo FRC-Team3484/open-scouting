@@ -33,9 +33,10 @@ Presents a warning dialog to the user when in production.
 	import { user } from "#lib/utils/auth.ts";
 	import OfflineWarning from "#lib/components/generic/OfflineWarning.svelte";
 	import ScoutingFieldsManager from "#lib/components/admin/ScoutingFieldsManager.svelte";
+	import GamePieceManager from "#lib/components/admin/GamePieceManager.svelte";
 
 
-    type Page = "start" | "seasons" | "scouting_fields" | "users" | "events" | "match_scouting" | "pit_scouting" | "reports" | "repairs";
+    type Page = "start" | "seasons" | "scouting_fields" | "game_pieces" | "users" | "events" | "match_scouting" | "pit_scouting" | "reports" | "repairs";
     let page: Page = $state("start");
     let show_warning_dialog: boolean = $state(!(PUBLIC_MODE == "dev"));
     let reportCount: number | null = $state(null);
@@ -140,6 +141,7 @@ Presents a warning dialog to the user when in production.
                         <Separator orientation="horizontal" />
 
                         <Button onclick={() => page = "scouting_fields"}>Manage Scouting Fields</Button>
+                        <Button onclick={() => page = "game_pieces"}>Manage Game Pieces</Button>
 
                         <Separator orientation="horizontal" />
 
@@ -177,6 +179,10 @@ Presents a warning dialog to the user when in production.
         {:else if page === "scouting_fields"}
             <AdminHeader handleNavigate={handleNavigate}/>
             <ScoutingFieldsManager />
+
+        {:else if page === "game_pieces"}
+            <AdminHeader handleNavigate={handleNavigate} />
+            <GamePieceManager />
 
         {:else if page === "users"}
             <AdminHeader handleNavigate={handleNavigate}/>
