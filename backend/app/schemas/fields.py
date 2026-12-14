@@ -15,25 +15,25 @@ class FieldChoiceResponse(BaseModel):
 
 class FieldOptionsResponse(BaseModel):
     uuid: UUID
-    choices: list[FieldChoiceResponse] | None
-    default: int | None
-    minimum: int | None
-    maximum: int | None
+    choices: list[FieldChoiceResponse] | None = None
+    default: int | None = None
+    minimum: int | None = None
+    maximum: int | None = None
     created_at: datetime
 
 class MatchScoutingField(BaseModel):
     uuid: UUID
-    season_uuid: UUID | None
-    organization_uuid: UUID | None
-    parent_uuid: UUID | None
+    season_uuid: UUID | None = None
+    organization_uuid: UUID | None = None
+    parent_uuid: UUID | None = None
     name: str
-    description: str | None
+    description: str | None = None
     scouting_type: Literal[ScoutingType.MATCH]
     field_type: FieldType
-    stat_type: StatType | None
-    game_piece_uuid: UUID | None
+    stat_type: StatType | None = None
+    game_piece_uuid: UUID | None = None
     required: bool
-    options: FieldOptionsResponse | None
+    options: FieldOptionsResponse | None = None
     order: int
     archived: bool
 
@@ -45,14 +45,14 @@ class MatchScoutingFieldRequest(MatchScoutingField):
 
 class PitScoutingField(BaseModel):
     uuid: UUID
-    season_uuid: UUID | None
-    organization_uuid: UUID | None
+    season_uuid: UUID | None = None
+    organization_uuid: UUID | None = None
     name: str
-    description: str | None
+    description: str | None = None
     scouting_type: Literal[ScoutingType.PIT]
     field_type: FieldType
     required: bool
-    options: FieldOptionsResponse | None
+    options: FieldOptionsResponse | None = None
     order: int
     archived: bool
 
