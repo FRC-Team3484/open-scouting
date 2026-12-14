@@ -21,8 +21,8 @@ Props:
     export type NestableScoutingField = ScoutingField & { fields: NestableScoutingField[] }
 </script>
 <script lang="ts">
-	import type { MatchScoutingFieldResponse, PitScoutingFieldResponse } from "#lib/api/model/index.ts";
-	import { getSeasonFieldsFieldsSeasonSeasonUuidScoutingTypeGet } from "#lib/api/scouting-fields/scouting-fields.ts";
+	import type { FieldOptionsResponse, MatchScoutingFieldRequest, MatchScoutingFieldResponse, PitScoutingFieldRequest, PitScoutingFieldResponse } from "#lib/api/model/index.ts";
+	import { getSeasonFieldsFieldsSeasonSeasonUuidScoutingTypeGet, reorderFieldsFieldsReorderPatch } from "#lib/api/scouting-fields/scouting-fields.ts";
 	import { db, type MatchScoutingField, type PitScoutingField, type ScoutingField, type ScoutingFieldOptions } from "#lib/utils/db.ts";
 	import { onMount } from "svelte";
 	import StringField from "./StringField.svelte";
@@ -35,6 +35,9 @@ Props:
 	import Section from "./Section.svelte";
 	import { dragHandleZone } from "svelte-dnd-action";
     import * as Card from "#lib/components/ui/card/index.ts";
+	import { toast } from "svelte-sonner";
+
+    $inspect(fields)
 
     interface MatchScoutingProps {
         scoutingType: 'match'
@@ -50,16 +53,11 @@ Props:
 
     let fields: NestableScoutingField[] = $state([]);
 
-    $inspect(context);
-    $inspect(fields);
-
     /**
      * Converts server fields to client fields
      * @param fields
      */
-    function convertServerFieldToClient(
-        fields: (MatchScoutingFieldResponse | PitScoutingFieldResponse)[]
-        ): ScoutingField[] {
+    function convertServerFieldToClient(fields: (MatchScoutingFieldResponse | PitScoutingFieldResponse)[]): ScoutingField[] {
         return fields.map((field): ScoutingField => {
             if (field.scouting_type === 'match') {
                 return {
@@ -77,6 +75,8 @@ Props:
                     options: field.options as unknown as ScoutingFieldOptions | null,
                     order: field.order,
                     archived: field.archived,
+                    created_at: new Date(field.created_at),
+                    fetch_time: null
                 };
             }
 
@@ -92,8 +92,60 @@ Props:
                 options: field.options as unknown as ScoutingFieldOptions | null,
                 order: field.order,
                 archived: field.archived,
+                created_at: new Date(field.created_at),
+                fetch_time: null
             };
         });
+    }
+
+    /**
+     * Custom type guard for determining if fields are of MatchScoutingField
+     * @param fields
+     */
+    function isMatchScoutingFields(fields: ScoutingField[]): fields is MatchScoutingField[] {
+        return fields[0]?.scouting_type === "match";
+    }
+
+    /**
+     * Converts client fields to server fields
+     * @param fields
+    */
+    function convertClientFieldToServer(fields: ScoutingField[]): MatchScoutingFieldRequest[] | PitScoutingFieldRequest[] {
+        if (isMatchScoutingFields(fields)) {
+            return fields.map((field): MatchScoutingFieldRequest => {
+                return {
+                    uuid: field.uuid,
+                    season_uuid: field.season_uuid,
+                    organization_uuid: field.organization_uuid,
+                    parent_uuid: field.parent_uuid,
+                    name: field.name,
+                    description: field.description,
+                    scouting_type: "match",
+                    field_type: field.field_type,
+                    game_piece_uuid: field.game_piece_uuid,
+                    required: field.required,
+                    options: field.options as unknown as FieldOptionsResponse | null,
+                    order: field.order,
+                    archived: field.archived
+                } as MatchScoutingFieldRequest;
+            });
+        } else {
+            return fields.map((field): PitScoutingFieldRequest => {
+                return {
+                    uuid: field.uuid,
+                    season_uuid: field.season_uuid,
+                    organization_uuid: field.organization_uuid,
+                    name: field.name,
+                    description: field.description,
+                    scouting_type: "pit",
+                    field_type: field.field_type,
+                    required: field.required,
+                    options: field.options as unknown as FieldOptionsResponse | null,
+                    order: field.order,
+                    archived: field.archived
+                } as PitScoutingFieldRequest;
+            });
+        }
     }
 
     /**
@@ -101,20 +153,54 @@ Props:
      * @param fields
      */
     function convertFieldsToNested(fields: ScoutingField[]): NestableScoutingField[] {
-        return fields.reduce((acc, field) => {
-            if (field.scouting_type == "match") {
-                const parent = acc.find((f) => f.uuid === field.parent_uuid);
-                if (parent) {
-                    parent.fields.push(field);
-                } else {
-                    acc.push({ ...field, fields: [] });
-                }
-                return acc;
+        const nodeMap = new Map<string, NestableScoutingField>();
+        fields.forEach((field) => {
+            nodeMap.set(field.uuid, { ...field, fields: [] });
+        });
+
+        const rootFields: NestableScoutingField[] = [];
+
+        fields.forEach((field) => {
+            const node = nodeMap.get(field.uuid)!;
+
+            if (field.scouting_type === "match" && field.parent_uuid && nodeMap.has(field.parent_uuid)) {
+                nodeMap.get(field.parent_uuid)!.fields.push(node);
             } else {
-                acc.push({ ...field, fields: [] });
-                return acc;
+                rootFields.push(node);
             }
-        }, [] as NestableScoutingField[]);
+        });
+
+        const sortByOrder = (nodes: NestableScoutingField[]): NestableScoutingField[] => {
+            nodes.sort((a, b) => a.order - b.order);
+            nodes.forEach((node) => {
+                if (node.fields.length > 0) {
+                    sortByOrder(node.fields);
+                }
+            });
+            return nodes;
+        };
+
+        return sortByOrder(rootFields);
+    }
+
+    /**
+     * Convert a nested list of fields to a flat list, where each child field is placed after its parent, if they were placed in order.
+     * @param fields
+     */
+    function convertNestedFieldsToFlat(fields: NestableScoutingField[]): ScoutingField[] {
+        const sortedFields = [...fields].sort((a, b) => a.order - b.order);
+
+        return sortedFields.reduce((acc, field) => {
+            const { fields: childFields, ...flatField } = field;
+
+            acc.push(flatField);
+
+            if (childFields && childFields.length > 0) {
+                acc.push(...convertNestedFieldsToFlat(childFields));
+            }
+
+            return acc;
+        }, [] as ScoutingField[]);
     }
 
     /**
@@ -156,7 +242,6 @@ Props:
      * Fetches organization fields if the context is an organization, otherwise season fields.
      */
     async function getFields(): Promise<ScoutingField[]> {
-        console.log("getting fields", mode);
         switch (mode) {
             case 'preview':
             case 'scout':
@@ -190,12 +275,17 @@ Props:
         fields = convertFieldsToNested(await getFields());
     }
 
-    function updateOrders() {
-
+    async function updateOrders() {
+        await reorderFieldsFieldsReorderPatch(convertClientFieldToServer(convertNestedFieldsToFlat(fields))).then((response) => {
+            if (response.status == 200) {
+                toast.success("Order updated")
+            }
+        })
     }
 
     onMount(async () => {
         await getStructure();
+        console.log(convertNestedFieldsToFlat(fields));
     });
 
     $effect(() => {

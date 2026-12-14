@@ -36,7 +36,6 @@ class MatchScoutingField(BaseModel):
     options: FieldOptionsResponse | None
     order: int
     archived: bool
-    created_at: datetime
 
 class MatchScoutingFieldResponse(MatchScoutingField):
     created_at: datetime
