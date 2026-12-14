@@ -27,7 +27,7 @@ Props:
         selected?: Season | null;
         online?: boolean;
     }
-    let { seasons = [], selected = $bindable(null), online = false }: Props = $props();
+    let { seasons = $bindable([]), selected = $bindable(null), online = false }: Props = $props();
 
     let loading: boolean = $state(true);
     let selectedSeasonUuid: string | null = $state(null);
@@ -141,7 +141,7 @@ Props:
 
                                     <Button onclick={() => {selectSeason(season)}} variant={season.uuid === selectedSeasonUuid ? "outline" : "default"}>
                                         {#if season.uuid === selectedSeasonUuid}
-                                            Selected
+                                            Deselect
                                         {:else}
                                             Select
                                         {/if}
