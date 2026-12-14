@@ -196,7 +196,14 @@ async def edit_field(data: MatchScoutingFieldRequest | PitScoutingFieldRequest) 
     Returns:
         `MatchScoutingFieldResponse | PitScoutingFieldResponse`: The edited field
     """
-    field: ScoutingField | None = await ScoutingField.get_or_none(uuid=data.uuid)
+    field: ScoutingField | None = await ScoutingField.get_or_none(uuid=data.uuid).prefetch_related(
+        "parent",
+        "season",
+        "organization",
+        "game_piece",
+        "options",
+        "options__choices"
+    )
 
     if not field:
         raise HTTPException(status_code=404, detail="Field not found")
@@ -250,7 +257,14 @@ async def archive_field(field_uuid: UUID, identity: Identity = Depends(require_s
 
     TODO: Allow non-superusers to archive organization fields that belong to their organization
     """
-    field: ScoutingField | None = await ScoutingField.get_or_none(uuid=field_uuid)
+    field: ScoutingField | None = await ScoutingField.get_or_none(uuid=field_uuid).prefetch_related(
+        "parent",
+        "season",
+        "organization",
+        "game_piece",
+        "options",
+        "options__choices"
+    )
 
     if not field:
         raise HTTPException(status_code=404, detail="Field not found")
@@ -301,6 +315,7 @@ async def reorder_fields(data: list[MatchScoutingFieldRequest] | list[PitScoutin
         "organization",
         "game_piece",
         "options",
+        "options__choices"
     )
 
     # Ensure all fields were found on the server
@@ -351,6 +366,8 @@ async def reorder_fields(data: list[MatchScoutingFieldRequest] | list[PitScoutin
         fields_by_uuid[uuid]
         for uuid in field_uuids
     ]
+
+    print(ordered_fields)
 
     return [
         construct_field_response(field)
