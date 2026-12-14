@@ -38,6 +38,8 @@ export interface MatchScoutingField {
     options: ScoutingFieldOptions | null
     order: number
     archived: boolean
+    created_at: Date
+    fetch_time: Date | null
 }
 export interface PitScoutingField {
     uuid: string
@@ -51,6 +53,8 @@ export interface PitScoutingField {
     options: ScoutingFieldOptions | null
     order: number
     archived: boolean
+    created_at: Date
+    fetch_time: Date | null
 }
 export type ScoutingField = MatchScoutingField | PitScoutingField
 
@@ -188,7 +192,7 @@ export class OpenScoutingDB extends Dexie {
         this.version(7).stores({
             season_data: null,
             season: "&uuid, year, name, active, fetch_time",
-            fields: "&uuid, season_uuid, organization_uuid, parent_uuid, name, description, scouting_type, field_type, stat_type, game_piece_uuid, required, options, order, archived",
+            fields: "&uuid, season_uuid, organization_uuid, parent_uuid, name, description, scouting_type, field_type, stat_type, game_piece_uuid, required, options, order, archived, created_at, fetch_time",
             game_piece: "&uuid, season_uuid, name, fetch_time"
         });
 
