@@ -41,6 +41,7 @@ Presents a warning dialog to the user when in production.
     let show_warning_dialog: boolean = $state(!(PUBLIC_MODE == "dev"));
     let reportCount: number | null = $state(null);
     let repairCount: number | null = $state(null);
+    let isInitialized: boolean = $state(false);
 
     overrideItemIdKeyNameBeforeInitialisingDndZones("uuid");
     
@@ -102,8 +103,7 @@ Presents a warning dialog to the user when in production.
      * When the component mounts, check if the user is authenticated. 
      * If they're not a superuser, redirect them back to the index page.
      */
-    onMount(async () => {
-        // Allow user state to be set before checking the auth status
+    onMount(() => {
         setTimeout(async () => {
             if (!$user.authenticated || !$user.user?.is_superuser) {
                 await goto("/");
@@ -112,13 +112,25 @@ Presents a warning dialog to the user when in production.
                 getRepairCount();
         
                 page = getPageFromUrl();
+
+                if (page != "start") {
+                    show_warning_dialog = false;
+                } else {
+                    show_warning_dialog = true;
+                }
+                
+                isInitialized = true;
             }
         }, 500);
     });
 
     $effect(() => {
-        setPageInUrl(page);
-    })
+        const currentPage = page; 
+        
+        if (isInitialized) {
+            setPageInUrl(currentPage);
+        }
+    });
 </script>
 
 <PageContainer showLoading>
