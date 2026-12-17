@@ -22,7 +22,6 @@ class FieldOptionsResponse(BaseModel):
     created_at: datetime
 
 class MatchScoutingField(BaseModel):
-    uuid: UUID
     season_uuid: UUID | None = None
     organization_uuid: UUID | None = None
     parent_uuid: UUID | None = None
@@ -38,13 +37,13 @@ class MatchScoutingField(BaseModel):
     archived: bool
 
 class MatchScoutingFieldResponse(MatchScoutingField):
+    uuid: UUID
     created_at: datetime
 
 class MatchScoutingFieldRequest(MatchScoutingField):
     pass
 
 class PitScoutingField(BaseModel):
-    uuid: UUID
     season_uuid: UUID | None = None
     organization_uuid: UUID | None = None
     name: str
@@ -57,6 +56,7 @@ class PitScoutingField(BaseModel):
     archived: bool
 
 class PitScoutingFieldResponse(PitScoutingField):
+    uuid: UUID
     created_at: datetime
 
 class PitScoutingFieldRequest(PitScoutingField):
