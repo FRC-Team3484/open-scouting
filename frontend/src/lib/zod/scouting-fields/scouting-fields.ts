@@ -24,16 +24,15 @@ export const GetSeasonFieldsFieldsSeasonSeasonUuidScoutingTypeGetParams = zod.ob
 })
 
 export const GetSeasonFieldsFieldsSeasonSeasonUuidScoutingTypeGetResponseItem = zod.union([zod.object({
-  "uuid": zod.uuid(),
-  "season_uuid": zod.union([zod.uuid(),zod.null()]),
-  "organization_uuid": zod.union([zod.uuid(),zod.null()]),
-  "parent_uuid": zod.union([zod.uuid(),zod.null()]),
+  "season_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
+  "organization_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
+  "parent_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
   "name": zod.string(),
-  "description": zod.union([zod.string(),zod.null()]),
+  "description": zod.union([zod.string(),zod.null()]).optional(),
   "scouting_type": zod.literal("match").meta({ title: 'Scouting Type' }),
   "field_type": zod.enum(['section', 'string', 'large_number', 'small_number', 'coarse_small_number', 'boolean', 'choice', 'multiple_choice', 'number', 'image']),
-  "stat_type": zod.union([zod.enum(['section', 'auton_score', 'auton_miss', 'teleop_score', 'teleop_miss', 'capability', 'other', 'ignore']),zod.null()]),
-  "game_piece_uuid": zod.union([zod.uuid(),zod.null()]),
+  "stat_type": zod.union([zod.enum(['section', 'auton_score', 'auton_miss', 'teleop_score', 'teleop_miss', 'capability', 'other', 'ignore']),zod.null()]).optional(),
+  "game_piece_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
   "required": zod.boolean(),
   "options": zod.union([zod.object({
   "uuid": zod.uuid(),
@@ -42,21 +41,21 @@ export const GetSeasonFieldsFieldsSeasonSeasonUuidScoutingTypeGetResponseItem = 
   "name": zod.string(),
   "simple_name": zod.string(),
   "created_at": zod.iso.datetime({"offset":true})
-})),zod.null()]),
-  "default": zod.union([zod.int(),zod.null()]),
-  "minimum": zod.union([zod.int(),zod.null()]),
-  "maximum": zod.union([zod.int(),zod.null()]),
+})),zod.null()]).optional(),
+  "default": zod.union([zod.int(),zod.null()]).optional(),
+  "minimum": zod.union([zod.int(),zod.null()]).optional(),
+  "maximum": zod.union([zod.int(),zod.null()]).optional(),
   "created_at": zod.iso.datetime({"offset":true})
-}),zod.null()]),
+}),zod.null()]).optional(),
   "order": zod.int(),
   "archived": zod.boolean(),
+  "uuid": zod.uuid(),
   "created_at": zod.iso.datetime({"offset":true})
 }),zod.object({
-  "uuid": zod.uuid(),
-  "season_uuid": zod.union([zod.uuid(),zod.null()]),
-  "organization_uuid": zod.union([zod.uuid(),zod.null()]),
+  "season_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
+  "organization_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
   "name": zod.string(),
-  "description": zod.union([zod.string(),zod.null()]),
+  "description": zod.union([zod.string(),zod.null()]).optional(),
   "scouting_type": zod.literal("pit").meta({ title: 'Scouting Type' }),
   "field_type": zod.enum(['section', 'string', 'large_number', 'small_number', 'coarse_small_number', 'boolean', 'choice', 'multiple_choice', 'number', 'image']),
   "required": zod.boolean(),
@@ -67,14 +66,15 @@ export const GetSeasonFieldsFieldsSeasonSeasonUuidScoutingTypeGetResponseItem = 
   "name": zod.string(),
   "simple_name": zod.string(),
   "created_at": zod.iso.datetime({"offset":true})
-})),zod.null()]),
-  "default": zod.union([zod.int(),zod.null()]),
-  "minimum": zod.union([zod.int(),zod.null()]),
-  "maximum": zod.union([zod.int(),zod.null()]),
+})),zod.null()]).optional(),
+  "default": zod.union([zod.int(),zod.null()]).optional(),
+  "minimum": zod.union([zod.int(),zod.null()]).optional(),
+  "maximum": zod.union([zod.int(),zod.null()]).optional(),
   "created_at": zod.iso.datetime({"offset":true})
-}),zod.null()]),
+}),zod.null()]).optional(),
   "order": zod.int(),
   "archived": zod.boolean(),
+  "uuid": zod.uuid(),
   "created_at": zod.iso.datetime({"offset":true})
 })])
 export const GetSeasonFieldsFieldsSeasonSeasonUuidScoutingTypeGetResponse = zod.array(GetSeasonFieldsFieldsSeasonSeasonUuidScoutingTypeGetResponseItem)
@@ -114,16 +114,15 @@ export const ArchiveSeasonFieldsFieldsSeasonSeasonUuidScoutingTypeArchiveDeleteR
  * @summary Create Field
  */
 export const CreateFieldFieldsCreatePostBody = zod.union([zod.object({
-  "uuid": zod.uuid(),
-  "season_uuid": zod.union([zod.uuid(),zod.null()]),
-  "organization_uuid": zod.union([zod.uuid(),zod.null()]),
-  "parent_uuid": zod.union([zod.uuid(),zod.null()]),
+  "season_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
+  "organization_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
+  "parent_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
   "name": zod.string(),
-  "description": zod.union([zod.string(),zod.null()]),
+  "description": zod.union([zod.string(),zod.null()]).optional(),
   "scouting_type": zod.literal("match").meta({ title: 'Scouting Type' }),
   "field_type": zod.enum(['section', 'string', 'large_number', 'small_number', 'coarse_small_number', 'boolean', 'choice', 'multiple_choice', 'number', 'image']),
-  "stat_type": zod.union([zod.enum(['section', 'auton_score', 'auton_miss', 'teleop_score', 'teleop_miss', 'capability', 'other', 'ignore']),zod.null()]),
-  "game_piece_uuid": zod.union([zod.uuid(),zod.null()]),
+  "stat_type": zod.union([zod.enum(['section', 'auton_score', 'auton_miss', 'teleop_score', 'teleop_miss', 'capability', 'other', 'ignore']),zod.null()]).optional(),
+  "game_piece_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
   "required": zod.boolean(),
   "options": zod.union([zod.object({
   "uuid": zod.uuid(),
@@ -132,21 +131,19 @@ export const CreateFieldFieldsCreatePostBody = zod.union([zod.object({
   "name": zod.string(),
   "simple_name": zod.string(),
   "created_at": zod.iso.datetime({"offset":true})
-})),zod.null()]),
-  "default": zod.union([zod.int(),zod.null()]),
-  "minimum": zod.union([zod.int(),zod.null()]),
-  "maximum": zod.union([zod.int(),zod.null()]),
+})),zod.null()]).optional(),
+  "default": zod.union([zod.int(),zod.null()]).optional(),
+  "minimum": zod.union([zod.int(),zod.null()]).optional(),
+  "maximum": zod.union([zod.int(),zod.null()]).optional(),
   "created_at": zod.iso.datetime({"offset":true})
-}),zod.null()]),
+}),zod.null()]).optional(),
   "order": zod.int(),
-  "archived": zod.boolean(),
-  "created_at": zod.iso.datetime({"offset":true})
+  "archived": zod.boolean()
 }),zod.object({
-  "uuid": zod.uuid(),
-  "season_uuid": zod.union([zod.uuid(),zod.null()]),
-  "organization_uuid": zod.union([zod.uuid(),zod.null()]),
+  "season_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
+  "organization_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
   "name": zod.string(),
-  "description": zod.union([zod.string(),zod.null()]),
+  "description": zod.union([zod.string(),zod.null()]).optional(),
   "scouting_type": zod.literal("pit").meta({ title: 'Scouting Type' }),
   "field_type": zod.enum(['section', 'string', 'large_number', 'small_number', 'coarse_small_number', 'boolean', 'choice', 'multiple_choice', 'number', 'image']),
   "required": zod.boolean(),
@@ -157,27 +154,26 @@ export const CreateFieldFieldsCreatePostBody = zod.union([zod.object({
   "name": zod.string(),
   "simple_name": zod.string(),
   "created_at": zod.iso.datetime({"offset":true})
-})),zod.null()]),
-  "default": zod.union([zod.int(),zod.null()]),
-  "minimum": zod.union([zod.int(),zod.null()]),
-  "maximum": zod.union([zod.int(),zod.null()]),
+})),zod.null()]).optional(),
+  "default": zod.union([zod.int(),zod.null()]).optional(),
+  "minimum": zod.union([zod.int(),zod.null()]).optional(),
+  "maximum": zod.union([zod.int(),zod.null()]).optional(),
   "created_at": zod.iso.datetime({"offset":true})
-}),zod.null()]),
+}),zod.null()]).optional(),
   "order": zod.int(),
   "archived": zod.boolean()
 })])
 
 export const CreateFieldFieldsCreatePostResponse = zod.union([zod.object({
-  "uuid": zod.uuid(),
-  "season_uuid": zod.union([zod.uuid(),zod.null()]),
-  "organization_uuid": zod.union([zod.uuid(),zod.null()]),
-  "parent_uuid": zod.union([zod.uuid(),zod.null()]),
+  "season_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
+  "organization_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
+  "parent_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
   "name": zod.string(),
-  "description": zod.union([zod.string(),zod.null()]),
+  "description": zod.union([zod.string(),zod.null()]).optional(),
   "scouting_type": zod.literal("match").meta({ title: 'Scouting Type' }),
   "field_type": zod.enum(['section', 'string', 'large_number', 'small_number', 'coarse_small_number', 'boolean', 'choice', 'multiple_choice', 'number', 'image']),
-  "stat_type": zod.union([zod.enum(['section', 'auton_score', 'auton_miss', 'teleop_score', 'teleop_miss', 'capability', 'other', 'ignore']),zod.null()]),
-  "game_piece_uuid": zod.union([zod.uuid(),zod.null()]),
+  "stat_type": zod.union([zod.enum(['section', 'auton_score', 'auton_miss', 'teleop_score', 'teleop_miss', 'capability', 'other', 'ignore']),zod.null()]).optional(),
+  "game_piece_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
   "required": zod.boolean(),
   "options": zod.union([zod.object({
   "uuid": zod.uuid(),
@@ -186,21 +182,21 @@ export const CreateFieldFieldsCreatePostResponse = zod.union([zod.object({
   "name": zod.string(),
   "simple_name": zod.string(),
   "created_at": zod.iso.datetime({"offset":true})
-})),zod.null()]),
-  "default": zod.union([zod.int(),zod.null()]),
-  "minimum": zod.union([zod.int(),zod.null()]),
-  "maximum": zod.union([zod.int(),zod.null()]),
+})),zod.null()]).optional(),
+  "default": zod.union([zod.int(),zod.null()]).optional(),
+  "minimum": zod.union([zod.int(),zod.null()]).optional(),
+  "maximum": zod.union([zod.int(),zod.null()]).optional(),
   "created_at": zod.iso.datetime({"offset":true})
-}),zod.null()]),
+}),zod.null()]).optional(),
   "order": zod.int(),
   "archived": zod.boolean(),
+  "uuid": zod.uuid(),
   "created_at": zod.iso.datetime({"offset":true})
 }),zod.object({
-  "uuid": zod.uuid(),
-  "season_uuid": zod.union([zod.uuid(),zod.null()]),
-  "organization_uuid": zod.union([zod.uuid(),zod.null()]),
+  "season_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
+  "organization_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
   "name": zod.string(),
-  "description": zod.union([zod.string(),zod.null()]),
+  "description": zod.union([zod.string(),zod.null()]).optional(),
   "scouting_type": zod.literal("pit").meta({ title: 'Scouting Type' }),
   "field_type": zod.enum(['section', 'string', 'large_number', 'small_number', 'coarse_small_number', 'boolean', 'choice', 'multiple_choice', 'number', 'image']),
   "required": zod.boolean(),
@@ -211,14 +207,15 @@ export const CreateFieldFieldsCreatePostResponse = zod.union([zod.object({
   "name": zod.string(),
   "simple_name": zod.string(),
   "created_at": zod.iso.datetime({"offset":true})
-})),zod.null()]),
-  "default": zod.union([zod.int(),zod.null()]),
-  "minimum": zod.union([zod.int(),zod.null()]),
-  "maximum": zod.union([zod.int(),zod.null()]),
+})),zod.null()]).optional(),
+  "default": zod.union([zod.int(),zod.null()]).optional(),
+  "minimum": zod.union([zod.int(),zod.null()]).optional(),
+  "maximum": zod.union([zod.int(),zod.null()]).optional(),
   "created_at": zod.iso.datetime({"offset":true})
-}),zod.null()]),
+}),zod.null()]).optional(),
   "order": zod.int(),
   "archived": zod.boolean(),
+  "uuid": zod.uuid(),
   "created_at": zod.iso.datetime({"offset":true})
 })])
 
@@ -233,16 +230,15 @@ export const CreateFieldFieldsCreatePostResponse = zod.union([zod.object({
  * @summary Edit Field
  */
 export const EditFieldFieldsEditPatchBody = zod.union([zod.object({
-  "uuid": zod.uuid(),
-  "season_uuid": zod.union([zod.uuid(),zod.null()]),
-  "organization_uuid": zod.union([zod.uuid(),zod.null()]),
-  "parent_uuid": zod.union([zod.uuid(),zod.null()]),
+  "season_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
+  "organization_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
+  "parent_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
   "name": zod.string(),
-  "description": zod.union([zod.string(),zod.null()]),
+  "description": zod.union([zod.string(),zod.null()]).optional(),
   "scouting_type": zod.literal("match").meta({ title: 'Scouting Type' }),
   "field_type": zod.enum(['section', 'string', 'large_number', 'small_number', 'coarse_small_number', 'boolean', 'choice', 'multiple_choice', 'number', 'image']),
-  "stat_type": zod.union([zod.enum(['section', 'auton_score', 'auton_miss', 'teleop_score', 'teleop_miss', 'capability', 'other', 'ignore']),zod.null()]),
-  "game_piece_uuid": zod.union([zod.uuid(),zod.null()]),
+  "stat_type": zod.union([zod.enum(['section', 'auton_score', 'auton_miss', 'teleop_score', 'teleop_miss', 'capability', 'other', 'ignore']),zod.null()]).optional(),
+  "game_piece_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
   "required": zod.boolean(),
   "options": zod.union([zod.object({
   "uuid": zod.uuid(),
@@ -251,21 +247,19 @@ export const EditFieldFieldsEditPatchBody = zod.union([zod.object({
   "name": zod.string(),
   "simple_name": zod.string(),
   "created_at": zod.iso.datetime({"offset":true})
-})),zod.null()]),
-  "default": zod.union([zod.int(),zod.null()]),
-  "minimum": zod.union([zod.int(),zod.null()]),
-  "maximum": zod.union([zod.int(),zod.null()]),
+})),zod.null()]).optional(),
+  "default": zod.union([zod.int(),zod.null()]).optional(),
+  "minimum": zod.union([zod.int(),zod.null()]).optional(),
+  "maximum": zod.union([zod.int(),zod.null()]).optional(),
   "created_at": zod.iso.datetime({"offset":true})
-}),zod.null()]),
+}),zod.null()]).optional(),
   "order": zod.int(),
-  "archived": zod.boolean(),
-  "created_at": zod.iso.datetime({"offset":true})
+  "archived": zod.boolean()
 }),zod.object({
-  "uuid": zod.uuid(),
-  "season_uuid": zod.union([zod.uuid(),zod.null()]),
-  "organization_uuid": zod.union([zod.uuid(),zod.null()]),
+  "season_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
+  "organization_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
   "name": zod.string(),
-  "description": zod.union([zod.string(),zod.null()]),
+  "description": zod.union([zod.string(),zod.null()]).optional(),
   "scouting_type": zod.literal("pit").meta({ title: 'Scouting Type' }),
   "field_type": zod.enum(['section', 'string', 'large_number', 'small_number', 'coarse_small_number', 'boolean', 'choice', 'multiple_choice', 'number', 'image']),
   "required": zod.boolean(),
@@ -276,27 +270,26 @@ export const EditFieldFieldsEditPatchBody = zod.union([zod.object({
   "name": zod.string(),
   "simple_name": zod.string(),
   "created_at": zod.iso.datetime({"offset":true})
-})),zod.null()]),
-  "default": zod.union([zod.int(),zod.null()]),
-  "minimum": zod.union([zod.int(),zod.null()]),
-  "maximum": zod.union([zod.int(),zod.null()]),
+})),zod.null()]).optional(),
+  "default": zod.union([zod.int(),zod.null()]).optional(),
+  "minimum": zod.union([zod.int(),zod.null()]).optional(),
+  "maximum": zod.union([zod.int(),zod.null()]).optional(),
   "created_at": zod.iso.datetime({"offset":true})
-}),zod.null()]),
+}),zod.null()]).optional(),
   "order": zod.int(),
   "archived": zod.boolean()
 })])
 
 export const EditFieldFieldsEditPatchResponse = zod.union([zod.object({
-  "uuid": zod.uuid(),
-  "season_uuid": zod.union([zod.uuid(),zod.null()]),
-  "organization_uuid": zod.union([zod.uuid(),zod.null()]),
-  "parent_uuid": zod.union([zod.uuid(),zod.null()]),
+  "season_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
+  "organization_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
+  "parent_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
   "name": zod.string(),
-  "description": zod.union([zod.string(),zod.null()]),
+  "description": zod.union([zod.string(),zod.null()]).optional(),
   "scouting_type": zod.literal("match").meta({ title: 'Scouting Type' }),
   "field_type": zod.enum(['section', 'string', 'large_number', 'small_number', 'coarse_small_number', 'boolean', 'choice', 'multiple_choice', 'number', 'image']),
-  "stat_type": zod.union([zod.enum(['section', 'auton_score', 'auton_miss', 'teleop_score', 'teleop_miss', 'capability', 'other', 'ignore']),zod.null()]),
-  "game_piece_uuid": zod.union([zod.uuid(),zod.null()]),
+  "stat_type": zod.union([zod.enum(['section', 'auton_score', 'auton_miss', 'teleop_score', 'teleop_miss', 'capability', 'other', 'ignore']),zod.null()]).optional(),
+  "game_piece_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
   "required": zod.boolean(),
   "options": zod.union([zod.object({
   "uuid": zod.uuid(),
@@ -305,21 +298,21 @@ export const EditFieldFieldsEditPatchResponse = zod.union([zod.object({
   "name": zod.string(),
   "simple_name": zod.string(),
   "created_at": zod.iso.datetime({"offset":true})
-})),zod.null()]),
-  "default": zod.union([zod.int(),zod.null()]),
-  "minimum": zod.union([zod.int(),zod.null()]),
-  "maximum": zod.union([zod.int(),zod.null()]),
+})),zod.null()]).optional(),
+  "default": zod.union([zod.int(),zod.null()]).optional(),
+  "minimum": zod.union([zod.int(),zod.null()]).optional(),
+  "maximum": zod.union([zod.int(),zod.null()]).optional(),
   "created_at": zod.iso.datetime({"offset":true})
-}),zod.null()]),
+}),zod.null()]).optional(),
   "order": zod.int(),
   "archived": zod.boolean(),
+  "uuid": zod.uuid(),
   "created_at": zod.iso.datetime({"offset":true})
 }),zod.object({
-  "uuid": zod.uuid(),
-  "season_uuid": zod.union([zod.uuid(),zod.null()]),
-  "organization_uuid": zod.union([zod.uuid(),zod.null()]),
+  "season_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
+  "organization_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
   "name": zod.string(),
-  "description": zod.union([zod.string(),zod.null()]),
+  "description": zod.union([zod.string(),zod.null()]).optional(),
   "scouting_type": zod.literal("pit").meta({ title: 'Scouting Type' }),
   "field_type": zod.enum(['section', 'string', 'large_number', 'small_number', 'coarse_small_number', 'boolean', 'choice', 'multiple_choice', 'number', 'image']),
   "required": zod.boolean(),
@@ -330,14 +323,15 @@ export const EditFieldFieldsEditPatchResponse = zod.union([zod.object({
   "name": zod.string(),
   "simple_name": zod.string(),
   "created_at": zod.iso.datetime({"offset":true})
-})),zod.null()]),
-  "default": zod.union([zod.int(),zod.null()]),
-  "minimum": zod.union([zod.int(),zod.null()]),
-  "maximum": zod.union([zod.int(),zod.null()]),
+})),zod.null()]).optional(),
+  "default": zod.union([zod.int(),zod.null()]).optional(),
+  "minimum": zod.union([zod.int(),zod.null()]).optional(),
+  "maximum": zod.union([zod.int(),zod.null()]).optional(),
   "created_at": zod.iso.datetime({"offset":true})
-}),zod.null()]),
+}),zod.null()]).optional(),
   "order": zod.int(),
   "archived": zod.boolean(),
+  "uuid": zod.uuid(),
   "created_at": zod.iso.datetime({"offset":true})
 })])
 
@@ -400,16 +394,15 @@ export const ArchiveFieldFieldsArchiveFieldUuidDeleteResponse = zod.object({
  * @summary Reorder Fields
  */
 export const ReorderFieldsFieldsReorderPatchBody = zod.union([zod.array(zod.object({
-  "uuid": zod.uuid(),
-  "season_uuid": zod.union([zod.uuid(),zod.null()]),
-  "organization_uuid": zod.union([zod.uuid(),zod.null()]),
-  "parent_uuid": zod.union([zod.uuid(),zod.null()]),
+  "season_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
+  "organization_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
+  "parent_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
   "name": zod.string(),
-  "description": zod.union([zod.string(),zod.null()]),
+  "description": zod.union([zod.string(),zod.null()]).optional(),
   "scouting_type": zod.literal("match").meta({ title: 'Scouting Type' }),
   "field_type": zod.enum(['section', 'string', 'large_number', 'small_number', 'coarse_small_number', 'boolean', 'choice', 'multiple_choice', 'number', 'image']),
-  "stat_type": zod.union([zod.enum(['section', 'auton_score', 'auton_miss', 'teleop_score', 'teleop_miss', 'capability', 'other', 'ignore']),zod.null()]),
-  "game_piece_uuid": zod.union([zod.uuid(),zod.null()]),
+  "stat_type": zod.union([zod.enum(['section', 'auton_score', 'auton_miss', 'teleop_score', 'teleop_miss', 'capability', 'other', 'ignore']),zod.null()]).optional(),
+  "game_piece_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
   "required": zod.boolean(),
   "options": zod.union([zod.object({
   "uuid": zod.uuid(),
@@ -418,21 +411,19 @@ export const ReorderFieldsFieldsReorderPatchBody = zod.union([zod.array(zod.obje
   "name": zod.string(),
   "simple_name": zod.string(),
   "created_at": zod.iso.datetime({"offset":true})
-})),zod.null()]),
-  "default": zod.union([zod.int(),zod.null()]),
-  "minimum": zod.union([zod.int(),zod.null()]),
-  "maximum": zod.union([zod.int(),zod.null()]),
+})),zod.null()]).optional(),
+  "default": zod.union([zod.int(),zod.null()]).optional(),
+  "minimum": zod.union([zod.int(),zod.null()]).optional(),
+  "maximum": zod.union([zod.int(),zod.null()]).optional(),
   "created_at": zod.iso.datetime({"offset":true})
-}),zod.null()]),
+}),zod.null()]).optional(),
   "order": zod.int(),
-  "archived": zod.boolean(),
-  "created_at": zod.iso.datetime({"offset":true})
+  "archived": zod.boolean()
 })),zod.array(zod.object({
-  "uuid": zod.uuid(),
-  "season_uuid": zod.union([zod.uuid(),zod.null()]),
-  "organization_uuid": zod.union([zod.uuid(),zod.null()]),
+  "season_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
+  "organization_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
   "name": zod.string(),
-  "description": zod.union([zod.string(),zod.null()]),
+  "description": zod.union([zod.string(),zod.null()]).optional(),
   "scouting_type": zod.literal("pit").meta({ title: 'Scouting Type' }),
   "field_type": zod.enum(['section', 'string', 'large_number', 'small_number', 'coarse_small_number', 'boolean', 'choice', 'multiple_choice', 'number', 'image']),
   "required": zod.boolean(),
@@ -443,27 +434,26 @@ export const ReorderFieldsFieldsReorderPatchBody = zod.union([zod.array(zod.obje
   "name": zod.string(),
   "simple_name": zod.string(),
   "created_at": zod.iso.datetime({"offset":true})
-})),zod.null()]),
-  "default": zod.union([zod.int(),zod.null()]),
-  "minimum": zod.union([zod.int(),zod.null()]),
-  "maximum": zod.union([zod.int(),zod.null()]),
+})),zod.null()]).optional(),
+  "default": zod.union([zod.int(),zod.null()]).optional(),
+  "minimum": zod.union([zod.int(),zod.null()]).optional(),
+  "maximum": zod.union([zod.int(),zod.null()]).optional(),
   "created_at": zod.iso.datetime({"offset":true})
-}),zod.null()]),
+}),zod.null()]).optional(),
   "order": zod.int(),
   "archived": zod.boolean()
 }))])
 
 export const ReorderFieldsFieldsReorderPatchResponseItem = zod.union([zod.object({
-  "uuid": zod.uuid(),
-  "season_uuid": zod.union([zod.uuid(),zod.null()]),
-  "organization_uuid": zod.union([zod.uuid(),zod.null()]),
-  "parent_uuid": zod.union([zod.uuid(),zod.null()]),
+  "season_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
+  "organization_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
+  "parent_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
   "name": zod.string(),
-  "description": zod.union([zod.string(),zod.null()]),
+  "description": zod.union([zod.string(),zod.null()]).optional(),
   "scouting_type": zod.literal("match").meta({ title: 'Scouting Type' }),
   "field_type": zod.enum(['section', 'string', 'large_number', 'small_number', 'coarse_small_number', 'boolean', 'choice', 'multiple_choice', 'number', 'image']),
-  "stat_type": zod.union([zod.enum(['section', 'auton_score', 'auton_miss', 'teleop_score', 'teleop_miss', 'capability', 'other', 'ignore']),zod.null()]),
-  "game_piece_uuid": zod.union([zod.uuid(),zod.null()]),
+  "stat_type": zod.union([zod.enum(['section', 'auton_score', 'auton_miss', 'teleop_score', 'teleop_miss', 'capability', 'other', 'ignore']),zod.null()]).optional(),
+  "game_piece_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
   "required": zod.boolean(),
   "options": zod.union([zod.object({
   "uuid": zod.uuid(),
@@ -472,21 +462,21 @@ export const ReorderFieldsFieldsReorderPatchResponseItem = zod.union([zod.object
   "name": zod.string(),
   "simple_name": zod.string(),
   "created_at": zod.iso.datetime({"offset":true})
-})),zod.null()]),
-  "default": zod.union([zod.int(),zod.null()]),
-  "minimum": zod.union([zod.int(),zod.null()]),
-  "maximum": zod.union([zod.int(),zod.null()]),
+})),zod.null()]).optional(),
+  "default": zod.union([zod.int(),zod.null()]).optional(),
+  "minimum": zod.union([zod.int(),zod.null()]).optional(),
+  "maximum": zod.union([zod.int(),zod.null()]).optional(),
   "created_at": zod.iso.datetime({"offset":true})
-}),zod.null()]),
+}),zod.null()]).optional(),
   "order": zod.int(),
   "archived": zod.boolean(),
+  "uuid": zod.uuid(),
   "created_at": zod.iso.datetime({"offset":true})
 }),zod.object({
-  "uuid": zod.uuid(),
-  "season_uuid": zod.union([zod.uuid(),zod.null()]),
-  "organization_uuid": zod.union([zod.uuid(),zod.null()]),
+  "season_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
+  "organization_uuid": zod.union([zod.uuid(),zod.null()]).optional(),
   "name": zod.string(),
-  "description": zod.union([zod.string(),zod.null()]),
+  "description": zod.union([zod.string(),zod.null()]).optional(),
   "scouting_type": zod.literal("pit").meta({ title: 'Scouting Type' }),
   "field_type": zod.enum(['section', 'string', 'large_number', 'small_number', 'coarse_small_number', 'boolean', 'choice', 'multiple_choice', 'number', 'image']),
   "required": zod.boolean(),
@@ -497,14 +487,15 @@ export const ReorderFieldsFieldsReorderPatchResponseItem = zod.union([zod.object
   "name": zod.string(),
   "simple_name": zod.string(),
   "created_at": zod.iso.datetime({"offset":true})
-})),zod.null()]),
-  "default": zod.union([zod.int(),zod.null()]),
-  "minimum": zod.union([zod.int(),zod.null()]),
-  "maximum": zod.union([zod.int(),zod.null()]),
+})),zod.null()]).optional(),
+  "default": zod.union([zod.int(),zod.null()]).optional(),
+  "minimum": zod.union([zod.int(),zod.null()]).optional(),
+  "maximum": zod.union([zod.int(),zod.null()]).optional(),
   "created_at": zod.iso.datetime({"offset":true})
-}),zod.null()]),
+}),zod.null()]).optional(),
   "order": zod.int(),
   "archived": zod.boolean(),
+  "uuid": zod.uuid(),
   "created_at": zod.iso.datetime({"offset":true})
 })])
 export const ReorderFieldsFieldsReorderPatchResponse = zod.array(ReorderFieldsFieldsReorderPatchResponseItem)

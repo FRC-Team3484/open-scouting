@@ -8,9 +8,9 @@ import type { FieldChoiceResponse } from './fieldChoiceResponse.ts';
 
 export interface FieldOptionsResponse {
   uuid: string;
-  choices: FieldChoiceResponse[] | null;
-  default: number | null;
-  minimum: number | null;
-  maximum: number | null;
+  choices?: FieldChoiceResponse[] | null;
+  default?: number | null;
+  minimum?: number | null;
+  maximum?: number | null;
   created_at: string;
 }

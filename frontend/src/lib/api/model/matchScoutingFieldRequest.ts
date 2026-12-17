@@ -9,19 +9,17 @@ import type { FieldType } from './fieldType.ts';
 import type { StatType } from './statType.ts';
 
 export interface MatchScoutingFieldRequest {
-  uuid: string;
-  season_uuid: string | null;
-  organization_uuid: string | null;
-  parent_uuid: string | null;
+  season_uuid?: string | null;
+  organization_uuid?: string | null;
+  parent_uuid?: string | null;
   name: string;
-  description: string | null;
+  description?: string | null;
   scouting_type: 'match';
   field_type: FieldType;
-  stat_type: StatType | null;
-  game_piece_uuid: string | null;
+  stat_type?: StatType | null;
+  game_piece_uuid?: string | null;
   required: boolean;
-  options: FieldOptionsResponse | null;
+  options?: FieldOptionsResponse | null;
   order: number;
   archived: boolean;
-  created_at: string;
 }

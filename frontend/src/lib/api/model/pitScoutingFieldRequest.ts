@@ -8,15 +8,14 @@ import type { FieldOptionsResponse } from './fieldOptionsResponse.ts';
 import type { FieldType } from './fieldType.ts';
 
 export interface PitScoutingFieldRequest {
-  uuid: string;
-  season_uuid: string | null;
-  organization_uuid: string | null;
+  season_uuid?: string | null;
+  organization_uuid?: string | null;
   name: string;
-  description: string | null;
+  description?: string | null;
   scouting_type: 'pit';
   field_type: FieldType;
   required: boolean;
-  options: FieldOptionsResponse | null;
+  options?: FieldOptionsResponse | null;
   order: number;
   archived: boolean;
 }
