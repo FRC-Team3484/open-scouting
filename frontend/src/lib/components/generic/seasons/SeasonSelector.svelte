@@ -101,7 +101,7 @@ Props:
             <div class="flex flex-row gap-2 items-center">
                 <CalendarDotsIcon weight="bold" size={25} />
                 <p class="text-lg font-bold">Select Season</p>
-                {#if online}
+                {#if !online}
                     <AlertDialog.Root>
                         <AlertDialog.Trigger>
                             <Button size="icon-sm" variant="ghost"><InfoIcon weight="bold" /></Button>

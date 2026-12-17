@@ -115,7 +115,7 @@ TODO: Implement local game piece sync
             <div class="flex flex-row gap-2 items-center">
                 <PuzzlePieceIcon weight="bold" size={25} />
                 <p class="text-lg font-bold">Select Game Piece</p>
-                {#if online}
+                {#if !online}
                     <AlertDialog.Root>
                         <AlertDialog.Trigger>
                             <Button size="icon-sm" variant="ghost"><InfoIcon weight="bold" /></Button>
