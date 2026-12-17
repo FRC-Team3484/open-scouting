@@ -23,7 +23,7 @@ Props:
 <script lang="ts">
 	import type { FieldOptionsResponse, MatchScoutingFieldRequest, MatchScoutingFieldResponse, PitScoutingFieldRequest, PitScoutingFieldResponse } from "#lib/api/model/index.ts";
 	import { getSeasonFieldsFieldsSeasonSeasonUuidScoutingTypeGet, reorderFieldsFieldsReorderPatch } from "#lib/api/scouting-fields/scouting-fields.ts";
-	import { db, type MatchScoutingField, type PitScoutingField, type ScoutingField, type ScoutingFieldOptions } from "#lib/utils/db.ts";
+	import { db, type MatchScoutingField, type PitScoutingField, type ScoutingField, type ScoutingFieldOptions, type Season } from "#lib/utils/db.ts";
 	import { onMount } from "svelte";
 	import StringField from "./StringField.svelte";
 	import LargeNumberField from "./LargeNumberField.svelte";
@@ -36,6 +36,8 @@ Props:
 	import { dragHandleZone } from "svelte-dnd-action";
     import * as Card from "#lib/components/ui/card/index.ts";
 	import { toast } from "svelte-sonner";
+	import type { AddFieldOptions } from "#lib/components/admin/scouting_fields/AddFieldDialog.svelte";
+	import AddFieldDialog from "#lib/components/admin/scouting_fields/AddFieldDialog.svelte";
 	import FieldRenderer from "./FieldRenderer.svelte";
 
     $inspect(fields)
@@ -53,6 +55,29 @@ Props:
     let { scoutingType, mode, context }: MatchScoutingProps | PitScoutingProps = $props();
 
     let fields: NestableScoutingField[] = $state([]);
+
+    let addFieldOptions: AddFieldOptions = $state({
+        open: true,
+        season: null,
+        organization_uuid: null,
+        parent_uuid: null,
+        scouting_type: scoutingType
+    });
+
+    /**
+     * Get season from a uuid
+    */
+    async function getSeason(seasonUuid: string | null): Promise<Season | null> {
+        if (!seasonUuid) { return null; }
+
+        return await db.season.get(seasonUuid).then((season) => {
+            if (season) {
+                return season;
+            } else {
+                return null;
+            }
+        });
+    }
 
     /**
      * Converts server fields to client fields
@@ -290,9 +315,18 @@ Props:
     });
 
     $effect(() => {
-        console.log("update")
         if (context.seasonUuid || context.organizationUuid) {
             getStructure();
+
+            if (context.seasonUuid) {
+                getSeason(context.seasonUuid).then((season) => {
+                    addFieldOptions.season = season;
+                });
+            }
+
+            if (context.organizationUuid) {
+                addFieldOptions.organization_uuid = context.organizationUuid;
+            }
         }
     })
 </script>
@@ -320,3 +354,5 @@ Props:
         {@render fieldsBlock()}
     </div>
 {/if}
+
+<AddFieldDialog open={addFieldOptions.open} season={addFieldOptions.season} organization_uuid={addFieldOptions.organization_uuid} parent_uuid={addFieldOptions.parent_uuid} scouting_type={addFieldOptions.scouting_type} />
