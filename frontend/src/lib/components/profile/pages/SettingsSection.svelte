@@ -7,7 +7,7 @@ Props:
     - `getNewSettings` (`() => void`) - A function to get the new settings
 -->
 <script lang="ts">
-	import type { UserSetting } from "$lib/api/model";
+	import type { UserSetting } from "#lib/api/model/index.ts";
 	import Section from "./BaseSection.svelte";
 	import SettingSectionHeader from "../settings/SettingSectionHeader.svelte";
 	import StringSetting from "../settings/StringSetting.svelte";

@@ -12,9 +12,9 @@ Props:
     - `getQuestions` (`() => void`) - The function for fetching the questions
 -->
 <script lang="ts">
-    import Checkbox from "$lib/components/ui/checkbox/checkbox.svelte";
+    import Checkbox from "#lib/components/ui/checkbox/checkbox.svelte";
     
-	import type { PitFieldResponse } from "$lib/api/model";
+	import type { PitFieldResponse } from "#lib/api/model/index.ts";
 	import BaseQuestion from "./BaseQuestion.svelte";
 
 

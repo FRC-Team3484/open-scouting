@@ -3,7 +3,7 @@
 Management page for repairs on the admin page
 -->
 <script lang="ts" module>
-    export type ChooseDataDialogType = null | "season" | "game_piece" | "event" | "match_scouting_field" | "match_scouting_submission" | "pit_scouting_field" | "team"
+    export type ChooseDataDialogType = null | "season" | "game_piece" | "event" | "scouting_field" | "match_scouting_submission" | "team"
     export type ChooseDataDialogRepairType = null | "missing_season" | "missing_game_piece" | "missing_event" | "missing_field" | "missing_submission" | "missing_team"
 
     export interface ChooseDataDialog {
@@ -19,15 +19,15 @@ Management page for repairs on the admin page
 	import { toast } from "svelte-sonner";
 	import { ChartBarIcon } from "phosphor-svelte";
 
-    import * as Card from "$lib/components/ui/card/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
 	import Button from "../ui/button/button.svelte";
 	import Badge from "../ui/badge/badge.svelte";
-    import * as Select from "$lib/components/ui/select";
-    import * as AlertDialog from "$lib/components/ui/alert-dialog/index.js";
+    import * as Select from "#lib/components/ui/select/index.ts";
+    import * as AlertDialog from "#lib/components/ui/alert-dialog/index.js";
 	import Separator from "../ui/separator/separator.svelte";
 
-	import type { RepairResponse } from "$lib/api/model";
-	import { deleteRepairDataRepairsDeleteDataTypeDataUuidDelete, getRepairsRepairsGetGet } from "$lib/api/repairs/repairs";
+	import type { RepairResponse } from "#lib/api/model/index.ts";
+	import { deleteRepairDataRepairsDeleteDataTypeDataUuidDelete, getRepairsRepairsGetGet } from "#lib/api/repairs/repairs.ts";
 	import Repair from "./repairs/Repair.svelte";
 	import DataSelector from "./repairs/DataSelector.svelte";
 
@@ -37,10 +37,9 @@ Management page for repairs on the admin page
     let selectedRepairTypes: string[] = $state([
         "event",
         "game_piece",
-        "match_scouting_field",
+        "scouting_field",
         "match_scouting_submission",
         "match_scouting_answer",
-        "pit_scouting_field",
         "team_pit",
         "pit_scouting_answer",
     ]);
@@ -48,10 +47,9 @@ Management page for repairs on the admin page
     let repairTypes = [
         { name: "Event", value: "event" },
         { name: "Game Piece", value: "game_piece" },
-        { name: "Match Scouting Field", value: "match_scouting_field" },
+        { name: "Scouting Field", value: "scouting_field" },
         { name: "Match Scouting Submission", value: "match_scouting_submission" },
         { name: "Match Scouting Answer", value: "match_scouting_answer" },
-        { name: "Pit Scouting Field", value: "pit_scouting_field" },
         { name: "Team Pit", value: "team_pit" },
         { name: "Pit Scouting Answer", value: "pit_scouting_answer" }
     ]

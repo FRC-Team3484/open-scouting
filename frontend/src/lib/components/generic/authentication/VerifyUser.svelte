@@ -15,20 +15,20 @@ Props:
     export type VerifyUserStatus = "idle" | "success" | "cancel";
 </script>
 <script lang="ts">
-	import { slide } from "svelte/transition";
-	import { startAuthentication } from "@simplewebauthn/browser";
+    import { slide } from "svelte/transition";
+    import { startAuthentication } from "@simplewebauthn/browser";
 	import { CheckCircleIcon, CircleNotchIcon, EnvelopeIcon, KeyIcon, KeyReturnIcon, UserCircleCheckIcon, UserCircleIcon, WarningIcon } from "phosphor-svelte";
 
-	import Button from "$lib/components/ui/button/button.svelte";
-    import * as Alert from "$lib/components/ui/alert/index";
-    import * as Kbd from "$lib/components/ui/kbd/index";
+    import Button from "#lib/components/ui/button/button.svelte";
+    import * as Alert from "#lib/components/ui/alert/index.ts";
+    import * as Kbd from "#lib/components/ui/kbd/index.ts";
 
-	import EmailVerification, { type EmailVerificationStatus } from "./EmailVerification.svelte";
-	import { env } from "$env/dynamic/public";
-	import AuthenticationMessage from "./AuthenticationMessage.svelte";
-	import AuthenticationPage from "./AuthenticationPage.svelte";
-	import { createVerificationCodeAuthCreateVerificationCodePost } from "$lib/api/auth/auth";
-	import { verifyVerificationPasskeyPasskeysVerificationVerifyPost } from "$lib/api/passkeys/passkeys";
+    import EmailVerification, { type EmailVerificationStatus } from "./EmailVerification.svelte";
+    import { PUBLIC_EMAIL_ENABLED } from '$app/env/public';
+    import AuthenticationMessage from "./AuthenticationMessage.svelte";
+    import AuthenticationPage from "./AuthenticationPage.svelte";
+    import { createVerificationCodeAuthCreateVerificationCodePost } from "#lib/api/auth/auth.ts";
+    import { verifyVerificationPasskeyPasskeysVerificationVerifyPost } from "#lib/api/passkeys/passkeys.ts";
 
 
     interface Props {
@@ -53,13 +53,10 @@ Props:
         message = "";
         verifyingWithPasskey = true;
         try {
-            const options = await createVerificationCodeAuthCreateVerificationCodePost({ email: email });
+            const options = await createVerificationCodeAuthCreateVerificationCodePost({ email });
+            const authenticationResponse = await startAuthentication({ optionsJSON: options.data });
 
-            const authenticationResponse = await startAuthentication({
-                optionsJSON: options.data,
-            });
-
-            await verifyVerificationPasskeyPasskeysVerificationVerifyPost(authenticationResponse, {challenge_uuid: options.data.challenge_uuid, email: email}).then(async (response) => {
+            await verifyVerificationPasskeyPasskeysVerificationVerifyPost(authenticationResponse, { challenge_uuid: options.data.challenge_uuid, email }).then(async (response) => {
                 if (response.status == 200) {
                     passkeyUuid = response.data.passkey_uuid;
                     page = "success";
@@ -100,9 +97,8 @@ Props:
     })
 </script>
 
-<svelte:window on:keydown={handleKeyDown} />
-
-<AuthenticationMessage {message} />
+<svelte:window on:keydown={handleKeyDown}></svelte:window>
+<AuthenticationMessage message={message} />
 
 {#if page == "start"}
     <AuthenticationPage title="Verify Identity">
@@ -112,18 +108,35 @@ Props:
 
         {#snippet content()}
             <p class="text-sm text-muted-foreground">We need to verify your identity.</p>
-            <p class="text-sm text-muted-foreground">Please choose a verification method. Email verification may not be supported on this server.</p>
 
-            <Button onclick={() => {verifyWithPasskey()}} disabled={verifyingWithPasskey}>
+            <p class="text-sm text-muted-foreground">
+                Please choose a verification method. Email verification may not be supported on this server.
+            </p>
+
+            <Button
+                onclick={() => {
+                    verifyWithPasskey();
+                }}
+                disabled={verifyingWithPasskey}
+            >
                 {#if verifyingWithPasskey}
                     <CircleNotchIcon class="animate-spin" size={16} /> Verifying...
                 {:else}
                     <KeyIcon weight="bold" /> Verify with Passkey <Kbd.Root class="hidden pointer-fine:flex"><KeyReturnIcon weight="bold" /></Kbd.Root>
                 {/if}
             </Button>
-            <Button onclick={() => {page = "email"}} disabled={verifyingWithPasskey || !env.PUBLIC_EMAIL_ENABLED}><EnvelopeIcon weight="bold" /> Send Verification Email</Button>
+
+            <Button
+                onclick={() => {
+                    page = "email";
+                }}
+                disabled={verifyingWithPasskey || !PUBLIC_EMAIL_ENABLED}
+            >
+                <EnvelopeIcon weight="bold" />
+                Send Verification Email
+            </Button>
         {/snippet}
-    </AuthenticationPage>   
+    </AuthenticationPage>
 
 {:else if page == "email"}
     <EmailVerification email={email} bind:status={emailVerificationStatus} bind:verificationCodeUuid={emailVerificationCodeUuid} skippable={false} />

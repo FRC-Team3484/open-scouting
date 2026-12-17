@@ -13,16 +13,16 @@ Props:
 	import { onMount } from "svelte";
 	import { ArrowRightIcon, SignOutIcon, SignInIcon } from "phosphor-svelte";
 
-    import Button from "$lib/components/ui/button/button.svelte";
-	import Input from "$lib/components/ui/input/input.svelte"
-	import Label from "$lib/components/ui/label/label.svelte"
-	import * as Card from "$lib/components/ui/card/index.js";
-    import * as Avatar from "$lib/components/ui/avatar/index.js";
+    import Button from "#lib/components/ui/button/button.svelte";
+	import Input from "#lib/components/ui/input/input.svelte"
+	import Label from "#lib/components/ui/label/label.svelte"
+	import * as Card from "#lib/components/ui/card/index.js";
+    import * as Avatar from "#lib/components/ui/avatar/index.js";
 	import Skeleton from "../ui/skeleton/skeleton.svelte";
 
-	import { signOut } from "$lib/utils/user";
-	import { getUserOrganizationsOrganizationsMeListGet } from "$lib/api/organizations/organizations";
-	import { user } from "$lib/utils/auth";
+	import { signOut } from "#lib/utils/user.ts";
+	import { getUserOrganizationsOrganizationsMeListGet } from "#lib/api/organizations/organizations.ts";
+	import { user } from "#lib/utils/auth.ts";
 
 
     interface Props {

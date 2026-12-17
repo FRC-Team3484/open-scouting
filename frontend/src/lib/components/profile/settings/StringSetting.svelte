@@ -7,8 +7,8 @@ Props:
     - `getNewSettings` (`() => void`) - A function to get the new settings
 -->
 <script lang="ts">
-	import type { UserSetting } from "$lib/api/model";
-	import Input from "$lib/components/ui/input/input.svelte";
+	import type { UserSetting } from "#lib/api/model/index.ts";
+	import Input from "#lib/components/ui/input/input.svelte";
 	import BaseSetting from "./BaseSetting.svelte";
 
 

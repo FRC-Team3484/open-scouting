@@ -14,18 +14,18 @@ Props:
 	import { onMount } from "svelte";
 	import { slide } from "svelte/transition";
 
-    import * as Card from "$lib/components/ui/card/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
 	import Input from "../ui/input/input.svelte";
 	import Label from "../ui/label/label.svelte";
-    import * as Select from "$lib/components/ui/select/index.js";
+    import * as Select from "#lib/components/ui/select/index.js";
 	import Separator from "../ui/separator/separator.svelte";
-    import * as Dialog from "$lib/components/ui/dialog/index.js";
+    import * as Dialog from "#lib/components/ui/dialog/index.js";
 	import Button from "../ui/button/button.svelte";
-    import * as Alert from "$lib/components/ui/alert/index.js";
+    import * as Alert from "#lib/components/ui/alert/index.js";
 
-	import { theBlueAllianceApiFetch } from "$lib/utils/api";
-	import { matchScoutingMatchNumber, matchScoutingTeamNumber, matchScoutingTeamPosition } from "$lib/stores/match_scouting";
-	import type { Event } from "$lib/utils/db";
+	import { theBlueAllianceApiFetch } from "#lib/utils/api.ts";
+	import { matchScoutingMatchNumber, matchScoutingTeamNumber, matchScoutingTeamPosition } from "#lib/stores/match_scouting.ts";
+	import type { Event } from "#lib/utils/db.ts";
 
 
     interface Props {

@@ -5,21 +5,21 @@ Allows for creating new pits, and includes a section for viewing the progress of
 -->
 <script lang="ts">
     import { onMount } from "svelte";
-	import { liveQuery, type Observable } from "dexie";
-	import { CircleNotchIcon } from "phosphor-svelte";
-	import { page } from "$app/state";
-	import { replaceState } from "$app/navigation";
+    import { liveQuery, type Observable } from "dexie";
+    import { CircleNotchIcon } from "phosphor-svelte";
+    import { page } from "$app/state";
+    import { goto } from "$app/navigation";
 
-	import { db, type Event, type PitScoutingData, type SeasonPitScoutingQuestion } from "$lib/utils/db";
-	import PageContainer from "$lib/components/layout/PageContainer.svelte";
-	import AddPit from "$lib/components/pit_scouting/AddPit.svelte";
-	import Header from "$lib/components/pit_scouting/Header.svelte";
-	import Pit from "$lib/components/pit_scouting/Pit.svelte";
-	import SyncManager from "$lib/components/pit_scouting/SyncManager.svelte";
-	import PitStatus from "$lib/components/pit_scouting/PitStatus.svelte";
-	import { user } from "$lib/utils/auth";
-	import { online } from "svelte/reactivity/window";
-	import OfflineWarning from "$lib/components/generic/OfflineWarning.svelte";
+	import { db, type Event, type PitScoutingData, type SeasonPitScoutingQuestion } from "#lib/utils/db.ts";
+    import PageContainer from "#lib/components/layout/PageContainer.svelte";
+    import AddPit from "#lib/components/pit_scouting/AddPit.svelte";
+    import Header from "#lib/components/pit_scouting/Header.svelte";
+    import Pit from "#lib/components/pit_scouting/Pit.svelte";
+    import SyncManager from "#lib/components/pit_scouting/SyncManager.svelte";
+    import PitStatus from "#lib/components/pit_scouting/PitStatus.svelte";
+    import { user } from "#lib/utils/auth.ts";
+    import { online } from "svelte/reactivity/window";
+    import OfflineWarning from "#lib/components/generic/OfflineWarning.svelte";
 
 
     let season_uuid: string = $state("");
@@ -38,15 +38,7 @@ Allows for creating new pits, and includes a section for viewing the progress of
             return liveQuery(() => Promise.resolve([]));
         }
 
-        return liveQuery(() =>
-            db.pit_scouting
-                .filter(
-                    pit =>
-                        pit.year === event.year &&
-                        pit.event_code === event.event_code
-                )
-                .sortBy("team_number")
-        );
+        return liveQuery(() => db.pit_scouting.filter((pit) => pit.year === event.year && pit.event_code === event.event_code).sortBy("team_number"));
     });
 
     /**
@@ -55,7 +47,7 @@ Allows for creating new pits, and includes a section for viewing the progress of
      * @param year The year to get the season uuid for
      */
     async function get_season_uuid(year: string) {
-        await db.season_data.toArray().then((seasons) => {
+        await db.season.toArray().then((seasons) => {
             const season = seasons.find((season) => season.year.toString() == year);
             if (season) {
                 season_uuid = season.uuid;
@@ -69,8 +61,7 @@ Allows for creating new pits, and includes a section for viewing the progress of
      * Get pit questions for the season from the local database
      */
     async function get_pit_questions(): Promise<void> {
-        const season = await db.season_data.get(season_uuid);
-        pit_questions = season?.pit_scouting_questions.sort((a, b) => a.order - b.order) ?? [];
+        pit_questions = (await db.fields.where("season_uuid").equals(season_uuid).and((field) => field.scouting_type === "pit").toArray()).sort((a, b) => a.order - b.order);
     }
 
     /**
@@ -88,10 +79,11 @@ Allows for creating new pits, and includes a section for viewing the progress of
 
             // Wait a bit before updating the URL, so that the interaction observer doesn't overwrite it
             setTimeout(() => {
-                params.set("pit", team_number.toString());
-                replaceState(`?${params}`, {});
-            }, 500);
-
+                    params.set("pit", team_number.toString());
+                    goto(`?${params}`, { shallow: true, replace: true });
+                },
+                500
+            );
         }
     }
 
@@ -131,8 +123,8 @@ Allows for creating new pits, and includes a section for viewing the progress of
 </script>
 
 <PageContainer disableSleep showLoading>
-    <Header bind:event={event}/>
-    
+    <Header bind:event />
+
     {#if year && season_uuid && event && event.year !== 0}
         {#if !online.current}
             <div class="mb-4">
@@ -144,8 +136,14 @@ Allows for creating new pits, and includes a section for viewing the progress of
             <PitStatus pits={$pits} pit_questions={pit_questions} scrollToTeam={scrollToTeam} />
 
             {#if $pits && $pits.length > 0}
-                {#each ($pits) as pit}
-                    <Pit pit={pit} pit_questions={pit_questions} user={$user.user} show_avatar={false} expanded={scrolledFromUrl && scrolledFromUrlTeam === pit.team_number} />
+                {#each $pits as pit}
+                    <Pit
+                        pit={pit}
+                        pit_questions={pit_questions}
+                        user={$user.user}
+                        show_avatar={false}
+                        expanded={scrolledFromUrl && scrolledFromUrlTeam === pit.team_number}
+                    />
                 {/each}
             {:else}
                 <p>No pits found</p>

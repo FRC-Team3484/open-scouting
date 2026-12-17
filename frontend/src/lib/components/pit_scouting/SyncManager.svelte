@@ -18,12 +18,12 @@ Props:
 	import { toast } from "svelte-sonner";
 	import { ArrowClockwiseIcon, CheckCircleIcon, CircleNotchIcon, WarningIcon, WifiSlashIcon } from "phosphor-svelte";
 
-    import * as Card from "$lib/components/ui/card/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
 	import Button from "../ui/button/button.svelte";
 	import Badge from "../ui/badge/badge.svelte";
 
-	import { db, type Event } from "$lib/utils/db";
-	import { fetchPitScoutingData, pushPitScoutingData } from "$lib/utils/sync";
+	import { db, type Event } from "#lib/utils/db.ts";
+	import { fetchPitScoutingData, pushPitScoutingData } from "#lib/utils/sync.ts";
 
 
     interface Props {

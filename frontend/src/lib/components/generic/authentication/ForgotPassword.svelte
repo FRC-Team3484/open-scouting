@@ -14,31 +14,29 @@ Props:
 </script>
 
 <script lang="ts">
-	import { env } from "$env/dynamic/public";
-	import { onMount } from "svelte";
-	import { slide } from "svelte/transition";
-	import { toast } from "svelte-sonner";
+    import { PUBLIC_EMAIL_ENABLED } from '$app/env/public';
+    import { onMount } from "svelte";
+    import { slide } from "svelte/transition";
+    import { toast } from "svelte-sonner";
 	import { ArrowLeftIcon, ArrowRightIcon, CheckCircleIcon, CircleNotchIcon, EnvelopeIcon, KeyReturnIcon, PasswordIcon } from "phosphor-svelte";
 
-	import Button from "$lib/components/ui/button/button.svelte";
-	import Input from "$lib/components/ui/input/input.svelte";
-    import * as Kbd from "$lib/components/ui/kbd/index";
+    import Button from "#lib/components/ui/button/button.svelte";
+    import Input from "#lib/components/ui/input/input.svelte";
+    import * as Kbd from "#lib/components/ui/kbd/index.ts";
 
-	import WhyAreEmailsDisabledDialog from "./WhyAreEmailsDisabledDialog.svelte";
-	import { forgotPasswordAuthForgotPasswordPost } from "$lib/api/auth/auth";
-	import EmailVerification, { type EmailVerificationStatus } from "./EmailVerification.svelte";
-	import AuthenticationMessage from "./AuthenticationMessage.svelte";
-	import AuthenticationPage from "./AuthenticationPage.svelte";
-	import PasswordInput from "./PasswordInput.svelte";
-    
+    import WhyAreEmailsDisabledDialog from "./WhyAreEmailsDisabledDialog.svelte";
+    import { forgotPasswordAuthForgotPasswordPost } from "#lib/api/auth/auth.ts";
+    import EmailVerification, { type EmailVerificationStatus } from "./EmailVerification.svelte";
+    import AuthenticationMessage from "./AuthenticationMessage.svelte";
+    import AuthenticationPage from "./AuthenticationPage.svelte";
+    import PasswordInput from "./PasswordInput.svelte";
+
 
     const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-    interface Props {
-        status?: ForgotPasswordStatus;
-    }
-    let { status = $bindable("idle") }: Props = $props();
+    interface Props { status?: ForgotPasswordStatus }
 
+    let { status = $bindable("idle") }: Props = $props();
     let page: "enter_email" | "verify" | "enter_new_password" | "success" = $state("enter_email");
 
     let message: string = $state("");
@@ -109,12 +107,16 @@ Props:
     });
 </script>
 
-<svelte:window on:keydown={handleKeydown} />
 
-<div class="flex flex-col gap-2 text-left lg:max-w-[50vw]" transition:slide>
-    <AuthenticationMessage {message} />
+<svelte:window on:keydown={handleKeydown}></svelte:window>
 
-    {#if env.PUBLIC_EMAIL_ENABLED}
+<div
+    class="flex flex-col gap-2 text-left lg:max-w-[50vw]"
+    transition:slide
+>
+    <AuthenticationMessage message={message} />
+
+    {#if PUBLIC_EMAIL_ENABLED}
         {#if page == "enter_email"}
             <AuthenticationPage title="Enter your email" onCancelButtonClick={() => {status = "cancel"}}>
                 {#snippet icon()}
@@ -134,8 +136,12 @@ Props:
             </AuthenticationPage>
 
         {:else if page == "verify"}
-            <EmailVerification email={email} bind:status={emailVerificationStatus} bind:verificationCodeUuid={verificationCodeUuid} skippable={false} />
-
+            <EmailVerification
+                email={email}
+                bind:status={emailVerificationStatus}
+                bind:verificationCodeUuid
+                skippable={false}
+            />
         {:else if page == "enter_new_password"}
             <AuthenticationPage title="Enter new password" onBackButtonClick={() => {page = "enter_email"}}>
                 {#snippet icon()}

@@ -7,14 +7,14 @@ Management page for reports on the admin page
 	import { toast } from "svelte-sonner";
 	import { TrashIcon, XCircleIcon } from "phosphor-svelte";
 
-    import * as Card from "$lib/components/ui/card/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
 	import Badge from "../ui/badge/badge.svelte";
 	import Separator from "../ui/separator/separator.svelte";
 	import Button from "../ui/button/button.svelte";
-    import * as AlertDialog from "$lib/components/ui/alert-dialog/index.js";
+    import * as AlertDialog from "#lib/components/ui/alert-dialog/index.js";
 
-	import type { EventReportDetails, MatchScoutingAnswerReportDetails, MatchScoutingSubmissionReportDetails, PitScoutingAnswerReportDetails, ReportResponse, TeamPitReportDetails } from "$lib/api/model";
-	import { deleteReportContentReportContentDeleteReportUuidDelete, deleteReportReportDeleteReportUuidDelete, getReportsReportsGetGet } from "$lib/api/reports/reports";
+	import type { EventReportDetails, MatchScoutingAnswerReportDetails, MatchScoutingSubmissionReportDetails, PitScoutingAnswerReportDetails, ReportResponse, TeamPitReportDetails } from "#lib/api/model/index.ts";
+	import { deleteReportContentReportContentDeleteReportUuidDelete, deleteReportReportDeleteReportUuidDelete, getReportsReportsGetGet } from "#lib/api/reports/reports.ts";
 
 
     let reports: ReportResponse[] = [];

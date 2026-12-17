@@ -14,10 +14,10 @@ Props:
 	import { slide } from "svelte/transition";
 	import { WarningIcon } from "phosphor-svelte";
 
-    import * as Alert from "$lib/components/ui/alert/index";
-	import Input from "$lib/components/ui/input/input.svelte";
-	import Label from "$lib/components/ui/label/label.svelte";
-	import Switch from "$lib/components/ui/switch/switch.svelte";
+    import * as Alert from "#lib/components/ui/alert/index.ts";
+	import Input from "#lib/components/ui/input/input.svelte";
+	import Label from "#lib/components/ui/label/label.svelte";
+	import Switch from "#lib/components/ui/switch/switch.svelte";
 
 
     interface Props {

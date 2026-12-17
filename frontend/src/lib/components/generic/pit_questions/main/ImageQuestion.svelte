@@ -17,17 +17,17 @@ TODO: Make a full screen camera dialog instead of just a preview in a dialog?
 	import { toast } from "svelte-sonner";
     import { ArrowBendDownRightIcon, ArrowLeftIcon, CalendarIcon, CameraIcon, EyeIcon, FileIcon, InfoIcon, PlusCircleIcon, TrashIcon, UploadSimpleIcon, UserIcon, XIcon } from "phosphor-svelte";
 
-	import Button from "$lib/components/ui/button/button.svelte";
-	import Input from "$lib/components/ui/input/input.svelte";
-    import Badge from "$lib/components/ui/badge/badge.svelte";
-    import * as Card from "$lib/components/ui/card/index.js";
-    import * as Alert from "$lib/components/ui/alert/index.js";
-    import * as Select from "$lib/components/ui/select/index.js";
+	import Button from "#lib/components/ui/button/button.svelte";
+	import Input from "#lib/components/ui/input/input.svelte";
+    import Badge from "#lib/components/ui/badge/badge.svelte";
+    import * as Card from "#lib/components/ui/card/index.js";
+    import * as Alert from "#lib/components/ui/alert/index.js";
+    import * as Select from "#lib/components/ui/select/index.js";
 
-    import { pushFiles } from "$lib/utils/sync";
-	import { db, type PitScoutingAnswer, type PitScoutingData, type SeasonPitScoutingQuestion } from "$lib/utils/db";
+    import { pushFiles } from "#lib/utils/sync.ts";
+	import { db, type PitScoutingAnswer, type PitScoutingData, type SeasonPitScoutingQuestion } from "#lib/utils/db.ts";
 	import BaseDialog from "../../dialogs/BaseDialog.svelte";
-	import { type UserResponse } from "$lib/api/model";
+	import { type UserResponse } from "#lib/api/model/index.ts";
 
 
     interface Props {

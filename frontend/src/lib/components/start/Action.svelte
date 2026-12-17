@@ -11,8 +11,8 @@ Props:
 	import { toast } from "svelte-sonner";
 	import { BinocularsIcon, DatabaseIcon, LinkIcon, ListNumbersIcon } from "phosphor-svelte";
     
-    import * as Card from "$lib/components/ui/card/index.js";
-    import * as Select from "$lib/components/ui/select/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
+    import * as Select from "#lib/components/ui/select/index.js";
 	import Button from "../ui/button/button.svelte";
 	import { Label } from "../ui/label";
     

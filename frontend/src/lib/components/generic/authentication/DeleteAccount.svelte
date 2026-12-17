@@ -14,21 +14,21 @@ Props:
 	import { slide } from "svelte/transition";
 	import { ArrowRightIcon, CheckCircleIcon, CircleNotchIcon, InfoIcon, KeyReturnIcon, TrashIcon, WarningIcon } from "phosphor-svelte";
 
-    import * as Card from "$lib/components/ui/card";
-    import * as Avatar from "$lib/components/ui/avatar";
-	import Input from "$lib/components/ui/input/input.svelte";
-	import Button from "$lib/components/ui/button/button.svelte";
-    import * as Alert from "$lib/components/ui/alert";
-	import Switch from "$lib/components/ui/switch/switch.svelte";
-	import Label from "$lib/components/ui/label/label.svelte";
-    import * as Kbd from "$lib/components/ui/kbd/index";
+    import * as Card from "#lib/components/ui/card/index.ts";
+    import * as Avatar from "#lib/components/ui/avatar/index.ts";
+	import Input from "#lib/components/ui/input/input.svelte";
+	import Button from "#lib/components/ui/button/button.svelte";
+    import * as Alert from "#lib/components/ui/alert/index.ts";
+	import Switch from "#lib/components/ui/switch/switch.svelte";
+	import Label from "#lib/components/ui/label/label.svelte";
+    import * as Kbd from "#lib/components/ui/kbd/index.ts";
 
-	import { signOut } from "$lib/utils/user";
-	import { deleteAccountAuthMeDeleteAccountDelete } from "$lib/api/auth/auth";
+	import { signOut } from "#lib/utils/user.ts";
+	import { deleteAccountAuthMeDeleteAccountDelete } from "#lib/api/auth/auth.ts";
 	import AuthenticationMessage from "./AuthenticationMessage.svelte";
 	import AuthenticationPage from "./AuthenticationPage.svelte";
 	import VerifyUser, { type VerifyUserStatus } from "./VerifyUser.svelte";
-	import { user } from "$lib/utils/auth";
+	import { user } from "#lib/utils/auth.ts";
 
 
     interface Props {

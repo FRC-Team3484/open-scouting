@@ -5,12 +5,12 @@ The about drawer in the menu
 <script lang="ts">
 	import { DotIcon, DotsThreeOutlineIcon, XCircleIcon } from "phosphor-svelte";
 
-    import * as Sheet from "$lib/components/ui/sheet";
+    import * as Sheet from "#lib/components/ui/sheet/index.ts";
 	import Button from "../ui/button/button.svelte";
 	import { Separator } from "../ui/separator";
 
-    import icon_rounded from "$lib/assets/icon_rounded.png"
-	import { VERSION } from "$lib/utils/constants";
+    import icon_rounded from "#lib/assets/icon_rounded.png"
+	import { VERSION } from "#lib/utils/constants.ts";
 </script>
 
 <Sheet.Root>

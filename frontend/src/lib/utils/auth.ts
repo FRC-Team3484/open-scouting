@@ -1,6 +1,6 @@
-import { browser } from "$app/environment";
-import { meAuthMeGet } from "$lib/api/auth/auth";
-import type { UserMeResponse } from "$lib/api/model";
+import { browser } from "$app/env";
+import { meAuthMeGet } from "#lib/api/auth/auth.ts";
+import type { UserMeResponse } from "#lib/api/model/index.ts";
 import { writable, type Writable } from "svelte/store";
 
 interface UserData extends UserMeResponse {

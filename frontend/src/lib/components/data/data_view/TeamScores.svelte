@@ -9,7 +9,7 @@ Props:
 <script lang="ts">
 	import ScoreDisplay from "./displays/ScoreDisplay.svelte";
 	import BaseTeamFolder from "./BaseTeamFolder.svelte";
-	import type { DataNumericStatEntry } from "$lib/api/model";
+	import type { DataNumericStatEntry } from "#lib/api/model/index.ts";
 
 
     interface Props {

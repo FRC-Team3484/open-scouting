@@ -13,12 +13,12 @@ Props:
     - `user` (`UserResponse | null`) - The user from the parent
 -->
 <script lang="ts">
-	import Button from "$lib/components/ui/button/button.svelte";
-    import Switch from "$lib/components/ui/switch/switch.svelte";
+	import Button from "#lib/components/ui/button/button.svelte";
+    import Switch from "#lib/components/ui/switch/switch.svelte";
     
-	import { db, type PitScoutingAnswer, type PitScoutingData, type SeasonPitScoutingQuestion } from "$lib/utils/db";
+	import { db, type PitScoutingAnswer, type PitScoutingData, type SeasonPitScoutingQuestion } from "#lib/utils/db.ts";
 	import BaseQuestion from "./BaseQuestion.svelte";
-	import type { UserResponse } from "$lib/api/model";
+	import type { UserResponse } from "#lib/api/model/index.ts";
 
 
     interface Props {

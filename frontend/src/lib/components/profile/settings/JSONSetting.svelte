@@ -7,8 +7,8 @@ Props:
     - `getNewSettings` (`() => void`) - A function to get the new settings
 -->
 <script lang="ts">
-	import type { UserSetting } from "$lib/api/model";
-	import { Textarea } from "$lib/components/ui/textarea";
+	import type { UserSetting } from "#lib/api/model/index.ts";
+	import { Textarea } from "#lib/components/ui/textarea/index.ts";
 	import BaseSetting from "./BaseSetting.svelte";
 
 

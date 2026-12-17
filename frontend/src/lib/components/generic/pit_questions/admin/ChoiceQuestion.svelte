@@ -10,9 +10,9 @@ Props:
     - `getQuestions` (`() => void`) - The function for fetching the questions
 -->
 <script lang="ts">
-	import * as Select from "$lib/components/ui/select/index.js";
+	import * as Select from "#lib/components/ui/select/index.js";
 
-	import type { PitFieldResponse } from "$lib/api/model";
+	import type { PitFieldResponse } from "#lib/api/model/index.ts";
 	import BaseQuestion from "./BaseQuestion.svelte";
 
 

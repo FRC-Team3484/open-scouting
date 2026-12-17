@@ -13,13 +13,13 @@ Also allows for viewing old changelogs, managing local db data, and viewing the 
 
 	import Button from "../ui/button/button.svelte";
 	import Separator from "../ui/separator/separator.svelte";
-    import * as Sheet from "$lib/components/ui/sheet";
+    import * as Sheet from "#lib/components/ui/sheet/index.ts";
 
 	import AboutDrawer from "./AboutDrawer.svelte";
 	import ManageDataDrawer from "./ManageDataDrawer.svelte";
-	import { menuState } from "$lib/stores/menu";
+	import { menuState } from "#lib/stores/menu.ts";
 	import User from "../generic/User.svelte";
-	import { changelogDialogOpen } from "$lib/stores/dialog";
+	import { changelogDialogOpen } from "#lib/stores/dialog.ts";
 	import SyncingToggleDrawer from "./SyncingToggleDrawer.svelte";
 	import Badge from "../ui/badge/badge.svelte";
 

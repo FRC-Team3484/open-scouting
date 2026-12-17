@@ -9,14 +9,14 @@ Props:
 	import { slide } from "svelte/transition";
 	import { CaretDownIcon, CaretUpIcon } from "phosphor-svelte";
 
-    import * as Card from "$lib/components/ui/card/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
 
 	import Button from "../../ui/button/button.svelte";
 	import TeamScores from "./TeamScores.svelte";
 	import TeamCapabilities from "./TeamCapabilities.svelte";
 	import TeamOthers from "./TeamOthers.svelte";
 	import TeamSummary from "./TeamSummary.svelte";
-	import type { DataTeamResponse } from "$lib/api/model";
+	import type { DataTeamResponse } from "#lib/api/model/index.ts";
 
 
     interface Props {

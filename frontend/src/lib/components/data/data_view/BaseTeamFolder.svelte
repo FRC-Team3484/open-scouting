@@ -14,7 +14,7 @@ Props:
 	import type { Snippet } from "svelte";
 	import { CaretDownIcon, CaretUpIcon } from "phosphor-svelte";
 
-    import * as Card from "$lib/components/ui/card/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
 	import Button from "../../ui/button/button.svelte";
 
 

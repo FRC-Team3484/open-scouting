@@ -8,9 +8,9 @@ Props:
 <script lang="ts">
 	import { PieChart } from "layerchart";
 
-    import * as Card from "$lib/components/ui/card/index.js";
-    import * as Chart from "$lib/components/ui/chart/index.js";
-	import type { DataCapabilityStatEntry } from "$lib/api/model";
+    import * as Card from "#lib/components/ui/card/index.js";
+    import * as Chart from "#lib/components/ui/chart/index.js";
+	import type { DataCapabilityStatEntry } from "#lib/api/model/index.ts";
 
 
     interface Props {

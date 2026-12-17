@@ -11,7 +11,7 @@ Props:
 	import { HouseIcon, WifiSlashIcon } from "phosphor-svelte";
 
 	import Button from "../ui/button/button.svelte";
-    import * as Card from "$lib/components/ui/card/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
 
     
     interface Props {

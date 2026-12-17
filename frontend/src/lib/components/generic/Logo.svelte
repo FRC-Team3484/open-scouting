@@ -9,7 +9,7 @@ Props:
     - `alignment` (`"column" | "row" | "auto"`) - The alignment of the component
 -->
 <script lang="ts">
-    import icon_rounded from "$lib/assets/icon_rounded.png"
+    import icon_rounded from "#lib/assets/icon_rounded.png"
 
 
     interface Props {

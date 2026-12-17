@@ -6,7 +6,7 @@ Props:
     - `capabilities` (`DataCapabilityStatEntry[]`) - All capabilities for the team
 -->
 <script lang="ts">
-	import type { DataCapabilityStatEntry } from "$lib/api/model";
+	import type { DataCapabilityStatEntry } from "#lib/api/model/index.ts";
 	import BaseTeamFolder from "./BaseTeamFolder.svelte";
 	import CapabilityDisplay from "./displays/CapabilityDisplay.svelte";
 

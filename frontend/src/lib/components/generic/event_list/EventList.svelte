@@ -42,20 +42,20 @@ Props:
 	import { slide } from "svelte/transition";
 	import { FadersIcon, InfoIcon, PlusCircleIcon, PlusIcon, TreeViewIcon } from "phosphor-svelte";
 
-	import Button from "$lib/components/ui/button/button.svelte";
-    import * as Card from "$lib/components/ui/card/index.js";
-    import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
-	import Input from "$lib/components/ui/input/input.svelte";
-    import * as Dialog from "$lib/components/ui/dialog/index.js";
-	import Separator from "$lib/components/ui/separator/separator.svelte";
+	import Button from "#lib/components/ui/button/button.svelte";
+    import * as Card from "#lib/components/ui/card/index.js";
+    import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.js";
+	import Input from "#lib/components/ui/input/input.svelte";
+    import * as Dialog from "#lib/components/ui/dialog/index.js";
+	import Separator from "#lib/components/ui/separator/separator.svelte";
 
-	import { db } from "$lib/utils/db";
-    import type { Event as EventType } from "$lib/utils/db";
-	import { getUserSetting, setUserSetting } from "$lib/utils/user";
-	import { fetchEventData } from "$lib/utils/sync";
+	import { db } from "#lib/utils/db.ts";
+    import type { Event as EventType } from "#lib/utils/db.ts";
+	import { getUserSetting, setUserSetting } from "#lib/utils/user.ts";
+	import { fetchEventData } from "#lib/utils/sync.ts";
 	import Event from "./Event.svelte";
 	import CreateCustomEventDialog from "../dialogs/CreateCustomEventDialog.svelte";
-	import { user } from "$lib/utils/auth";
+	import { user } from "#lib/utils/auth.ts";
 
     
     interface Props {

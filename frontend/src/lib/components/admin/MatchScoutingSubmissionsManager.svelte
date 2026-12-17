@@ -8,13 +8,13 @@ Allows for deleting one or a selected amount of match scouting submissions
 	import { onMount } from "svelte";
 	import { toast } from "svelte-sonner";
 
-    import * as Card from "$lib/components/ui/card";
+    import * as Card from "#lib/components/ui/card/index.ts";
 	import Button from "../ui/button/button.svelte";
 	import Separator from "../ui/separator/separator.svelte";
-    import * as AlertDialog from "$lib/components/ui/alert-dialog";
+    import * as AlertDialog from "#lib/components/ui/alert-dialog/index.ts";
 
-	import type { SubmissionResponse } from "$lib/api/model";
-	import { deleteMatchScoutingSubmissionScoutingSubmissionsDeleteSubmissionUuidDelete, getMatchScoutingSubmissionsScoutingSubmissionsGet } from "$lib/api/match-scouting/match-scouting";
+	import type { SubmissionResponse } from "#lib/api/model/index.ts";
+	import { deleteMatchScoutingSubmissionScoutingSubmissionsDeleteSubmissionUuidDelete, getMatchScoutingSubmissionsScoutingSubmissionsGet } from "#lib/api/match-scouting/match-scouting.ts";
 
 
     let submissions: SubmissionResponse[] = $state([]);

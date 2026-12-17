@@ -5,10 +5,10 @@ Displays some basic server stats on the index page
 <script lang="ts">
 	import { CircleNotchIcon, WarningIcon } from "phosphor-svelte";
         
-    import * as Card from "$lib/components/ui/card/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
 
-	import type { ServerStatsResponse } from "$lib/api/model";
-	import { getServerStatsStatusStatsGet } from "$lib/api/generic/generic";
+	import type { ServerStatsResponse } from "#lib/api/model/index.ts";
+	import { getServerStatsStatusStatsGet } from "#lib/api/generic/generic.ts";
 
 
     let stats: ServerStatsResponse = $state({

@@ -9,7 +9,7 @@ Props:
 	import { slide } from "svelte/transition";
 	import { WarningIcon } from "phosphor-svelte";
 
-    import * as Alert from "$lib/components/ui/alert/index";
+    import * as Alert from "#lib/components/ui/alert/index.ts";
 
 
     interface Props {

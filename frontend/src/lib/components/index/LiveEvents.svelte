@@ -11,11 +11,11 @@ Includes a button to view that event on the event page.
 	import { liveQuery, type Observable } from "dexie";
 	import { CircleIcon } from "phosphor-svelte";
 
-    import * as Card from "$lib/components/ui/card/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
 	import Button from "../ui/button/button.svelte";
-	import { db, type Event } from "$lib/utils/db";
+	import { db, type Event } from "#lib/utils/db.ts";
 
-	import { getEventInfoEventInfoYearEventCodeGet } from "$lib/api/events/events";
+	import { getEventInfoEventInfoYearEventCodeGet } from "#lib/api/events/events.ts";
 
     
     let events: Observable<Event[]> = liveQuery(() => db.event.filter(e => {

@@ -1,4 +1,4 @@
-import { env } from "$env/dynamic/public";
+import { PUBLIC_FAST_API_URL } from '$app/env/public';
 
 export const customInstance = async <T>(
     url: string,
@@ -12,36 +12,20 @@ export const customInstance = async <T>(
         headers?: HeadersInit;
         params?: Record<string, string>;
         body?: BodyType<unknown>;
-    }
-    ): Promise<{ data: T; status: number; headers: Headers }> => {
-    let targetUrl = `${env.PUBLIC_FAST_API_URL}${url}`;
+     }
+): Promise<{ data: T; status: number; headers: Headers }> => {
+    let targetUrl = `${PUBLIC_FAST_API_URL}${url}`;
 
     if (params) {
         targetUrl += '?' + new URLSearchParams(params);
     }
 
-
-    const finalHeaders: HeadersInit = {
-        ...(headers ?? {}),
-    };
-
-    const response = await fetch(targetUrl, {
-        method,
-        headers: finalHeaders,
-        body,
-        credentials: "include",
-    });
-
-
+    const finalHeaders: HeadersInit = { ...headers ?? {} };
+    const response = await fetch(targetUrl, { method, headers: finalHeaders, body, credentials: "include" });
     const text = [204, 205, 304].includes(response.status) ? null : await response.text();
+    const data: T = text ? JSON.parse(text) : {} as T;
 
-    const data: T = text ? JSON.parse(text) : ({} as T);
-
-    return {
-        data,
-        status: response.status,
-        headers: response.headers,
-    };
+    return { data, status: response.status, headers: response.headers };
 };
 
 export default customInstance;

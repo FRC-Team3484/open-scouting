@@ -11,13 +11,13 @@ Props:
 	import { toast } from "svelte-sonner";
 	import { CheckCircleIcon } from "phosphor-svelte";
 
-    import * as Card from "$lib/components/ui/card/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
 	import Button from "../ui/button/button.svelte";
 	import Input from "../ui/input/input.svelte";
 	import Label from "../ui/label/label.svelte";
 
-	import { theBlueAllianceApiFetch } from "$lib/utils/api";
-	import { db } from "$lib/utils/db";
+	import { theBlueAllianceApiFetch } from "#lib/utils/api.ts";
+	import { db } from "#lib/utils/db.ts";
 
 
     interface Props {

@@ -8,16 +8,16 @@ This page lets superusers delete users, and make or revoke superuser status for 
 	import { onMount } from "svelte";
 	import { toast } from "svelte-sonner";
 
-    import * as Card from "$lib/components/ui/card";
+    import * as Card from "#lib/components/ui/card/index.ts";
 	import Badge from "../ui/badge/badge.svelte";
 	import Button from "../ui/button/button.svelte";
 	import Separator from "../ui/separator/separator.svelte";
-    import * as AlertDialog from "$lib/components/ui/alert-dialog";
+    import * as AlertDialog from "#lib/components/ui/alert-dialog/index.ts";
 
-	import { deleteUserUsersDeleteUuidDelete, getUsersUsersGet, removeSuperuserUsersRemoveSuperuserUuidPost, setSuperuserUsersSetSuperuserUuidPost } from "$lib/api/auth/auth";
-	import type { UserResponse } from "$lib/api/model";
+	import { deleteUserUsersDeleteUuidDelete, getUsersUsersGet, removeSuperuserUsersRemoveSuperuserUuidPost, setSuperuserUsersSetSuperuserUuidPost } from "#lib/api/auth/auth.ts";
+	import type { UserResponse } from "#lib/api/model/index.ts";
 
-	import { user } from "$lib/utils/auth";
+	import { user } from "#lib/utils/auth.ts";
 
 
     let users: UserResponse[] = $state([]);

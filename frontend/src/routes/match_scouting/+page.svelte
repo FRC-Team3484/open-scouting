@@ -8,11 +8,11 @@ TODO: Fetch season uuid from the local database instead
 	import { online } from "svelte/reactivity/window";
 	import { CircleNotchIcon } from "phosphor-svelte";
 
-	import { db, type Event } from "$lib/utils/db";
-	import MatchScoutingFields from "$lib/components/generic/MatchScoutingFields.svelte";
-	import PageContainer from "$lib/components/layout/PageContainer.svelte";
-	import Header from "$lib/components/match_scouting/Header.svelte";
-	import OfflineWarning from "$lib/components/generic/OfflineWarning.svelte";
+	import { db, type Event } from "#lib/utils/db.ts";
+	import MatchScoutingFields from "#lib/components/generic/MatchScoutingFields.svelte";
+	import PageContainer from "#lib/components/layout/PageContainer.svelte";
+	import Header from "#lib/components/match_scouting/Header.svelte";
+	import OfflineWarning from "#lib/components/generic/OfflineWarning.svelte";
 
 
     let season_uuid: string = $state("");
@@ -26,7 +26,7 @@ TODO: Fetch season uuid from the local database instead
      * @param year The year to get the season uuid for
      */
     async function get_season_uuid(year: string) {
-        await db.season_data.toArray().then((seasons) => {
+        await db.season.toArray().then((seasons) => {
             const season = seasons.find((season) => season.year.toString() == year);
             if (season) {
                 season_uuid = season.uuid;

@@ -18,14 +18,14 @@ Props:
 <script lang="ts">
 	import { ArrowRightIcon, CircleNotchIcon, EnvelopeIcon, KeyIcon, KeyReturnIcon, UserCircleIcon } from "phosphor-svelte";
 
-	import Button from "$lib/components/ui/button/button.svelte";
-	import Input from "$lib/components/ui/input/input.svelte";
-    import * as Kbd from "$lib/components/ui/kbd/index";
+	import Button from "#lib/components/ui/button/button.svelte";
+	import Input from "#lib/components/ui/input/input.svelte";
+    import * as Kbd from "#lib/components/ui/kbd/index.ts";
 
 	import EmailVerification, { type EmailVerificationStatus } from "./EmailVerification.svelte";
 	import SignInConfirmation from "./SignInConfirmation.svelte";
-	import { checkUniqueUsernameAuthCheckUniqueUsernameGet, meAuthMeGet, signupAuthSignupPost } from "$lib/api/auth/auth";
-	import type { SignupRequest, UserResponse } from "$lib/api/model";
+	import { checkUniqueUsernameAuthCheckUniqueUsernameGet, meAuthMeGet, signupAuthSignupPost } from "#lib/api/auth/auth.ts";
+	import type { SignupRequest, UserResponse } from "#lib/api/model/index.ts";
 	import CreatePasskey, { type CreatePasskeyStatus } from "./CreatePasskey.svelte";
 	import AuthenticationMessage from "./AuthenticationMessage.svelte";
 	import AuthenticationPage from "./AuthenticationPage.svelte";

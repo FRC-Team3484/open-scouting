@@ -1,6 +1,8 @@
+import adapter from '@sveltejs/adapter-node';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { SvelteKitPWA } from '@vite-pwa/sveltekit';
+import { withPwa } from '@vite-pwa/sveltekit';
 import { defineConfig } from 'vite';
 import { sveltePhosphorOptimize } from 'phosphor-svelte/vite';
 
@@ -12,14 +14,14 @@ function restartOnChangelogChange() {
 			const logsPath =
 				"src/lib/components/generic/changelog/logs/";
 
-			server.watcher.on("add", async file => {
+			server.watcher.on("add", async (file) => {
 				if (file.includes(logsPath)) {
 					console.log("A new changelog file was created. Restarting server.");
 					await server.restart();
 				}
 			});
 
-			server.watcher.on("unlink", async file => {
+			server.watcher.on("unlink", async (file) => {
 				if (file.includes(logsPath)) {
 					console.log("A new changelog file was deleted. Restarting server.");
 					await server.restart();
@@ -32,17 +34,29 @@ function restartOnChangelogChange() {
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
-		sveltekit(),
-		sveltePhosphorOptimize(),
+		// sveltekit({
+		// 	// Consult https://svelte.dev/docs/kit/integrations
+		// 	// for more information about preprocessors
+		// 	preprocess: vitePreprocess(),
+		// 	adapter: adapter(),
+		// 	serviceWorker: { register: false },
+		// 	env: { dir: ".." }
+		// }),
 		restartOnChangelogChange(),
-		SvelteKitPWA({
-			strategies: 'injectManifest',
+		withPwa({
+			preprocess: vitePreprocess(),
+			adapter: adapter(),
+			serviceWorker: { register: false },
+			env: { dir: ".." }
+		}, 
+		{
+			strategies: 'generateSW',
 			registerType: 'autoUpdate',
 			devOptions: { enabled: false, type: 'module' },
 			includeAssets: [
 				'favicon.ico',
 				'apple-touch-icon.png',
-				'mask-icon.svg'
+				// 'mask-icon.svg'
 			],
 			manifest: {
 				name: 'Open Scouting',
@@ -62,16 +76,23 @@ export default defineConfig({
 				}
 				]
 			},
-			workbox: { 
+			generateSW: { 
 				globPatterns: [
 					'client/**/*.{js,css,ico,png,svg,webp,webmanifest}', 
 					'prerendered/**/*.{html,json}'
 				]
 			}
-		})
+		}),
+		sveltePhosphorOptimize(),
 	],
 	optimizeDeps: {
-		exclude: ['layerchart']
+		exclude: [
+			'@sveltejs/kit', 
+			'layerchart', 
+			'svelte-sonner', 
+			'phosphor-svelte', 
+			'mode-watcher'
+		]
 	},
 	build: {
 		sourcemap: false

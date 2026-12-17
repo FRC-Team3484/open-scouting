@@ -1,4 +1,4 @@
-import { VERSION } from "$lib/utils/constants";
+import { VERSION } from "#lib/utils/constants.ts";
 import { writable } from "svelte/store";
 
 export const addFieldDialogOpen = writable(false);

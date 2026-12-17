@@ -11,16 +11,16 @@ Props:
 	import { zod4Client } from "sveltekit-superforms/adapters";
 	import { toast } from "svelte-sonner";
 
-	import Input from "$lib/components/ui/input/input.svelte";
-	import * as Select from "$lib/components/ui/select";
-	import * as Dialog from "$lib/components/ui/dialog";
-	import * as Form from "$lib/components/ui/form";
-	import Label from "$lib/components/ui/label/label.svelte";
-	import Separator from "$lib/components/ui/separator/separator.svelte";
+	import Input from "#lib/components/ui/input/input.svelte";
+	import * as Select from "#lib/components/ui/select/index.ts";
+	import * as Dialog from "#lib/components/ui/dialog/index.ts";
+	import * as Form from "#lib/components/ui/form/index.ts";
+	import Label from "#lib/components/ui/label/label.svelte";
+	import Separator from "#lib/components/ui/separator/separator.svelte";
 	
-	import { db, type SeasonStored } from "$lib/utils/db";
-	import { CreateCustomEventEventCustomSeasonUuidCreatePostBody } from "$lib/zod/events/events";
-	import { createCustomEventEventCustomSeasonUuidCreatePost } from "$lib/api/events/events";
+	import { db, type Season } from "#lib/utils/db.ts";
+	import { CreateCustomEventEventCustomSeasonUuidCreatePostBody } from "#lib/zod/events/events.ts";
+	import { createCustomEventEventCustomSeasonUuidCreatePost } from "#lib/api/events/events.ts";
 	import BaseDialog from "./BaseDialog.svelte";
 
 
@@ -29,7 +29,7 @@ Props:
 	}
 	let { open = $bindable(false) }: Props = $props();
 
-	let seasons: SeasonStored[] = $state([]);
+	let seasons: Season[] = $state([]);
 	let selectedSeasonLabel: string = $derived(
 		seasons.find((s) => s.uuid === $formData.season_uuid)?.name ?? "Select Season"
 	)
@@ -95,7 +95,7 @@ Props:
 	 * Gets all the years from the local database, then sets the current one to the active season
 	 */
 	async function getYears() {
-		await db.season_data.toArray().then((seasons) => {
+		await db.season.toArray().then((seasons) => {
 			seasons = seasons.sort((a, b) => b.year - a.year);
 
 			const active_season = seasons.find(season => season.active);

@@ -28,3 +28,10 @@ npx orval
 ```
 
 You can also use the VSCode task `Generate orval types`
+
+## Updating backend dependencies
+Use `pip-review` to interactively bump major versions of pip packages
+
+```bash
+pip-review --interactive
+```

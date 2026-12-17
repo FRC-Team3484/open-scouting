@@ -1,72 +1,67 @@
-from typing import Any, Iterator, Optional
+from datetime import datetime
+from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, Field, RootModel
+from pydantic import BaseModel, JsonValue
 
-class MatchScoutingFieldOptions(BaseModel):
-    choices: list[Any]
-    default: float
-    minimum: float
-    maximum: float
+from ..models import FieldType, ScoutingType, StatType
 
 
-class MatchScoutingFieldResponse(BaseModel):
-    uuid: UUID | None = None
+class FieldChoiceResponse(BaseModel):
+    uuid: UUID
     name: str
-    description: str | None
-    field_type: str
-    stat_type: str
-    game_piece_uuid: UUID | None = None
-    required: bool
-    options: MatchScoutingFieldOptions
-    choices: list[Any] = Field(default_factory=list)
-    order: int
-    organization_id: UUID | None = None
+    simple_name: str
+    created_at: datetime
 
-class MatchScoutingFieldRequest(BaseModel):
-    uuid: UUID | None = None
-    name: str
-    description: str | None
-    season_uuid: UUID
-    field_type: str
-    stat_type: str
-    required: bool
-    order: int
+class FieldOptionsResponse(BaseModel):
+    uuid: UUID
+    choices: list[FieldChoiceResponse] | None = None
+    default: int | None = None
+    minimum: int | None = None
+    maximum: int | None = None
+    created_at: datetime
+
+class MatchScoutingField(BaseModel):
+    season_uuid: UUID | None = None
     organization_uuid: UUID | None = None
     parent_uuid: UUID | None = None
-    
-    options: MatchScoutingFieldOptions
-    choices: list[Any] = Field(default_factory=list)
-    game_piece_uuid: UUID | None = None
-
-class MatchScoutingFieldRequestUUID(MatchScoutingFieldRequest):
-    field_uuid: UUID
-
-class ReorderMatchScoutingField(BaseModel):
-    uuid: UUID
-    order: int
-    parent_uuid: UUID | None
-
-class ReorderMatchScoutingFieldsRequest(RootModel[list[ReorderMatchScoutingField]]):
-    root: list[ReorderMatchScoutingField]
-
-    def __iter__(self) -> Iterator[ReorderMatchScoutingField]:
-        return iter(self.root)
-
-# For /fields/season/{season_uuid}
-class MatchScoutingSeasonFieldsResponse(BaseModel):
-    uuid: UUID
     name: str
-    description: str | None
-    field_type: str
-    stat_type: str
+    description: str | None = None
+    scouting_type: Literal[ScoutingType.MATCH]
+    field_type: FieldType
+    stat_type: StatType | None = None
     game_piece_uuid: UUID | None = None
     required: bool
-    options: MatchScoutingFieldOptions | None
+    options: FieldOptionsResponse | None = None
     order: int
-    organization_id: UUID | None
-    fields: list["MatchScoutingSeasonFieldsResponse"] = Field(default_factory=list)
+    archived: bool
 
-class MatchScoutingPresetResponse(BaseModel):
+class MatchScoutingFieldResponse(MatchScoutingField):
+    uuid: UUID
+    created_at: datetime
+
+class MatchScoutingFieldRequest(MatchScoutingField):
+    pass
+
+class PitScoutingField(BaseModel):
+    season_uuid: UUID | None = None
+    organization_uuid: UUID | None = None
     name: str
-    preset: dict[Any, Any]
+    description: str | None = None
+    scouting_type: Literal[ScoutingType.PIT]
+    field_type: FieldType
+    required: bool
+    options: FieldOptionsResponse | None = None
+    order: int
+    archived: bool
+
+class PitScoutingFieldResponse(PitScoutingField):
+    uuid: UUID
+    created_at: datetime
+
+class PitScoutingFieldRequest(PitScoutingField):
+    pass
+
+class ScoutingFieldPresetResponse(BaseModel):
+    name: str
+    preset: JsonValue

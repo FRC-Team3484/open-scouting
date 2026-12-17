@@ -23,16 +23,16 @@ Example URL:
 
 <script lang="ts">
 	import { onMount, tick } from "svelte";
-	import { pushState, replaceState } from "$app/navigation";
+	import { goto } from "$app/navigation";
 	import { toast } from "svelte-sonner";
 
-	import Authentication from "$lib/components/start/Authentication.svelte";
-	import Header from "$lib/components/start/Header.svelte";
-	import Year from "$lib/components/start/Year.svelte";
-	import Events from "$lib/components/start/Events.svelte";
-	import Action from "$lib/components/start/Action.svelte";
-	import PageContainer from "$lib/components/layout/PageContainer.svelte";
-	import Link from "$lib/components/start/Link.svelte";
+	import Authentication from "#lib/components/start/Authentication.svelte";
+	import Header from "#lib/components/start/Header.svelte";
+	import Year from "#lib/components/start/Year.svelte";
+	import Events from "#lib/components/start/Events.svelte";
+	import Action from "#lib/components/start/Action.svelte";
+	import PageContainer from "#lib/components/layout/PageContainer.svelte";
+	import Link from "#lib/components/start/Link.svelte";
 
 
 	let page: "auth" | "year" | "events" | "action" | "link" = $state("auth"); // auth, year, events, action, link
@@ -58,12 +58,8 @@ Example URL:
 	 * @param uuid The uuid for the user that's authenticating
 	 */
 	function setUser(username: string, team_number: number, uuid: string | null): void {
-		user = {
-			username: username,
-			team_number: team_number,
-			uuid: uuid
-		}
-	};
+		user = { username, team_number, uuid };
+	}
 
 	/**
 	 * Sets the year to scout for. Should be used from another component
@@ -82,11 +78,7 @@ Example URL:
 	 * @param name The name of the event
 	 */
 	function setEvent(event_code: string, year: number, name: string): void {
-		selected_event = {
-			event_code: event_code,
-			year: year,
-			name: name
-		}
+		selected_event = { event_code, year, name };
 	}
 	
 	/**
@@ -183,16 +175,9 @@ Example URL:
 		const url = new URL(window.location.href);
 
 		page = url.searchParams.get("page") ?? "auth";
+		year = url.searchParams.has("year") ? parseInt(url.searchParams.get("year")) : 0;
 
-		year = url.searchParams.has("year")
-			? parseInt(url.searchParams.get("year"))
-			: 0;
-
-		if (
-			url.searchParams.has("event_code") &&
-			url.searchParams.has("year") &&
-			url.searchParams.has("event_name")
-		) {
+		if (url.searchParams.has("event_code") && url.searchParams.has("year") && url.searchParams.has("event_name")) {
 			selected_event = {
 				event_code: url.searchParams.get("event_code"),
 				year: parseInt(url.searchParams.get("year")),
@@ -215,21 +200,14 @@ Example URL:
 
 		url.searchParams.set("page", page);
 
-		if (year > 0) url.searchParams.set("year", String(year));
-		else url.searchParams.delete("year");
-
-		if (selected_event.event_code)
-			url.searchParams.set("event_code", selected_event.event_code);
-		else url.searchParams.delete("event_code");
-
-		if (selected_event.name)
-			url.searchParams.set("event_name", selected_event.name);
-		else url.searchParams.delete("event_name");
+		if (year > 0) url.searchParams.set("year", String(year)); else url.searchParams.delete("year");
+		if (selected_event.event_code) url.searchParams.set("event_code", selected_event.event_code); else url.searchParams.delete("event_code");
+		if (selected_event.name) url.searchParams.set("event_name", selected_event.name); else url.searchParams.delete("event_name");
 
 		if (push) {
-			pushState(url, {});
+			goto(url, { shallow: true });
 		} else {
-			replaceState(url, {});
+			goto(url, { shallow: true, replace: true });
 		}
 	}
 
@@ -253,7 +231,7 @@ Example URL:
 
 <PageContainer>
     <Header startOver={startOver} page={page} user={user} year={year} event={selected_event}/>
-		
+
 	{#if page === "auth"}
 		<Authentication handleNavigate={handleNavigate} setUser={setUser}/>
 

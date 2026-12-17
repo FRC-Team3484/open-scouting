@@ -15,13 +15,13 @@ Props:
 	import { scale, slide } from "svelte/transition";
 	import { ArrowSquareOutIcon, CalendarIcon, CheckSquareIcon, FlagIcon, InfoIcon, MapPinIcon, SquareIcon, StarIcon, WrenchIcon } from "phosphor-svelte";
 
-	import Badge from "$lib/components/ui/badge/badge.svelte";
-	import Button from "$lib/components/ui/button/button.svelte";
-    import * as Card from "$lib/components/ui/card/index.js";
-	import Skeleton from "$lib/components/ui/skeleton/skeleton.svelte";
-	import type { Event } from "$lib/utils/db";
+	import Badge from "#lib/components/ui/badge/badge.svelte";
+	import Button from "#lib/components/ui/button/button.svelte";
+    import * as Card from "#lib/components/ui/card/index.js";
+	import Skeleton from "#lib/components/ui/skeleton/skeleton.svelte";
+	import type { Event } from "#lib/utils/db.ts";
 	import CreateReportDialog from "../reports/CreateReportDialog.svelte";
-	import type { UserData } from "$lib/utils/auth";
+	import type { UserData } from "#lib/utils/auth.ts";
 
     
     interface Props {

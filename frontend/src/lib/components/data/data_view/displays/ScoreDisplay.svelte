@@ -7,8 +7,8 @@ Props:
 -->
 <script lang="ts">
     import { ScatterChart } from "layerchart";
-    import * as Card from "$lib/components/ui/card";
-	import type { DataNumericStatEntry } from "$lib/api/model";
+    import * as Card from "#lib/components/ui/card/index.ts";
+	import type { DataNumericStatEntry } from "#lib/api/model/index.ts";
 
 
     interface Props {

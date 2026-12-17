@@ -6,9 +6,9 @@ Props:
     - `setting` (`UserSetting`) - The user setting to render
 -->
 <script lang="ts">
-	import type { UserSetting } from "$lib/api/model";
-	import Input from "$lib/components/ui/input/input.svelte";
-	import Switch from "$lib/components/ui/switch/switch.svelte";
+	import type { UserSetting } from "#lib/api/model/index.ts";
+	import Input from "#lib/components/ui/input/input.svelte";
+	import Switch from "#lib/components/ui/switch/switch.svelte";
 	import BaseSetting from "./BaseSetting.svelte";
 
 

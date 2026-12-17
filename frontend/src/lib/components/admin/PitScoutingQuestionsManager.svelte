@@ -8,12 +8,12 @@ Unlike the MatchScoutingFieldsManager, this component is only used on the admin 
 <script lang="ts">
 	import { onMount } from "svelte";
 
-    import * as Card from "$lib/components/ui/card/index.js";
-    import * as Select from "$lib/components/ui/select/index.js";
+    import * as Card from "#lib/components/ui/card/index.js";
+    import * as Select from "#lib/components/ui/select/index.js";
     
 	import PitScoutingFields from "../generic/PitScoutingFields.svelte";
-	import { getSeasonsSeasonsGet } from "$lib/api/seasons/seasons";
-	import type { SeasonResponse } from "$lib/api/model";
+	import { getSeasonsSeasonsGet } from "#lib/api/seasons/seasons.ts";
+	import type { SeasonResponse } from "#lib/api/model/index.ts";
 
     let seasons: SeasonResponse[] = $state([]);
     let selected_season_uuid: string | undefined = $state("");

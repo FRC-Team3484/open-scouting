@@ -5,42 +5,43 @@ This page is only accessible to superusers. Allows for managing seasons, match s
 Presents a warning dialog to the user when in production.
 -->
 <script lang="ts">
-	import { onMount, tick } from "svelte";
-    import { env } from "$env/dynamic/public";
+    import { onMount, tick } from "svelte";
+    import { PUBLIC_MODE } from '$app/env/public';
     import { overrideItemIdKeyNameBeforeInitialisingDndZones } from "svelte-dnd-action";
     import { CircleNotchIcon, HouseIcon, WifiSlashIcon } from "phosphor-svelte";
-	import { goto, pushState } from "$app/navigation";
-	import { online } from "svelte/reactivity/window";
-	import { navigating } from "$app/state";
+    import { goto } from "$app/navigation";
+    import { online } from "svelte/reactivity/window";
+    import { navigating } from "$app/state";
 
-    import * as Card from "$lib/components/ui/card/index.js";
-	import Button from "$lib/components/ui/button/button.svelte";
-	import Separator from "$lib/components/ui/separator/separator.svelte";
-    import * as AlertDialog from "$lib/components/ui/alert-dialog/index.js";
-	import Badge from "$lib/components/ui/badge/badge.svelte";
+    import * as Card from "#lib/components/ui/card/index.js";
+	import Button from "#lib/components/ui/button/button.svelte";
+	import Separator from "#lib/components/ui/separator/separator.svelte";
+    import * as AlertDialog from "#lib/components/ui/alert-dialog/index.js";
+	import Badge from "#lib/components/ui/badge/badge.svelte";
     
-	import PageContainer from "$lib/components/layout/PageContainer.svelte";
-	import SeasonsManager from "$lib/components/admin/SeasonsManager.svelte";
-	import AdminHeader from "$lib/components/admin/AdminHeader.svelte";
-	import MatchScoutingFieldsManager from "$lib/components/admin/MatchScoutingFieldsManager.svelte";
-	import PitScoutingQuestionsManager from "$lib/components/admin/PitScoutingQuestionsManager.svelte";
-	import UsersManager from "$lib/components/admin/UsersManager.svelte";
-	import EventManager from "$lib/components/admin/EventsManager.svelte";
-	import MatchScoutingSubmissionsManager from "$lib/components/admin/MatchScoutingSubmissionsManager.svelte";
-	import PitScoutingDataManager from "$lib/components/admin/PitScoutingDataManager.svelte";
-	import { getReportsCountReportsGetCountGet } from "$lib/api/reports/reports";
-	import ReportsManager from "$lib/components/admin/ReportsManager.svelte";
-	import { getRepairCountRepairsGetCountGet } from "$lib/api/repairs/repairs";
-	import RepairsManager from "$lib/components/admin/RepairsManager.svelte";
-	import { user } from "$lib/utils/auth";
-	import OfflineWarning from "$lib/components/generic/OfflineWarning.svelte";
+	import PageContainer from "#lib/components/layout/PageContainer.svelte";
+	import SeasonsManager from "#lib/components/admin/SeasonsManager.svelte";
+	import AdminHeader from "#lib/components/admin/AdminHeader.svelte";
+	import UsersManager from "#lib/components/admin/UsersManager.svelte";
+	import EventManager from "#lib/components/admin/EventsManager.svelte";
+	import MatchScoutingSubmissionsManager from "#lib/components/admin/MatchScoutingSubmissionsManager.svelte";
+	import PitScoutingDataManager from "#lib/components/admin/PitScoutingDataManager.svelte";
+	import { getReportsCountReportsGetCountGet } from "#lib/api/reports/reports.ts";
+	import ReportsManager from "#lib/components/admin/ReportsManager.svelte";
+	import { getRepairCountRepairsGetCountGet } from "#lib/api/repairs/repairs.ts";
+	import RepairsManager from "#lib/components/admin/RepairsManager.svelte";
+	import { user } from "#lib/utils/auth.ts";
+	import OfflineWarning from "#lib/components/generic/OfflineWarning.svelte";
+	import ScoutingFieldsManager from "#lib/components/admin/ScoutingFieldsManager.svelte";
+	import GamePieceManager from "#lib/components/admin/GamePieceManager.svelte";
 
 
-    type Page = "start" | "seasons" | "match_fields" | "pit_scouting_questions" | "users" | "events" | "match_scouting" | "pit_scouting" | "reports" | "repairs";
+    type Page = "start" | "seasons" | "scouting_fields" | "game_pieces" | "users" | "events" | "match_scouting" | "pit_scouting" | "reports" | "repairs";
     let page: Page = $state("start");
-    let show_warning_dialog: boolean = $state(!(env.PUBLIC_MODE == "dev"));
+    let show_warning_dialog: boolean = $state(!(PUBLIC_MODE == "dev"));
     let reportCount: number | null = $state(null);
     let repairCount: number | null = $state(null);
+    let isInitialized: boolean = $state(false);
 
     overrideItemIdKeyNameBeforeInitialisingDndZones("uuid");
     
@@ -85,8 +86,8 @@ Presents a warning dialog to the user when in production.
         url.searchParams.set("page", page);
 
         tick().then(() => {
-            pushState(url, {});
-        })
+            goto(url, { shallow: true });
+        });
     }
 
     /**
@@ -102,8 +103,7 @@ Presents a warning dialog to the user when in production.
      * When the component mounts, check if the user is authenticated. 
      * If they're not a superuser, redirect them back to the index page.
      */
-    onMount(async () => {
-        // Allow user state to be set before checking the auth status
+    onMount(() => {
         setTimeout(async () => {
             if (!$user.authenticated || !$user.user?.is_superuser) {
                 await goto("/");
@@ -112,13 +112,25 @@ Presents a warning dialog to the user when in production.
                 getRepairCount();
         
                 page = getPageFromUrl();
+
+                if (page != "start") {
+                    show_warning_dialog = false;
+                } else {
+                    show_warning_dialog = true;
+                }
+                
+                isInitialized = true;
             }
         }, 500);
     });
 
     $effect(() => {
-        setPageInUrl(page);
-    })
+        const currentPage = page; 
+        
+        if (isInitialized) {
+            setPageInUrl(currentPage);
+        }
+    });
 </script>
 
 <PageContainer showLoading>
@@ -140,8 +152,8 @@ Presents a warning dialog to the user when in production.
 
                         <Separator orientation="horizontal" />
 
-                        <Button onclick={() => page = "match_fields"}>Manage Match Scouting Fields</Button>
-                        <Button onclick={() => page = "pit_scouting_questions"}>Manage Pit Scouting Questions</Button>
+                        <Button onclick={() => page = "scouting_fields"}>Manage Scouting Fields</Button>
+                        <Button onclick={() => page = "game_pieces"}>Manage Game Pieces</Button>
 
                         <Separator orientation="horizontal" />
 
@@ -176,13 +188,13 @@ Presents a warning dialog to the user when in production.
             <AdminHeader handleNavigate={handleNavigate}/>
             <SeasonsManager />
 
-        {:else if page === "match_fields"}
+        {:else if page === "scouting_fields"}
             <AdminHeader handleNavigate={handleNavigate}/>
-            <MatchScoutingFieldsManager />
+            <ScoutingFieldsManager />
 
-        {:else if page === "pit_scouting_questions"}
-            <AdminHeader handleNavigate={handleNavigate}/>
-            <PitScoutingQuestionsManager/>
+        {:else if page === "game_pieces"}
+            <AdminHeader handleNavigate={handleNavigate} />
+            <GamePieceManager />
 
         {:else if page === "users"}
             <AdminHeader handleNavigate={handleNavigate}/>

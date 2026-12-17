@@ -3,12 +3,12 @@
 Renders the table for comparing data between teams in the compare view on the data page
 -->
 <script lang="ts">
-    import * as Table from "$lib/components/ui/table";
-    import * as Card from "$lib/components/ui/card";
+    import * as Table from "#lib/components/ui/table/index.ts";
+    import * as Card from "#lib/components/ui/card/index.ts";
 
 	import BaseDialog from "../../generic/dialogs/BaseDialog.svelte";
 	import type { CompareFilters, Field } from "../../../../routes/data/+page.svelte";
-	import type { DataTeamResponse } from "$lib/api/model";
+	import type { DataTeamResponse } from "#lib/api/model/index.ts";
 
 
     interface Props {

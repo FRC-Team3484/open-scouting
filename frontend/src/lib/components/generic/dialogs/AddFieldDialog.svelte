@@ -14,20 +14,20 @@ Props:
 	import { zod4Client } from "sveltekit-superforms/adapters";
 	import { superForm } from "sveltekit-superforms";
     
-    import * as Dialog from "$lib/components/ui/dialog";
-	import { Input } from "$lib/components/ui/input";
-	import Button from "$lib/components/ui/button/button.svelte";
-    import { Separator } from "$lib/components/ui/separator";
-    import * as Select from "$lib/components/ui/select";
-	import { Checkbox } from "$lib/components/ui/checkbox";
-    import * as Form from "$lib/components/ui/form";
-	import Label from "$lib/components/ui/label/label.svelte";
+    import * as Dialog from "#lib/components/ui/dialog/index.ts";
+	import { Input } from "#lib/components/ui/input/index.ts";
+	import Button from "#lib/components/ui/button/button.svelte";
+    import { Separator } from "#lib/components/ui/separator/index.ts";
+    import * as Select from "#lib/components/ui/select/index.ts";
+	import { Checkbox } from "#lib/components/ui/checkbox/index.ts";
+    import * as Form from "#lib/components/ui/form/index.ts";
+	import Label from "#lib/components/ui/label/label.svelte";
     
-	import { addFieldDialogOpen, addFieldEditData, addFieldParentUuid } from "$lib/stores/dialog";
-	import { CreateSeasonFieldFieldsSeasonSeasonUuidCreatePostBody } from "$lib/zod/match-scouting-fields/match-scouting-fields";
-	import { createSeasonFieldFieldsSeasonSeasonUuidCreatePost, editSeasonFieldFieldsSeasonSeasonUuidEditFieldUuidPost } from "$lib/api/match-scouting-fields/match-scouting-fields";
+	import { addFieldDialogOpen, addFieldEditData, addFieldParentUuid } from "#lib/stores/dialog.ts";
+	import { CreateSeasonFieldFieldsSeasonSeasonUuidCreatePostBody } from "#lib/zod/match-scouting-fields/match-scouting-fields";
+	import { createSeasonFieldFieldsSeasonSeasonUuidCreatePost, editSeasonFieldFieldsSeasonSeasonUuidEditFieldUuidPost } from "#lib/api/match-scouting-fields/match-scouting-fields";
     import BaseDialog from "./BaseDialog.svelte";
-	import type { GamepieceResponse } from "$lib/api/model";
+	import type { GamepieceResponse } from "#lib/api/model/index.ts";
 
 
     interface Props {
