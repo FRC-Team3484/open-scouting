@@ -36,6 +36,7 @@ Props:
 	import { dragHandleZone } from "svelte-dnd-action";
     import * as Card from "#lib/components/ui/card/index.ts";
 	import { toast } from "svelte-sonner";
+	import FieldRenderer from "./FieldRenderer.svelte";
 
     $inspect(fields)
 
@@ -298,30 +299,7 @@ Props:
 
 {#snippet fieldsBlock()}
     {#each fields as field (field.uuid)}
-        <div>
-            {#if field.field_type === "string"}
-                <StringField field={field} editable={true} getFields={getStructure}/>
-            {:else if field.field_type === "large_number"}
-                <LargeNumberField field={field} editable={true} getFields={getStructure}/>
-            {:else if field.field_type === "small_number"}
-                <SmallNumberField field={field} editable={true} getFields={getStructure}/>
-            {:else if field.field_type === "coarse_small_number"}
-                <CoarseSmallNumberField field={field} editable={true} getFields={getStructure}/>
-            {:else if field.field_type === "boolean"}
-                <BooleanField field={field} editable={true} getFields={getStructure}/>
-            {:else if field.field_type === "choice"}
-                <ChoiceField field={field} editable={true} getFields={getStructure}/>
-            {:else if field.field_type === "multiple_choice"}
-                <MultipleChoiceField field={field} editable={true} getFields={getStructure}/>
-            {:else if field.field_type === "section"}
-                <Section
-                    bind:field={fields[fields.indexOf(field)]}
-                    editable={true}
-                    getFields={getStructure}
-                    updateOrders={updateOrders}
-                />
-            {/if}
-        </div>
+        <FieldRenderer field={field} fields={fields} editable={true} getStructure={getStructure} updateOrders={updateOrders} />
     {/each}
 
     {#if fields.length == 0}
