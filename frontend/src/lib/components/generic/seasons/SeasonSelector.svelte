@@ -1,4 +1,5 @@
 <!-- 
+@component
 Universal season selector component. Exposes a bindable list of seasons, 
     and can be told to fetch seasons from the server instead of the cache.
 

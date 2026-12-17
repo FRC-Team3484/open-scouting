@@ -8,6 +8,8 @@ Props:
     - `open` (`boolean`) - Whether the dialog is open
     - `type` (`ChooseDataDialogType`) - The type of data to repair
     - `contentUuid` (`string`) - The uuid of the content to repair
+
+TODO: Replace game piece parts of this with native GamePieceSelector.svelte component
 -->
 <script lang="ts">
 	import { toast } from "svelte-sonner";
